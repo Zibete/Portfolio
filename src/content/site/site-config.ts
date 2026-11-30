@@ -32,14 +32,14 @@ export const siteConfig: SiteConfig = {
   hero: {
     statusBadge:
       "Abierto a oportunidades en automatización e integraciones",
-    eyebrow: "Automation & Software Developer",
+    eyebrow: "Finance Automation & Software Developer",
     title:
       "Convierto procesos financieros y operativos en herramientas de software y automatización.",
     description:
-      "Desarrollo herramientas y automatizaciones con Python y VBA para resolver problemas concretos de Finanzas e integrar sistemas. Uso herramientas de IA para analizar alternativas y acelerar la implementación; tomo decisiones técnicas, reviso el código y verifico los resultados con pruebas.",
+      "Desarrollo soluciones de software, automatización e integración de sistemas para resolver problemas financieros y operativos. Utilizo herramientas de IA y agentes de código como parte de un proceso de ingeniería guiado por requisitos, decisiones técnicas y validación.",
     primaryCta: {
-      href: "#featured-project",
-      label: "Ver evidencia técnica",
+      href: "/projects",
+      label: "Ver proyectos",
     },
     secondaryCta: {
       href: cvFilePath,

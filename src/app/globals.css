@@ -11,8 +11,9 @@
   --card-foreground: oklch(0.218 0.026 250.4);
   --popover: oklch(0.997 0.007 241.8);
   --popover-foreground: oklch(0.218 0.026 250.4);
-  --primary: oklch(0.64 0.15 236.8);
+  --primary: #075985;
   --signal: #496714;
+  --signal-foreground: #ffffff;
   --primary-foreground: oklch(0.985 0.006 255.1);
   --secondary: oklch(0.948 0.019 235.8);
   --secondary-foreground: oklch(0.284 0.028 250.4);
@@ -49,6 +50,7 @@
   --popover-foreground: oklch(0.958 0.01 255.1);
   --primary: oklch(0.76 0.15 221.8);
   --signal: #c9f36b;
+  --signal-foreground: #08101c;
   --primary-foreground: oklch(0.14 0.03 253.7);
   --secondary: oklch(0.245 0.035 250.5);
   --secondary-foreground: oklch(0.94 0.01 255.1);
@@ -189,7 +191,8 @@
   }
 
   ::selection {
-    background: rgb(34 188 255 / 0.28);
+    background-color: var(--signal);
+    color: var(--signal-foreground);
   }
 
   a {
@@ -509,5 +512,71 @@
   .trace-floor {
     transition: none;
     animation: none;
+  }
+}
+
+
+/* Keyboard focus remains visible independently of hover and component variants. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 8rem;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+
+  ::selection {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Diagrams adapt to their actual card width, not the viewport width. */
+.solution-flow {
+  container: solution-flow / inline-size;
+}
+
+@container solution-flow (min-width: 27rem) {
+  .solution-flow-lanes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .solution-flow-lanes .solution-flow-heading {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .solution-flow-lanes .solution-flow-arrow {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.25rem);
+    width: 1rem;
+    transform: translateY(-50%);
+  }
+
+  .solution-flow-down {
+    display: none;
+  }
+
+  .solution-flow-right {
+    display: block;
+  }
+}
+
+@container solution-flow (min-width: 38rem) {
+  .solution-flow-lanes .solution-flow-heading {
+    flex-direction: row;
+    gap: 0.5rem;
   }
 }

@@ -44,7 +44,7 @@ export function ComplementaryEvidence({
           {cases.map((item) => (
             <article
               key={item.id}
-              className={`rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
+              className={`interactive-card project-card min-w-0 rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
             >
               <div>
                 <p className="font-mono text-xs text-primary">{item.label}</p>
@@ -78,9 +78,9 @@ export function ComplementaryEvidence({
                         href={source.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="inline-flex min-h-8 items-center gap-2 text-sm text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
-                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                         {source.label}
                       </a>
                     </li>
@@ -89,7 +89,8 @@ export function ComplementaryEvidence({
                 <p className="mt-5 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
                 <Link
                   href={item.caseHref}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  aria-label={`Leer caso completo: ${item.title}`}
+                  className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   Leer caso completo
                   <ArrowRight aria-hidden="true" className="size-4" />

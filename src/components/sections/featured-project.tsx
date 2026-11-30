@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MonitorCog } from "lucide-react";
+import { SolutionFlow } from "@/components/projects/solution-flow";
 import { Container } from "@/components/shared/container";
 import { TagChip } from "@/components/shared/tag-chip";
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,8 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                   <TagChip key={item} label={item} />
                 ))}
               </div>
+
+              <SolutionFlow slug={project.slug} />
 
               {evidence ? (
                 <div className="space-y-2 border-t border-border/70 pt-5">

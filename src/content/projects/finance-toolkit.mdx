@@ -1,6 +1,6 @@
 ---
 title: "Finance Toolkit"
-summary: "Herramienta de automatización financiera en desarrollo activo. Combina Excel/VBA como interfaz de trabajo con Python para procesar información, validar reglas e integrar sistemas. Documenta un enfoque modular e iterativo; las capacidades se encuentran en distintos estados de uso y validación."
+summary: "Plataforma de automatización financiera en desarrollo activo. Integra Excel/VBA y Python para procesar datos, aplicar reglas y conectar sistemas mediante componentes reutilizables."
 language: "es"
 published: true
 featured: false
@@ -48,16 +48,17 @@ Estas decisiones describen la arquitectura general, no los contratos, mecanismos
 
 1. El usuario inicia una tarea desde una interfaz basada en Excel.
 2. La herramienta prepara los datos necesarios para esa ejecución.
-3. Python procesa información, aplica reglas y, cuando corresponde, consulta fuentes externas.
+3. Python procesa información, aplica reglas y, cuando corresponde, consulta fuentes externas mediante integraciones separadas.
+   Cada ejecución dispone de un contexto aislado y contratos de intercambio explícitos.
 4. La salida vuelve a presentarse de manera revisable para quien opera el proceso.
 
 La implementación distingue la interacción con el usuario de las operaciones técnicas, para que cada flujo pueda evolucionar sin duplicar toda la infraestructura.
 
 ## Estado y validación
 
-**Estado en octubre de 2026: desarrollo activo.** El proyecto reúne capacidades que ya se utilizan y continúan evolucionando, junto con otras que están en prueba o construcción. No es un producto comercial ni una plataforma completamente desplegada.
+**Estado en noviembre de 2026: desarrollo activo.** El proyecto reúne capacidades que ya se utilizan y continúan evolucionando, junto con otras que están en prueba o construcción. No es un producto comercial ni una plataforma completamente desplegada.
 
-Hay avances en consulta y preparación de información, documentos y reportes. Otros flujos de mayor complejidad siguen en validación: **no se afirma la emisión automática de documentación fiscal ni un cierre financiero real realizado íntegramente por la herramienta**.
+Hay avances en consulta y preparación de información, documentos y reportes; se integran fuentes de ERP, BI y servicios de colaboración. El procesamiento incluye controles y salidas configurables para revisión. Otros flujos de mayor complejidad siguen en validación: **no se afirma la emisión automática de documentación fiscal ni un cierre financiero real realizado íntegramente por la herramienta**.
 
 Las pruebas de componentes y de flujos individuales deben distinguirse de una validación integral con usuarios y sistemas corporativos. Todavía no publico una métrica atribuible de ahorro de horas, adopción generalizada o reducción porcentual de errores.
 

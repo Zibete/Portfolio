@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { hasSolutionFlow, SolutionFlow } from "@/components/projects/solution-flow";
 import { Container } from "@/components/shared/container";
 import { PageIntro } from "@/components/shared/page-intro";
 import { TagChip } from "@/components/shared/tag-chip";
@@ -47,7 +48,7 @@ export default async function ProjectsPage() {
                 className={`interactive-card project-card rounded-[2rem] border border-border/70 p-6 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.34)] backdrop-blur-xl sm:p-7 ${entry.frontmatter.featured ? "bg-card/90" : "bg-card/78"}`}
               >
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="space-y-4">
+                  <div className="min-w-0 flex-1 space-y-4">
                     <div className="space-y-2">
                       <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
                         {entry.frontmatter.featured
@@ -85,8 +86,8 @@ export default async function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="flex min-w-0 flex-col gap-4 lg:w-64 lg:items-end">
-                    {entry.frontmatter.coverImage ? (
+                  <div className="flex min-w-0 flex-col gap-4 lg:w-64 lg:shrink-0 lg:items-end">
+                    {hasSolutionFlow(entry.slug) ? <div className="w-full"><SolutionFlow slug={entry.slug} compact /></div> : entry.frontmatter.coverImage ? (
                       <div className="w-full overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
                         <div className="relative aspect-[16/9] w-full">
                           <Image
@@ -122,8 +123,8 @@ export default async function ProjectsPage() {
                       ) : null}
                     </div>
 
-                    <Button asChild>
-                      <Link href={`/projects/${entry.slug}`}>
+                    <Button asChild className="min-h-10">
+                      <Link href={`/projects/${entry.slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>
                         Ver caso completo
                         <ArrowRight />
                       </Link>

@@ -5,6 +5,8 @@ type ProjectModule = {
 };
 
 const projectRegistry = {
+  "fiscal-data-lookup": () => import("./fiscal-data-lookup.mdx"),
+  "mail-merge-zb": () => import("./mail-merge-zb.mdx"),
   "finance-toolkit": () => import("./finance-toolkit.mdx"),
   "migrar-sap-portfolio": () => import("./migrar-sap-portfolio.mdx"),
   reportbridge: () => import("./reportbridge.mdx"),

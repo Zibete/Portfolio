@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
+import { SolutionFlow } from "@/components/projects/solution-flow";
 import { PageAside } from "@/components/shared/page-aside";
 import { Container } from "@/components/shared/container";
 import { PageIntro } from "@/components/shared/page-intro";
@@ -149,10 +150,15 @@ export default async function ProjectDetailPage({
                 </div>
               </div>
             ) : null}
+            <SolutionFlow slug={entry.slug} />
             <ProjectContent />
+            <div className="flex flex-wrap gap-3 border-t border-border/70 pt-6">
+              <Button asChild className="min-h-10"><Link href="/contact">Contactar</Link></Button>
+              <Button variant="outline" asChild className="min-h-10"><a href={siteConfig.assets.cvFilePath} download>Descargar CV</a></Button>
+            </div>
           </PageSection>
 
-          <div className="grid gap-4 lg:sticky lg:top-24">
+          <div className="grid gap-4 lg:sticky lg:top-32">
             <PageAside
               eyebrow="Rol"
               description={entry.frontmatter.role ?? "Pendiente de definir"}

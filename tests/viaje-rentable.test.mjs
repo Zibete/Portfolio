@@ -17,9 +17,9 @@ test("Viaje Rentable AR integra la segunda tarjeta Android con fuentes y límite
   assert.ok(caseStudy.sources.some(({ href }) => href.includes("/calculator/DriverProfitCalculator.kt")));
 });
 
-test("El quinto proyecto está publicado, utiliza fuente pública y conserva el preview vertical", async () => {
+test("El proyecto complementario está publicado, utiliza fuente pública y conserva el preview vertical", async () => {
   const { data, content } = matter(await readFile(projectPath, "utf8"));
-  assert.equal(data.order, 5);
+  assert.equal(data.order, 7);
   assert.equal(data.published, true);
   assert.equal(data.featured, false);
   assert.equal(data.githubUrl, "https://github.com/Zibete/viaje-rentable-ar");

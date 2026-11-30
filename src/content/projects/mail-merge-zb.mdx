@@ -1,0 +1,45 @@
+---
+title: "Mail Merge ZB"
+summary: "Automatización de mensajes personalizados desde Google Sheets, con validación previa, confirmación explícita y trazabilidad por fila."
+language: "es"
+published: true
+featured: false
+order: 5
+year: "2026 · validación offline y piloto informado"
+role: "Diseño y desarrollo de automatización"
+githubUrl: "https://github.com/Zibete/mailmerge-zb"
+stack:
+  - "Google Apps Script"
+  - "Google Sheets"
+  - "Gmail"
+  - "JavaScript"
+tags:
+  - "Automatización"
+  - "Validaciones"
+  - "Testing"
+---
+
+## Problema
+
+Preparar comunicaciones repetitivas requiere personalizar mensajes, verificar datos y conservar información sobre cada envío sin perder control sobre los destinatarios.
+
+## Mi contribución
+
+Diseñé el flujo de configuración, validación, revisión y seguimiento, con controles para evitar envíos no confirmados y distinguir resultados por fila.
+
+## Solución
+
+La herramienta utiliza Google Sheets como espacio de trabajo y Apps Script para integrar plantillas de Gmail y adjuntos de Drive. Los controles previos permiten detectar datos inválidos antes de confirmar un envío. El resultado se registra en la hoja.
+
+## Validación
+
+La revisión para publicación del 15/11/2026 documenta **380 pruebas offline aprobadas**. La documentación también registra una ejecución posterior de 382 pruebas en una rama de corrección. Los servicios de Google se simulan en los tests.
+
+El responsable informó un piloto real con Google Sheets y envíos. El checklist integral de aceptación en el entorno real continúa pendiente; no se afirma validación general de todos los escenarios.
+
+## Evidencia pública
+
+- [Repositorio](https://github.com/Zibete/mailmerge-zb)
+- [Estado de aceptación y pruebas](https://github.com/Zibete/mailmerge-zb/blob/main/docs/ACCEPTANCE_STATUS.md)
+
+La representación visual del portfolio es conceptual: no envía correos ni consulta Google.
