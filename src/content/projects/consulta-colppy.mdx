@@ -1,0 +1,43 @@
+---
+title: "Consulta Colppy"
+summary: "Extensión Chrome para organizar consultas fiscales por lote, revisar el progreso y exportar resultados desde una fuente autorizada."
+language: "es"
+published: true
+featured: false
+order: 6
+year: "2026 · desarrollo y pruebas"
+role: "Diseño y desarrollo de automatización"
+stack:
+  - "JavaScript"
+  - "Chrome MV3"
+  - "CSV / TSV"
+tags:
+  - "Automatización"
+  - "Datos fiscales"
+  - "Integraciones"
+---
+
+## Problema
+
+Las consultas repetidas de datos fiscales requieren organizar identificadores, revisar respuestas y trasladar resultados a herramientas de trabajo. La extensión reúne estos pasos en un flujo de lectura por lote.
+
+## Mi contribución
+
+Diseño de la interacción, implementación del procesamiento y exportación, tratamiento de resultados incompletos y revisión de la experiencia de usuario.
+
+## Solución
+
+- Selección de fuentes y validación de la entrada.
+- Procesamiento con progreso, pausa y reanudación.
+- Estados por consulta y resultados exportables a CSV o TSV.
+- Conservación del orden de entrada y de los resultados confirmados.
+
+## Validación y límites
+
+La implementación contempla consultas ARCA y fuentes provinciales ARBA y AGIP a través de Colppy. La periodicidad del padrón depende del proveedor; no se afirma actualización en tiempo real.
+
+El flujo conceptual de esta página no realiza consultas ni reproduce una sesión autenticada. Existen pruebas offline y pruebas funcionales acotadas informadas por el responsable; no equivalen a aceptación integral ni a autorización de distribución. El uso de fuentes provinciales requiere verificar el plan y los permisos correspondientes.
+
+## Evidencia disponible
+
+Caso descriptivo de un repositorio privado. No se publican código fuente, credenciales, identificadores fiscales, resultados reales ni detalles de acceso.

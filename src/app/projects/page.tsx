@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { hasSolutionFlow, SolutionFlow } from "@/components/projects/solution-flow";
 import { Container } from "@/components/shared/container";
 import { PageIntro } from "@/components/shared/page-intro";
 import { TagChip } from "@/components/shared/tag-chip";
@@ -86,7 +87,7 @@ export default async function ProjectsPage() {
                   </div>
 
                   <div className="flex min-w-0 flex-col gap-4 lg:w-64 lg:items-end">
-                    {entry.frontmatter.coverImage ? (
+                    {hasSolutionFlow(entry.slug) ? <div className="w-full"><SolutionFlow slug={entry.slug} compact /></div> : entry.frontmatter.coverImage ? (
                       <div className="w-full overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
                         <div className="relative aspect-[16/9] w-full">
                           <Image

@@ -22,9 +22,9 @@ const siteFooter = await readFile(
 );
 
 test("Home presenta desarrollo e IA con decisiones y validación técnicas", () => {
-  assert.match(siteConfig.hero.description, /^Desarrollo herramientas y automatizaciones con Python y VBA/);
-  assert.match(siteConfig.hero.description, /Uso herramientas de IA/);
-  assert.match(siteConfig.hero.description, /tomo decisiones técnicas, reviso el código y verifico los resultados con pruebas/);
+  assert.match(siteConfig.hero.description, /^Desarrollo soluciones de software, automatización e integración/);
+  assert.match(siteConfig.hero.description, /herramientas de IA y agentes de código/);
+  assert.match(siteConfig.hero.description, /requisitos, decisiones técnicas y validación/);
   assert.equal(
     siteConfig.hero.impactStatement,
     "Del problema operativo al código: automatización, integraciones y controles verificables.",
