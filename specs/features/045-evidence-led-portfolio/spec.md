@@ -10,3 +10,7 @@ Home dark-first: identidad, Migrar SAP, automatización e integraciones, Enginee
 - Navegación por teclado, foco visible, enlaces con contexto, navegación principal identificada y diagramas según ancho del contenedor.
 
 - Diagramas con columnas de igual ancho, flechas fuera de las celdas, encabezados adaptables y alineación de bloques entre tarjetas en escritorio. Mantener «Procesamiento» completo y sin desbordamiento.
+
+## Corrección del listado tras el merge
+
+En `/projects`, los diagramas ocupan el ancho completo debajo de la descripción y las tecnologías. Rol, período y CTA forman un pie común. Solo las portadas ilustrativas de aplicaciones conservan una columna lateral en pantallas amplias. Mantener orden de casos, datos, enlaces, hover/foco y el componente de diagrama compartido intactos.

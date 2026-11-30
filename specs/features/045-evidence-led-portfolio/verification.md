@@ -9,3 +9,7 @@ Comprobar el borde verde de ambas cards Android con mouse y teclado, selección 
 ## Ajuste visual final
 
 Verificar el título Procesamiento y los demás encabezados a ambos lados de los umbrales del contenedor (27rem y 38rem), con flechas en los espacios reservados y sin scroll horizontal. En escritorio, las tarjetas de cada fila alinean descripción, diagrama, tecnologías y acciones mediante subgrid; en móvil conservan el flujo vertical.
+
+## Listado de proyectos
+
+Comprobar que los diagramas dejan de estar forzados a una columna de 16rem, se distribuyen horizontalmente cuando el contenedor lo permite y permanecen verticales en móvil. Confirmar que el pie mantiene rol, período y enlace al caso; las portadas Android siguen respetando su ajuste. Validar sin modificar Home ni los casos individuales.

@@ -39,44 +39,44 @@ export default async function ProjectsPage() {
         />
 
         <div className="grid gap-4">
-          {entries.map((entry, index) => (
-            <div
-              key={entry.slug}
-              className={`motion-enter ${cardMotionDelays[index] ?? "motion-delay-5"}`}
-            >
-              <article
-                className={`interactive-card project-card rounded-[2rem] border border-border/70 p-6 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.34)] backdrop-blur-xl sm:p-7 ${entry.frontmatter.featured ? "bg-card/90" : "bg-card/78"}`}
-              >
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="min-w-0 flex-1 space-y-4">
-                    <div className="space-y-2">
-                      <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
-                        {entry.frontmatter.featured
-                          ? "Caso de automatización"
-                          : "Caso de estudio"}
-                      </p>
-                      <h2
-                        className={`font-semibold tracking-tight text-foreground [font-family:var(--font-display)] ${entry.frontmatter.featured ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}`}
-                      >
-                        {entry.frontmatter.title}
-                      </h2>
-                      <p className="max-w-3xl text-base leading-7 text-muted-foreground">
-                        {entry.frontmatter.summary}
-                      </p>
-                      {entry.slug === "migrar-sap-portfolio" ? (
-                        <div className="grid gap-2 pt-2 sm:grid-cols-2">
-                          <div className="rounded-xl border border-border/70 bg-background/65 px-4 py-3">
-                            <p className="font-mono text-2xl font-semibold tabular-nums text-foreground">{migrarSapImpact.observed.share}</p>
-                            <p className="mt-1 text-xs leading-5 text-muted-foreground">Del volumen mensual de la unidad en SAP FI · PAE / AXION</p>
-                          </div>
-                          <div className="rounded-xl border border-border/70 bg-background/65 px-4 py-3">
-                            <p className="font-mono text-2xl font-semibold tabular-nums text-foreground">{migrarSapImpact.estimated.reduction}</p>
-                            <p className="mt-1 text-xs leading-5 text-muted-foreground">Menos tiempo estimado por caso comparable · {migrarSapImpact.estimated.before} → {migrarSapImpact.estimated.after}</p>
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
+          {entries.map((entry, index) => {
+            const hasFlow = hasSolutionFlow(entry.slug);
+            const showCover = !hasFlow && Boolean(entry.frontmatter.coverImage);
 
+            return (
+              <article
+                key={entry.slug}
+                className={`interactive-card project-card motion-enter ${cardMotionDelays[index] ?? "motion-delay-5"} min-w-0 space-y-5 rounded-[2rem] border border-border/70 p-5 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.34)] backdrop-blur-xl sm:p-6 ${entry.frontmatter.featured ? "bg-card/90" : "bg-card/78"}`}
+                aria-labelledby={`project-title-${entry.slug}`}
+              >
+                <div className={`grid min-w-0 items-start gap-5 ${showCover ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_16rem]" : ""}`}>
+                  <div className="min-w-0 space-y-3">
+                    <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
+                      {entry.frontmatter.featured
+                        ? "Caso de automatización"
+                        : "Caso de estudio"}
+                    </p>
+                    <h2
+                      id={`project-title-${entry.slug}`}
+                      className={`font-semibold tracking-tight text-foreground [font-family:var(--font-display)] ${entry.frontmatter.featured ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl"}`}
+                    >
+                      {entry.frontmatter.title}
+                    </h2>
+                    <p className="max-w-3xl text-base leading-7 text-muted-foreground">
+                      {entry.frontmatter.summary}
+                    </p>
+                    {entry.slug === "migrar-sap-portfolio" ? (
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        <div className="rounded-xl border border-border/70 bg-background/65 px-4 py-3">
+                          <p className="font-mono text-2xl font-semibold tabular-nums text-foreground">{migrarSapImpact.observed.share}</p>
+                          <p className="mt-1 text-xs leading-5 text-muted-foreground">Del volumen mensual de la unidad en SAP FI · PAE / AXION</p>
+                        </div>
+                        <div className="rounded-xl border border-border/70 bg-background/65 px-4 py-3">
+                          <p className="font-mono text-2xl font-semibold tabular-nums text-foreground">{migrarSapImpact.estimated.reduction}</p>
+                          <p className="mt-1 text-xs leading-5 text-muted-foreground">Menos tiempo estimado por caso comparable · {migrarSapImpact.estimated.before} → {migrarSapImpact.estimated.after}</p>
+                        </div>
+                      </div>
+                    ) : null}
                     <div className="flex flex-wrap gap-2">
                       {(entry.frontmatter.stack ?? entry.frontmatter.tags ?? [])
                         .slice(0, 6)
@@ -86,54 +86,51 @@ export default async function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="flex min-w-0 flex-col gap-4 lg:w-64 lg:shrink-0 lg:items-end">
-                    {hasSolutionFlow(entry.slug) ? <div className="w-full"><SolutionFlow slug={entry.slug} compact /></div> : entry.frontmatter.coverImage ? (
-                      <div className="w-full overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
-                        <div className="relative aspect-[16/9] w-full">
-                          <Image
-                            src={entry.frontmatter.coverImage}
-                            alt={
-                              entry.frontmatter.coverImageAlt ??
-                              `Captura del proyecto ${entry.frontmatter.title}`
-                            }
-                            fill
-                            sizes="(min-width: 1024px) 16rem, 100vw"
-                            className={`${entry.frontmatter.coverImageFit === "contain" ? "object-contain" : "object-cover"} object-center`}
-                          />
-                        </div>
+                  {showCover && entry.frontmatter.coverImage ? (
+                    <div className="w-full overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
+                      <div className="relative aspect-[16/9] w-full">
+                        <Image
+                          src={entry.frontmatter.coverImage}
+                          alt={
+                            entry.frontmatter.coverImageAlt ??
+                            `Vista ilustrativa del proyecto ${entry.frontmatter.title}`
+                          }
+                          fill
+                          sizes="(min-width: 1024px) 16rem, (min-width: 768px) 14rem, 100vw"
+                          className={`${entry.frontmatter.coverImageFit === "contain" ? "object-contain" : "object-cover"} object-center`}
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+
+                {hasFlow ? <SolutionFlow slug={entry.slug} /> : null}
+
+                <div className="flex flex-col gap-4 border-t border-border/70 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                  <dl className="min-w-0 space-y-1 text-sm leading-6 text-muted-foreground">
+                    {entry.frontmatter.role ? (
+                      <div>
+                        <dt className="inline font-medium text-foreground">Rol: </dt>
+                        <dd className="inline">{entry.frontmatter.role}</dd>
                       </div>
                     ) : null}
-
-                    <div className="space-y-1 text-sm text-muted-foreground lg:text-right">
-                      {entry.frontmatter.role ? (
-                        <p>
-                          <span className="font-medium text-foreground">
-                            Rol:
-                          </span>{" "}
-                          {entry.frontmatter.role}
-                        </p>
-                      ) : null}
-                      {entry.frontmatter.year ? (
-                        <p>
-                          <span className="font-medium text-foreground">
-                            Período:
-                          </span>{" "}
-                          {entry.frontmatter.year}
-                        </p>
-                      ) : null}
-                    </div>
-
-                    <Button asChild className="min-h-10">
-                      <Link href={`/projects/${entry.slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>
-                        Ver caso completo
-                        <ArrowRight />
-                      </Link>
-                    </Button>
-                  </div>
+                    {entry.frontmatter.year ? (
+                      <div>
+                        <dt className="inline font-medium text-foreground">Período: </dt>
+                        <dd className="inline">{entry.frontmatter.year}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                  <Button asChild className="min-h-10 w-full sm:w-fit">
+                    <Link href={`/projects/${entry.slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>
+                      Ver caso completo
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </Button>
                 </div>
               </article>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>
