@@ -153,12 +153,12 @@ export default async function ProjectDetailPage({
             <SolutionFlow slug={entry.slug} />
             <ProjectContent />
             <div className="flex flex-wrap gap-3 border-t border-border/70 pt-6">
-              <Button asChild><Link href="/contact">Contactar</Link></Button>
-              <Button variant="outline" asChild><a href={siteConfig.assets.cvFilePath} download>Descargar CV</a></Button>
+              <Button asChild className="min-h-10"><Link href="/contact">Contactar</Link></Button>
+              <Button variant="outline" asChild className="min-h-10"><a href={siteConfig.assets.cvFilePath} download>Descargar CV</a></Button>
             </div>
           </PageSection>
 
-          <div className="grid gap-4 lg:sticky lg:top-24">
+          <div className="grid gap-4 lg:sticky lg:top-32">
             <PageAside
               eyebrow="Rol"
               description={entry.frontmatter.role ?? "Pendiente de definir"}

@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 import { SolutionFlow } from "@/components/projects/solution-flow";
 import type { ContentEntry, ProjectFrontmatter } from "@/types/content";
 
-const selection = ["finance-toolkit", "reportbridge", "consulta-colppy", "mail-merge-zb"] as const;
+const selection = ["finance-toolkit", "reportbridge", "fiscal-data-lookup", "mail-merge-zb"] as const;
 
 const evidence = {
   "finance-toolkit": "Caso conceptual · desarrollo activo",
   reportbridge: "Caso conceptual · validación parcial",
-  "consulta-colppy": "Caso descriptivo · pruebas offline",
+  "fiscal-data-lookup": "Caso descriptivo · pruebas offline",
   "mail-merge-zb": "Repositorio público · piloto informado",
 } as const;
 
@@ -25,7 +25,7 @@ export function AutomationProjects({ entries }: { entries: ContentEntry<ProjectF
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Soluciones empresariales</p>
           </div>
           <h2 id="automation-projects-title" className="text-2xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">Automatización e integraciones</h2>
-          <p className="max-w-3xl text-sm leading-6 text-muted-foreground">Herramientas para procesos financieros, datos y operaciones. Los casos privados se presentan con esquemas conceptuales; el código público se enlaza cuando está disponible.</p>
+          <p className="max-w-3xl text-sm leading-6 text-muted-foreground">Herramientas para procesos financieros, datos y operaciones, con foco en integraciones, controles y trazabilidad.</p>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {selection.map((slug) => {
@@ -41,8 +41,8 @@ export function AutomationProjects({ entries }: { entries: ContentEntry<ProjectF
                 <SolutionFlow slug={slug} />
                 <div className="flex flex-wrap gap-2">{entry.frontmatter.stack?.slice(0, 4).map((item) => <TagChip key={item} label={item} />)}</div>
                 <div className="mt-auto flex flex-wrap gap-2">
-                  <Button variant="outline" asChild><Link href={`/projects/${slug}`}>Ver caso completo <ArrowRight /></Link></Button>
-                  {slug === "mail-merge-zb" && entry.frontmatter.githubUrl ? <Button variant="ghost" asChild><a href={entry.frontmatter.githubUrl} target="_blank" rel="noreferrer">Código público <ArrowUpRight /></a></Button> : null}
+                  <Button variant="outline" asChild className="min-h-10"><Link href={`/projects/${slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>Ver caso completo <ArrowRight /></Link></Button>
+                  {slug === "mail-merge-zb" && entry.frontmatter.githubUrl ? <Button variant="ghost" asChild className="min-h-10"><a href={entry.frontmatter.githubUrl} aria-label={`Código público: ${entry.frontmatter.title}`} target="_blank" rel="noreferrer">Código público <ArrowUpRight /></a></Button> : null}
                 </div>
               </article>
             );
