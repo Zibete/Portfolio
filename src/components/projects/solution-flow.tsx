@@ -1,52 +1,49 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Database, FileCheck, Layers, Workflow } from "lucide-react";
 
 const flows = {
   "migrar-sap-portfolio": {
-    caption: "Flujo histórico reconstruido del código público.",
-    steps: [
-      ["Entradas", "PDF y datos de referencia"],
-      ["Procesamiento", "Power Query · Python · VBA"],
-      ["Control", "Cruce en Excel · reglas y tolerancias"],
-      ["Salidas", "Estados · reporte · consulta SAP FI"],
+    caption: "Flujo histórico reconstruido del código público; las integraciones corporativas requieren su entorno.",
+    lanes: [
+      { title: "Entradas", items: ["PDF · Outlook / Python", "Datos de referencia · portal o cubo"] },
+      { title: "Cruce en Excel", items: ["Extracción con Power Query y parsers", "VBA · tabla operativa y coincidencias"] },
+      { title: "Usos de la tabla", items: ["Validación por fila", "Reporte de pendientes", "Verificación en SAP FI"] },
     ],
   },
   "finance-toolkit": {
     caption: "Esquema conceptual de una solución interna en evolución.",
-    steps: [
-      ["Interfaz", "Excel / VBA"],
-      ["Ejecución", "Runtime aislado · Python"],
-      ["Integraciones", "Fuentes empresariales · reglas"],
-      ["Resultado", "Salidas revisables en Excel"],
+    lanes: [
+      { title: "Interfaz y fuentes", items: ["Excel / VBA", "Archivos · fuentes empresariales"] },
+      { title: "Procesamiento", items: ["Ejecución aislada · Python", "Integraciones · reglas · contratos"] },
+      { title: "Resultados", items: ["Salidas configurables", "Revisión humana y diagnóstico"] },
     ],
   },
   reportbridge: {
     caption: "Arquitectura conceptual; no representa una extracción real.",
-    steps: [
-      ["Fuentes", "BI y ERP · lectura"],
-      ["Extracción", "Consultas · originales"],
-      ["Control", "Integridad · historial · reanudación"],
-      ["Salida", "CSV / XLSX verificados"],
+    lanes: [
+      { title: "Fuentes", items: ["BI · consultas de lectura", "ERP · datos paginados"] },
+      { title: "Extracción y control", items: ["Originales · integridad", "Historial · cancelación · reanudación"] },
+      { title: "Resultados", items: ["Consolidación y verificación", "Exportación CSV / XLSX"] },
     ],
   },
   "consulta-colppy": {
     caption: "Flujo funcional ilustrativo; no ejecuta consultas.",
-    steps: [
-      ["Entrada", "CUIT y fuentes seleccionadas"],
-      ["Consulta", "Validación · progreso"],
-      ["Control", "Pausa · reanudación"],
-      ["Salida", "Resultados · CSV / TSV"],
+    lanes: [
+      { title: "Entrada", items: ["Identificadores fiscales", "Selección de fuentes"] },
+      { title: "Consulta", items: ["Validación · progreso", "Pausa · reanudación"] },
+      { title: "Resultados", items: ["Estados por consulta", "Exportación CSV / TSV"] },
     ],
   },
   "mail-merge-zb": {
-    caption: "Flujo documentado en el repositorio público.",
-    steps: [
-      ["Configurar", "Sheets · plantilla"],
-      ["Validar", "Filas · destinatarios · adjuntos"],
-      ["Confirmar", "Revisión previa al envío"],
-      ["Resultado", "Estado y detalle por fila"],
+    caption: "Flujo documentado en el repositorio público; no realiza envíos.",
+    lanes: [
+      { title: "Configuración", items: ["Google Sheets · plantillas", "Destinatarios y adjuntos"] },
+      { title: "Control", items: ["Validación previa", "Revisión y confirmación"] },
+      { title: "Resultados", items: ["Envío controlado", "Estado y detalle por fila"] },
     ],
   },
 } as const;
+
+const laneIcons = [Database, Workflow, FileCheck];
 
 export function hasSolutionFlow(slug: string): slug is keyof typeof flows {
   return Object.hasOwn(flows, slug);
@@ -57,20 +54,36 @@ export function SolutionFlow({ slug, compact = false }: { slug: string; compact?
   const flow = flows[slug];
 
   return (
-    <figure className="not-prose min-w-0 rounded-xl border border-border/70 bg-background/65 p-4">
-      <div className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">Flujo de la solución</div>
-      <ol className={compact ? "grid grid-cols-1 gap-2" : "grid gap-2 sm:grid-cols-2 xl:grid-cols-4"}>
-        {flow.steps.map(([title, description], index) => (
-          <li key={title} className={compact ? "flex min-w-0 items-center gap-2" : "min-w-0"}>
-            <div className="flex min-w-0 flex-1 flex-col gap-1 rounded-lg border border-border/70 bg-card/70 px-3 py-2">
-              <span className="text-xs font-semibold text-signal">{String(index + 1).padStart(2, "0")} · {title}</span>
-              <span className="break-words text-sm leading-5 text-foreground">{description}</span>
-            </div>
-            {compact && index < flow.steps.length - 1 ? <ArrowDown aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" /> : null}
-          </li>
-        ))}
+    <figure className="not-prose min-w-0 rounded-xl border border-border/70 bg-background/65 p-3 sm:p-4">
+      <div className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+        <Layers aria-hidden="true" className="size-4 shrink-0 text-signal" /> Flujo de la solución
+      </div>
+      <ol className={compact ? "flex flex-col gap-1.5" : "flex flex-col gap-2 sm:flex-row sm:items-stretch"}>
+        {flow.lanes.map((lane, index) => {
+          const Icon = laneIcons[index];
+          const isLast = index === flow.lanes.length - 1;
+          return (
+            <li key={lane.title} className={compact ? "flex min-w-0 flex-col items-stretch gap-1.5" : "flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center"}>
+              <div className={`h-full min-w-0 flex-1 rounded-lg border p-3 ${index === 1 ? "border-signal/30 bg-signal/5" : "border-border/70 bg-card/70"}`}>
+                <div className="mb-2 flex items-start gap-2 text-xs font-semibold leading-5 text-foreground">
+                  <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-signal" />
+                  <span>{lane.title}</span>
+                </div>
+                <ul className="space-y-1.5">
+                  {lane.items.map((item) => (
+                    <li key={item} className="rounded-md bg-background/70 px-2 py-1.5 text-xs leading-5 text-muted-foreground">{item}</li>
+                  ))}
+                </ul>
+              </div>
+              {!isLast ? <span aria-hidden="true" className="flex shrink-0 justify-center text-signal">
+                <ArrowDown className={compact ? "size-4" : "size-4 sm:hidden"} />
+                {!compact ? <ArrowRight className="hidden size-4 sm:block" /> : null}
+              </span> : null}
+            </li>
+          );
+        })}
       </ol>
-      {!compact ? <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><ArrowRight aria-hidden="true" className="size-4 shrink-0" />{flow.caption}</div> : <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">{flow.caption}</figcaption>}
+      <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">{flow.caption}</figcaption>
     </figure>
   );
 }

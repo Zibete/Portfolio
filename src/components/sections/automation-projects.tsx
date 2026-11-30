@@ -38,7 +38,7 @@ export function AutomationProjects({ entries }: { entries: ContentEntry<ProjectF
                   <h3 className="text-xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)]">{entry.frontmatter.title}</h3>
                   <p className="text-sm leading-6 text-muted-foreground">{entry.frontmatter.summary}</p>
                 </div>
-                <SolutionFlow slug={slug} compact />
+                <SolutionFlow slug={slug} />
                 <div className="flex flex-wrap gap-2">{entry.frontmatter.stack?.slice(0, 4).map((item) => <TagChip key={item} label={item} />)}</div>
                 <div className="mt-auto flex flex-wrap gap-2">
                   <Button variant="outline" asChild><Link href={`/projects/${slug}`}>Ver caso completo <ArrowRight /></Link></Button>

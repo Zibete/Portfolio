@@ -36,3 +36,21 @@ test("Los esquemas son conceptuales y las cifras de Mail Merge distinguen valida
   assert.match(mail, /382 pruebas en una rama/);
   assert.match(mail, /checklist integral de aceptación/);
 });
+
+test("Los cuatro casos recientes preceden a las aplicaciones Android", async () => {
+  const slugs = ["migrar-sap-portfolio", "finance-toolkit", "reportbridge", "consulta-colppy", "mail-merge-zb", "zibe", "viaje-rentable-ar"];
+  const order = await Promise.all(slugs.map(async (slug) => matter(await source(`src/content/projects/${slug}.mdx`)).data.order));
+  assert.deepEqual(order, [1, 2, 3, 4, 5, 6, 7]);
+});
+
+test("Migrar SAP conserva un flujo con tres usos de la tabla y datos descargables", async () => {
+  const flow = await source("src/components/projects/solution-flow.tsx");
+  assert.match(flow, /Validación por fila.*Reporte de pendientes.*Verificación en SAP FI/);
+  const csv = await source("public/evidence/projects/migrar-sap-data.csv");
+  assert.match(csv, /3932/);
+  assert.match(csv, /7198/);
+  assert.match(csv, /Estimaci[oó]n|Estimado/);
+  const result = await source("src/components/projects/migrar-sap-results.tsx");
+  assert.match(result, /observed\.shareValue/);
+  assert.match(result, /estimated\.boundary/);
+});

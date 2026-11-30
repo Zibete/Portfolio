@@ -7,12 +7,13 @@ Rama: `feat/045-evidence-led-portfolio`
 
 - Home con soluciones antes del Evidence Inspector y aplicaciones Android al final.
 - Casos MDX de Consulta Colppy y Mail Merge; actualización de Finance Toolkit y ReportBridge.
-- Flujos conceptuales reutilizables y CTA contextual en el detalle.
+- Flujos conceptuales reutilizables, gráfico de alcance y estimación con CSV de Migrar SAP, CTA contextual en el detalle.
 - Pruebas de contratos editoriales y orden del Home.
 
 ## Commits incluidos
 
 - `feat: present automation projects with conceptual evidence`
+- `feat: refine architecture diagrams and sourced impact`
 
 ## Fuera de alcance
 
