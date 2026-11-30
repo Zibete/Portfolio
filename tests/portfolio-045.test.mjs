@@ -99,3 +99,15 @@ test("El color de selección supera 4,5:1 en ambos temas", async () => {
     assert.ok((light + 0.05) / (dark + 0.05) >= 4.5);
   }
 });
+
+test("Los diagramas reservan espacio para flechas y mantienen títulos dentro de columnas iguales", async () => {
+  const css = await source("src/app/globals.css");
+  const flow = await source("src/components/projects/solution-flow.tsx");
+  const home = await source("src/components/sections/automation-projects.tsx");
+  assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.solution-flow-lanes \.solution-flow-arrow\s*\{\s*position: absolute/);
+  assert.match(css, /\.solution-flow-lanes \.solution-flow-heading\s*\{\s*flex-direction: column/);
+  assert.match(flow, /<span className="min-w-0 \[overflow-wrap:anywhere\]">\{lane.title\}/);
+  assert.match(flow, /title: "Procesamiento"/);
+  assert.match(home, /lg:row-span-4 lg:grid lg:grid-rows-subgrid/);
+});

@@ -8,3 +8,5 @@ Home dark-first: identidad, Migrar SAP, automatización e integraciones, Enginee
 - Cards Android con borde neutro y señal verde en hover/foco, igual que las demás cards de proyectos.
 - Selección de texto con token signal y foreground contrastante según tema.
 - Navegación por teclado, foco visible, enlaces con contexto, navegación principal identificada y diagramas según ancho del contenedor.
+
+- Diagramas con columnas de igual ancho, flechas fuera de las celdas, encabezados adaptables y alineación de bloques entre tarjetas en escritorio. Mantener «Procesamiento» completo y sin desbordamiento.

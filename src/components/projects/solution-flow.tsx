@@ -54,28 +54,28 @@ export function SolutionFlow({ slug, compact = false }: { slug: string; compact?
   const flow = flows[slug];
 
   return (
-    <figure className="solution-flow not-prose min-w-0 rounded-xl border border-border/70 bg-background/65 p-3 sm:p-4">
+    <figure className="solution-flow not-prose flex min-w-0 flex-col rounded-xl border border-border/70 bg-background/65 p-3 sm:p-4">
       <div className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
         <Layers aria-hidden="true" className="size-4 shrink-0 text-signal" /> Flujo de la solución
       </div>
-      <ol className={compact ? "flex flex-col gap-1.5" : "solution-flow-lanes flex flex-col gap-2"}>
+      <ol className={compact ? "flex flex-col gap-1.5" : "solution-flow-lanes flex flex-1 flex-col gap-2"}>
         {flow.lanes.map((lane, index) => {
           const Icon = laneIcons[index];
           const isLast = index === flow.lanes.length - 1;
           return (
-            <li key={lane.title} className={compact ? "flex min-w-0 flex-col items-stretch gap-1.5" : "solution-flow-lane flex min-w-0 flex-1 flex-col items-stretch gap-2"}>
-              <div className={`h-full min-w-0 flex-1 rounded-lg border p-3 ${index === 1 ? "border-signal/30 bg-signal/5" : "border-border/70 bg-card/70"}`}>
-                <div className="mb-2 flex items-start gap-2 text-xs font-semibold leading-5 text-foreground">
+            <li key={lane.title} className={compact ? "flex min-w-0 flex-col items-stretch gap-1.5" : "solution-flow-lane relative flex min-w-0 flex-col items-stretch gap-2"}>
+              <div className={`min-w-0 flex-1 rounded-lg border p-3 ${index === 1 ? "border-signal/30 bg-signal/5" : "border-border/70 bg-card/70"}`}>
+                <div className="solution-flow-heading mb-2 flex min-w-0 items-start gap-2 text-xs font-semibold leading-5 text-foreground">
                   <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-signal" />
-                  <span>{lane.title}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{lane.title}</span>
                 </div>
                 <ul className="space-y-1.5">
                   {lane.items.map((item) => (
-                    <li key={item} className="rounded-md bg-background/70 px-2 py-1.5 text-xs leading-5 text-muted-foreground">{item}</li>
+                    <li key={item} className="rounded-md bg-background/70 px-2 py-1.5 text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{item}</li>
                   ))}
                 </ul>
               </div>
-              {!isLast ? <span aria-hidden="true" className="flex shrink-0 justify-center text-signal">
+              {!isLast ? <span aria-hidden="true" className="solution-flow-arrow flex shrink-0 justify-center text-signal">
                 <ArrowDown className={compact ? "size-4" : "solution-flow-down size-4"} />
                 {!compact ? <ArrowRight className="solution-flow-right hidden size-4" /> : null}
               </span> : null}

@@ -546,13 +546,23 @@
 
 @container solution-flow (min-width: 27rem) {
   .solution-flow-lanes {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
     align-items: stretch;
   }
 
-  .solution-flow-lane {
-    flex-direction: row;
-    align-items: center;
+  .solution-flow-lanes .solution-flow-heading {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .solution-flow-lanes .solution-flow-arrow {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.25rem);
+    width: 1rem;
+    transform: translateY(-50%);
   }
 
   .solution-flow-down {
@@ -561,5 +571,12 @@
 
   .solution-flow-right {
     display: block;
+  }
+}
+
+@container solution-flow (min-width: 38rem) {
+  .solution-flow-lanes .solution-flow-heading {
+    flex-direction: row;
+    gap: 0.5rem;
   }
 }
