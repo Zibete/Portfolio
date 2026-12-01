@@ -34,7 +34,7 @@ export function AutomationProjects({ entries }: { entries: ContentEntry<ProjectF
             if (!entry) return null;
             const showcase = getProjectShowcase(slug);
             return (
-              <article key={slug} className="interactive-card project-card flex min-w-0 flex-col gap-4 rounded-2xl border border-border/70 bg-card/78 p-5 sm:p-6 ">
+              <article key={slug} className="interactive-card project-card flex min-w-0 flex-col gap-4 rounded-2xl border border-border/70 bg-card/78 p-5 sm:p-6">
                 <div className="space-y-2">
                   <p className="text-xs font-medium text-muted-foreground">{evidence[slug]}</p>
                   <h3 className="text-xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)]">{entry.frontmatter.title}</h3>

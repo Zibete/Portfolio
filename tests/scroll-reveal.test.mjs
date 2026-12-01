@@ -4,7 +4,7 @@ import { test } from "node:test";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
- test("El reveal se monta una sola vez desde el shell común del sitio", async () => {
+test("El reveal se monta una sola vez desde el shell común del sitio", async () => {
   const shell = await source("src/components/layout/site-shell.tsx");
   const component = await source("src/components/shared/scroll-reveal.tsx");
   assert.match(shell, /<ScrollReveal\s*\/>/);
