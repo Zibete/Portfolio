@@ -1,3 +1,4 @@
+import { getProjectShowcase, ProjectShowcase } from "@/components/projects/project-showcase";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MonitorCog } from "lucide-react";
 import { SolutionFlow } from "@/components/projects/solution-flow";
@@ -13,6 +14,7 @@ interface FeaturedProjectProps {
 }
 
 export function FeaturedProject({ project }: FeaturedProjectProps) {
+  const showcase = getProjectShowcase(project.slug);
   const stackPreview = (project.frontmatter.stack ?? []).slice(0, 5);
   const featuredProjectContent = siteConfig.homeComposition.featuredProject;
   const evidence = siteConfig.projectEvidence.cases.find((item) => item.caseHref === `/projects/${project.slug}`);
@@ -21,7 +23,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
     <section id="featured-project" className="scroll-mt-28 py-6 sm:py-8">
       <Container className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-stretch">
         <div className="motion-reveal motion-delay-1 h-full">
-          <div className="interactive-card relative h-full overflow-hidden rounded-[2rem] border border-border/70 bg-card/78 p-6 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.35)] backdrop-blur-xl sm:p-8">
+          <div className="interactive-card project-card relative h-full overflow-hidden rounded-[2rem] border border-border/70 bg-card/78 p-6 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.35)] backdrop-blur-xl sm:p-8">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,_rgb(84_139_255_/_0.12),_transparent)] dark:bg-[linear-gradient(180deg,_rgb(84_139_255_/_0.14),_transparent)]" />
             <div className="relative space-y-5">
               <div className="space-y-4">
@@ -47,7 +49,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                 ))}
               </div>
 
-              <SolutionFlow slug={project.slug} />
+              {showcase ? <ProjectShowcase showcase={showcase} title={project.frontmatter.title} sizes="(min-width: 1024px) 65vw, 100vw" /> : <SolutionFlow slug={project.slug} />}
 
               {evidence ? (
                 <div className="space-y-2 border-t border-border/70 pt-5">

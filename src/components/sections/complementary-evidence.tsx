@@ -1,3 +1,4 @@
+import { getProjectShowcase, ProjectShowcase } from "@/components/projects/project-showcase";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Route } from "lucide-react";
@@ -41,10 +42,12 @@ export function ComplementaryEvidence({
           </h2>
         </div>
         <div className={`grid gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
-          {cases.map((item) => (
+          {cases.map((item) => {
+            const showcase = getProjectShowcase(item.id);
+            return (
             <article
               key={item.id}
-              className={`interactive-card project-card min-w-0 rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
+              className={`interactive-card project-card flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
             >
               <div>
                 <p className="font-mono text-xs text-primary">{item.label}</p>
@@ -70,7 +73,8 @@ export function ComplementaryEvidence({
                 </div>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.summary}</p>
               </div>
-              <div>
+              {showcase ? <div className="mt-4"><ProjectShowcase showcase={showcase} title={item.title} /></div> : null}
+              <div className="mt-auto">
                 <ul className={`mt-5 space-y-2 border-t border-border/70 pt-5 ${singleCase ? "lg:mt-0 lg:border-t-0 lg:pt-0" : ""}`}>
                   {item.sources.map((source) => (
                     <li key={source.href}>
@@ -84,7 +88,8 @@ export function ComplementaryEvidence({
                         {source.label}
                       </a>
                     </li>
-                  ))}
+                  );
+          })}
                 </ul>
                 <p className="mt-5 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
                 <Link

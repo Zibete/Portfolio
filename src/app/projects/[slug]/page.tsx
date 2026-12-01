@@ -1,3 +1,4 @@
+import { getProjectShowcase, ProjectShowcase } from "@/components/projects/project-showcase";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -49,7 +50,8 @@ export async function generateMetadata({
     };
   }
 
-  const image = entry.frontmatter.coverImage ?? "/og/preview.png";
+  const showcase = getProjectShowcase(entry.slug);
+  const image = showcase?.src ?? entry.frontmatter.coverImage ?? "/og/preview.png";
 
   return {
     title: entry.frontmatter.title,
@@ -64,10 +66,10 @@ export async function generateMetadata({
       images: [
         {
           url: image,
-          alt: entry.frontmatter.coverImage
+          alt: showcase?.alt ?? (entry.frontmatter.coverImage
             ? (entry.frontmatter.coverImageAlt ??
               `Vista del proyecto ${entry.frontmatter.title}`)
-            : siteConfig.assets.ogImageAlt,
+            : siteConfig.assets.ogImageAlt),
         },
       ],
     },
@@ -98,6 +100,7 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const showcase = getProjectShowcase(entry.slug);
   const ProjectContent = projectModule.default;
   const taxonomy = entry.frontmatter.stack ?? entry.frontmatter.tags ?? [];
   const githubUrl = entry.frontmatter.githubUrl;
@@ -134,7 +137,7 @@ export default async function ProjectDetailPage({
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
           <PageSection contentClassName="space-y-6">
-            {entry.frontmatter.coverImage ? (
+            {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1024px) 48rem, 100vw" /> : entry.frontmatter.coverImage ? (
               <div className="interactive-card-subtle overflow-hidden rounded-[1.75rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
                 <div className="relative aspect-[16/9] w-full">
                   <Image

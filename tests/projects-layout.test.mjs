@@ -19,10 +19,12 @@ test("El detalle compacta el espacio exterior y respeta la preferencia de imagen
   assert.match(listPage, /coverImageFit === "contain"/);
 });
 
-test("Los diagramas del listado utilizan todo el ancho y no una columna lateral fija", () => {
+test("El listado prioriza las portadas y mantiene el diagrama como respaldo", () => {
   assert.match(listPage, /const hasFlow = hasSolutionFlow\(entry\.slug\)/);
   assert.match(listPage, /const showCover = !hasFlow/);
-  assert.match(listPage, /\{hasFlow \? <SolutionFlow slug=\{entry\.slug\} \/> : null\}/);
+  assert.match(listPage, /\{hasFlow && !showcase \? <SolutionFlow slug=\{entry\.slug\} \/> : null\}/);
+  assert.match(listPage, /<ProjectShowcase showcase=\{showcase\}/);
+  assert.match(detailPage, /<SolutionFlow slug=\{entry\.slug\}/);
   assert.doesNotMatch(listPage, /<SolutionFlow[^>]*\bcompact\b/);
   assert.doesNotMatch(listPage, /lg:w-64/);
   assert.match(listPage, /<dl className="min-w-0/);
