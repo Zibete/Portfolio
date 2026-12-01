@@ -109,5 +109,7 @@ test("Los diagramas reservan espacio para flechas y mantienen títulos dentro de
   assert.match(css, /\.solution-flow-lanes \.solution-flow-heading\s*\{\s*flex-direction: column/);
   assert.match(flow, /<span className="min-w-0 \[overflow-wrap:anywhere\]">\{lane.title\}/);
   assert.match(flow, /title: "Procesamiento"/);
-  assert.match(home, /lg:row-span-4 lg:grid lg:grid-rows-subgrid/);
+  assert.match(home, /grid items-start gap-4 lg:grid-cols-2/);
+  assert.doesNotMatch(home, /lg:grid-rows-subgrid/);
+  assert.match(home, /: <SolutionFlow slug=\{slug\}/);
 });

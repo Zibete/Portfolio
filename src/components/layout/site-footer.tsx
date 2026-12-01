@@ -19,6 +19,7 @@ export function SiteFooter() {
             <span key={link.label} className="inline-flex items-center gap-3">
               {index > 0 ? <span aria-hidden="true">·</span> : null}
               <Link
+                prefetch={false}
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}

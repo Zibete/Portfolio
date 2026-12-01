@@ -11,11 +11,13 @@ import { cn } from "@/lib/utils";
 
 const manrope = Manrope({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-sans",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-display",
 });
 
@@ -82,7 +84,7 @@ export default function RootLayout({
       className={cn(manrope.variable, spaceGrotesk.variable)}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <ThemeProvider>
+        <ThemeProvider defaultTheme={siteConfig.defaultTheme}>
           <SiteShell>{children}</SiteShell>
           <Analytics />
         </ThemeProvider>

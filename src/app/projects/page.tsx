@@ -1,3 +1,4 @@
+import { getProjectShowcase, ProjectShowcase } from "@/components/projects/project-showcase";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -40,8 +41,9 @@ export default async function ProjectsPage() {
 
         <div className="grid gap-4">
           {entries.map((entry, index) => {
+            const showcase = getProjectShowcase(entry.slug);
             const hasFlow = hasSolutionFlow(entry.slug);
-            const showCover = !hasFlow && Boolean(entry.frontmatter.coverImage);
+            const showCover = !hasFlow && !showcase && Boolean(entry.frontmatter.coverImage);
 
             return (
               <article
@@ -49,7 +51,7 @@ export default async function ProjectsPage() {
                 className={`interactive-card project-card motion-enter ${cardMotionDelays[index] ?? "motion-delay-5"} min-w-0 space-y-5 rounded-[2rem] border border-border/70 p-5 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.34)] backdrop-blur-xl sm:p-6 ${entry.frontmatter.featured ? "bg-card/90" : "bg-card/78"}`}
                 aria-labelledby={`project-title-${entry.slug}`}
               >
-                <div className={`grid min-w-0 items-start gap-5 ${showCover ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_16rem]" : ""}`}>
+                <div className={`grid min-w-0 items-start gap-5 ${showcase ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : showCover ? "md:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_16rem]" : ""}`}>
                   <div className="min-w-0 space-y-3">
                     <p className="text-xs font-medium uppercase tracking-[0.3em] text-primary">
                       {entry.frontmatter.featured
@@ -86,6 +88,7 @@ export default async function ProjectsPage() {
                     </div>
                   </div>
 
+                  {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1152px) 480px, (min-width: 1024px) calc(50vw - 82px), (min-width: 640px) calc(100vw - 106px), calc(100vw - 90px)" /> : null}
                   {showCover && entry.frontmatter.coverImage ? (
                     <div className="w-full overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
                       <div className="relative aspect-[16/9] w-full">
@@ -104,7 +107,7 @@ export default async function ProjectsPage() {
                   ) : null}
                 </div>
 
-                {hasFlow ? <SolutionFlow slug={entry.slug} /> : null}
+                {hasFlow && !showcase ? <SolutionFlow slug={entry.slug} /> : null}
 
                 <div className="flex flex-col gap-4 border-t border-border/70 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                   <dl className="min-w-0 space-y-1 text-sm leading-6 text-muted-foreground">

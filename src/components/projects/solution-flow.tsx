@@ -54,7 +54,7 @@ export function SolutionFlow({ slug, compact = false }: { slug: string; compact?
   const flow = flows[slug];
 
   return (
-    <figure className="solution-flow not-prose flex min-w-0 flex-col rounded-xl border border-border/70 bg-background/65 p-3 sm:p-4">
+    <figure className="solution-flow scroll-reveal not-prose flex min-w-0 flex-col rounded-xl border border-border/70 bg-background/65 p-3 sm:p-4">
       <div className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
         <Layers aria-hidden="true" className="size-4 shrink-0 text-signal" /> Flujo de la solución
       </div>

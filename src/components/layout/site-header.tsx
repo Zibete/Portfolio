@@ -7,15 +7,16 @@ import { Container } from "@/components/shared/container";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/content/site/site-config";
+import type { SiteNavItem } from "@/types/site";
 
-export function SiteHeader() {
+export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNavItem[] }) {
   const pathname = usePathname();
 
   return (
     <header className="top-0 z-50 border-b border-transparent py-3 md:sticky">
       <Container className="flex flex-col gap-3 rounded-2xl border border-border/55 bg-background/76 px-4 py-3 shadow-[0_22px_70px_-56px_rgb(15_23_42_/_0.5)] backdrop-blur-xl dark:bg-background/44 dark:shadow-[0_22px_72px_-58px_rgb(0_0_0_/_0.82)] md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-3xl md:px-5">
         <Link
+          prefetch={false}
           href="/"
           className="group flex w-fit flex-col motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
         >
@@ -23,13 +24,13 @@ export function SiteHeader() {
             Portfolio
           </span>
           <span className="text-sm font-semibold text-foreground transition-colors duration-200 group-hover:text-primary">
-            {siteConfig.name}
+            {name}
           </span>
         </Link>
 
         <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
           <nav aria-label="Navegación principal" className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-border/50 bg-card/58 p-1.5 backdrop-blur dark:bg-card/24 md:rounded-3xl">
-            {siteConfig.navItems.map((item) => {
+            {navItems.map((item) => {
               const isActive = item.download
                 ? false
                 : item.href === "/"
@@ -60,6 +61,7 @@ export function SiteHeader() {
                 </Button>
               ) : (
                 <Link
+                  prefetch={false}
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}

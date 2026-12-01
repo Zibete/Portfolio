@@ -1,3 +1,4 @@
+import { getProjectShowcase, ProjectShowcase } from "@/components/projects/project-showcase";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Route } from "lucide-react";
@@ -40,11 +41,13 @@ export function ComplementaryEvidence({
             {content.title}
           </h2>
         </div>
-        <div className={`grid gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
-          {cases.map((item) => (
+        <div className={`grid items-start gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
+          {cases.map((item) => {
+            const showcase = getProjectShowcase(item.id);
+            return (
             <article
               key={item.id}
-              className={`interactive-card project-card min-w-0 rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
+              className={`interactive-card project-card flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
             >
               <div>
                 <p className="font-mono text-xs text-primary">{item.label}</p>
@@ -70,7 +73,8 @@ export function ComplementaryEvidence({
                 </div>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.summary}</p>
               </div>
-              <div>
+              {showcase ? <div className="mt-4"><ProjectShowcase showcase={showcase} title={item.title} sizes="(min-width: 1152px) 476px, (min-width: 1024px) calc(50vw - 100px), (min-width: 640px) calc(100vw - 106px), calc(100vw - 98px)" /></div> : null}
+              <div className="mt-auto">
                 <ul className={`mt-5 space-y-2 border-t border-border/70 pt-5 ${singleCase ? "lg:mt-0 lg:border-t-0 lg:pt-0" : ""}`}>
                   {item.sources.map((source) => (
                     <li key={source.href}>
@@ -88,6 +92,7 @@ export function ComplementaryEvidence({
                 </ul>
                 <p className="mt-5 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
                 <Link
+                  prefetch={false}
                   href={item.caseHref}
                   aria-label={`Leer caso completo: ${item.title}`}
                   className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -97,7 +102,8 @@ export function ComplementaryEvidence({
                 </Link>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>

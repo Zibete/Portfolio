@@ -176,7 +176,7 @@ export const siteConfig: SiteConfig = {
           label: "Proyecto personal · mensajería Android",
           title: "ZIBE",
           summary:
-            "Modernización modular Android/Kotlin con contratos de dependencias, checker de arquitectura y CI pública.",
+            "Aplicación Android de mensajería instantánea con conversaciones individuales y grupales, contenido multimedia, perfiles de usuario y notificaciones en tiempo real.",
           boundary:
             "El workflow comprueba compilación y reglas con configuración ficticia; no acredita uso real de Firebase ni flujos en dispositivos.",
           caseHref: "/projects/zibe",
@@ -200,7 +200,7 @@ export const siteConfig: SiteConfig = {
           label: "Proyecto personal · asistente Android",
           title: "Viaje Rentable AR",
           summary:
-            "Asistente experimental para conductores: captura autorizada, OCR local, cálculo de rentabilidad y recomendaciones visuales configurables.",
+            "Asistente Android experimental que analiza solicitudes de viaje mediante OCR local, calcula su rentabilidad estimada y ofrece recomendaciones visuales para ayudar al conductor a decidir.",
           boundary:
             "Alpha experimental: el cálculo tiene pruebas unitarias en el repositorio, pero faltan pruebas prolongadas en dispositivos y validación de precisión OCR en situaciones reales.",
           caseHref: "/projects/viaje-rentable-ar",
