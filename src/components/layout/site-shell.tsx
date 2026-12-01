@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 
 interface SiteShellProps {
   children: ReactNode;
@@ -15,6 +16,7 @@ export function SiteShell({ children }: SiteShellProps) {
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="relative min-w-0 flex-1">{children}</main>
       <SiteFooter />
+      <ScrollReveal />
     </div>
   );
 }

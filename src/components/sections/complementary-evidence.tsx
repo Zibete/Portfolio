@@ -41,7 +41,7 @@ export function ComplementaryEvidence({
             {content.title}
           </h2>
         </div>
-        <div className={`grid gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
+        <div className={`grid items-start gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
           {cases.map((item) => {
             const showcase = getProjectShowcase(item.id);
             return (

@@ -54,7 +54,7 @@ export default async function ExperiencePage() {
                 aria-hidden="true"
                 className="absolute -left-[31px] top-6 size-3 rounded-full border-2 border-signal bg-card sm:-left-[39px]"
               />
-              <article className="rounded-2xl border border-border/70 bg-background/72 p-5 dark:bg-background/10 sm:p-6">
+              <article className="scroll-reveal rounded-2xl border border-border/70 bg-background/72 p-5 dark:bg-background/10 sm:p-6">
                 {entry.frontmatter.company ? (
                   <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
                     {entry.frontmatter.company}
@@ -92,7 +92,7 @@ export default async function ExperiencePage() {
           {experience.metrics.map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-border/70 bg-background/72 p-5 dark:bg-background/10"
+              className="scroll-reveal rounded-2xl border border-border/70 bg-background/72 p-5 dark:bg-background/10"
             >
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 {item.label}

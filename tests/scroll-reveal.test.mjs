@@ -1,0 +1,41 @@
+import { strict as assert } from "node:assert";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+
+const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+
+ test("El reveal se monta una sola vez desde el shell común del sitio", async () => {
+  const shell = await source("src/components/layout/site-shell.tsx");
+  const component = await source("src/components/shared/scroll-reveal.tsx");
+  assert.match(shell, /<ScrollReveal\s*\/>/);
+  assert.match(component, /useLayoutEffect/);
+  assert.match(component, /IntersectionObserver/);
+  assert.match(component, /observer\.unobserve/);
+  assert.match(component, /MutationObserver/);
+  assert.match(component, /record\.addedNodes/);
+  assert.match(component, /record\.removedNodes/);
+});
+
+test("El reveal respeta movimiento reducido y mantiene el contenido visible ante fallbacks", async () => {
+  const component = await source("src/components/shared/scroll-reveal.tsx");
+  const styles = await source("src/app/globals.css");
+  assert.match(component, /prefers-reduced-motion: reduce/);
+  assert.match(component, /!\("IntersectionObserver" in window\)/);
+  assert.match(styles, /\[data-scroll-reveal="pending"\]/);
+  assert.match(styles, /\[data-scroll-reveal="visible"\]/);
+  assert.match(styles, /\[data-scroll-reveal="pending"\]:focus-within/);
+  assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("Las tarjetas interactivas y las superficies editoriales usan el mismo reveal", async () => {
+  const component = await source("src/components/shared/scroll-reveal.tsx");
+  assert.match(component, /\.interactive-card, \.interactive-card-subtle, \.scroll-reveal/);
+  for (const path of [
+    "src/app/experience/page.tsx",
+    "src/components/projects/solution-flow.tsx",
+    "src/components/projects/migrar-sap-results.tsx",
+    "src/components/sections/engineering-trace.tsx",
+  ]) {
+    assert.match(await source(path), /scroll-reveal/);
+  }
+});

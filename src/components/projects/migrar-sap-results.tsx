@@ -3,7 +3,7 @@ import { migrarSapImpact } from "@/content/site/migrar-sap-impact";
 export function MigrarSapResults() {
   const { observed, estimated } = migrarSapImpact;
   return (
-    <figure className="not-prose space-y-3 rounded-xl border border-border/70 bg-background/65 p-4 sm:p-5">
+    <figure className="scroll-reveal not-prose space-y-3 rounded-xl border border-border/70 bg-background/65 p-4 sm:p-5">
       <figcaption className="text-sm font-semibold text-foreground">Alcance y eficiencia · dos evidencias distintas</figcaption>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="min-w-0 rounded-lg border border-border/70 bg-card/70 p-4">
