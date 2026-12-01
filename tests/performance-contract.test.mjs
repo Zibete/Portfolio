@@ -4,11 +4,11 @@ import { test } from "node:test";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("El contenido principal del Home no espera animaciones ni precarga el retrato fuera de viewport móvil", async () => {
+test("El contenido principal del Home no espera animaciones ni fuerza la precarga del retrato", async () => {
   const hero = await source("src/components/sections/home-hero.tsx");
   assert.doesNotMatch(hero, /motion-(enter|delay|reveal)/);
   assert.doesNotMatch(hero, /\b(priority|preload)\b/);
-  assert.match(hero, /loading="lazy"/);
+  assert.match(hero, /loading="eager"/);
   assert.match(hero, /304px, 256px/);
 });
 

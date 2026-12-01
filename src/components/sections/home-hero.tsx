@@ -87,7 +87,7 @@ export function HomeHero() {
               src={siteConfig.assets.profileImagePath}
               alt={siteConfig.assets.profileImageAlt}
               fill
-              loading="lazy"
+              loading="eager"
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 304px, 256px"
               className="object-cover"
             />
