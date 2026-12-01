@@ -73,7 +73,7 @@ export function ComplementaryEvidence({
                 </div>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.summary}</p>
               </div>
-              {showcase ? <div className="mt-4"><ProjectShowcase showcase={showcase} title={item.title} /></div> : null}
+              {showcase ? <div className="mt-4"><ProjectShowcase showcase={showcase} title={item.title} sizes="(min-width: 1152px) 476px, (min-width: 1024px) calc(50vw - 100px), (min-width: 640px) calc(100vw - 106px), calc(100vw - 98px)" /></div> : null}
               <div className="mt-auto">
                 <ul className={`mt-5 space-y-2 border-t border-border/70 pt-5 ${singleCase ? "lg:mt-0 lg:border-t-0 lg:pt-0" : ""}`}>
                   {item.sources.map((source) => (
@@ -92,6 +92,7 @@ export function ComplementaryEvidence({
                 </ul>
                 <p className="mt-5 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
                 <Link
+                  prefetch={false}
                   href={item.caseHref}
                   aria-label={`Leer caso completo: ${item.title}`}
                   className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

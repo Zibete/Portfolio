@@ -23,7 +23,7 @@ export function getProjectShowcase(slug: string): Showcase | null {
   return { src: `/${relative}`, alt: `Vista ilustrativa con datos de demostración. ${descriptions[slug]}` };
 }
 
-export function ProjectShowcase({ showcase, title, sizes = "(min-width: 1024px) 50vw, 100vw" }: {
+export function ProjectShowcase({ showcase, title, sizes = "(min-width: 1152px) 486px, (min-width: 1024px) calc(50vw - 90px), (min-width: 640px) calc(100vw - 98px), calc(100vw - 90px)" }: {
   showcase: Showcase;
   title: string;
   sizes?: string;
@@ -43,6 +43,7 @@ export function ProjectShowcase({ showcase, title, sizes = "(min-width: 1024px) 
           width={1600}
           height={900}
           sizes={sizes}
+          loading="lazy"
           className="block h-auto w-full object-contain"
         />
       </a>

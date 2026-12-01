@@ -1,45 +1,59 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useEffect } from "react";
 
 const CARD_SELECTOR = ".interactive-card, .interactive-card-subtle, .scroll-reveal";
 const REVEAL_ATTRIBUTE = "data-scroll-reveal";
 
 export function ScrollReveal() {
-  useLayoutEffect(() => {
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      motion.matches ||
       !("IntersectionObserver" in window) ||
       !("MutationObserver" in window)
     ) {
       return;
     }
 
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    const observed = new Set<Element>();
+
+    const reveal = (element: Element) => {
+      element.setAttribute(REVEAL_ATTRIBUTE, "visible");
+      observer.unobserve(element);
+      observed.delete(element);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.setAttribute(REVEAL_ATTRIBUTE, "visible");
-          observer.unobserve(entry.target);
-        });
+        for (const entry of entries) {
+          if (!observed.has(entry.target)) continue;
+          // Never hide content already in (or above) the viewport, including
+          // when restoring scroll position or navigating to an anchor.
+          if (
+            entry.isIntersecting ||
+            entry.boundingClientRect.top <= (entry.rootBounds?.bottom ?? window.innerHeight) ||
+            entry.target.contains(document.activeElement)
+          ) {
+            reveal(entry.target);
+          } else if (!entry.target.hasAttribute(REVEAL_ATTRIBUTE)) {
+            entry.target.setAttribute(REVEAL_ATTRIBUTE, "pending");
+          }
+        }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px 32px 0px", threshold: 0 },
     );
 
     const observeCard = (element: Element) => {
-      if (element.hasAttribute(REVEAL_ATTRIBUTE)) return;
-      if (element.contains(document.activeElement)) {
-        element.setAttribute(REVEAL_ATTRIBUTE, "visible");
-        return;
-      }
-      element.setAttribute(REVEAL_ATTRIBUTE, "pending");
+      if (element.hasAttribute(REVEAL_ATTRIBUTE) || observed.has(element)) return;
+      observed.add(element);
       observer.observe(element);
     };
 
     const scan = (root: ParentNode) => {
-      if (root instanceof Element && root.matches(CARD_SELECTOR)) {
-        observeCard(root);
-      }
+      if (root instanceof Element && root.matches(CARD_SELECTOR)) observeCard(root);
       root.querySelectorAll(CARD_SELECTOR).forEach(observeCard);
     };
 
@@ -48,16 +62,30 @@ export function ScrollReveal() {
       const cards: Element[] = [];
       if (root.matches(CARD_SELECTOR)) cards.push(root);
       cards.push(...root.querySelectorAll(CARD_SELECTOR));
-      cards.forEach((card) => {
-        if (card.getAttribute(REVEAL_ATTRIBUTE) !== "pending") return;
+      for (const card of cards) {
+        if (!observed.delete(card)) continue;
         observer.unobserve(card);
         card.removeAttribute(REVEAL_ATTRIBUTE);
-      });
+      }
     };
 
-    scan(document);
+    const focusCard = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return;
+      let card = event.target.closest(CARD_SELECTOR);
+      while (card && main.contains(card)) {
+        if (observed.has(card)) reveal(card);
+        card = card.parentElement?.closest(CARD_SELECTOR) ?? null;
+      }
+    };
+
+    const clearPending = () => {
+      observed.forEach((element) => element.removeAttribute(REVEAL_ATTRIBUTE));
+      observed.clear();
+      observer.disconnect();
+    };
 
     const mutations = new MutationObserver((records) => {
+      if (motion.matches) return;
       records.forEach((record) => {
         record.removedNodes.forEach(release);
         record.addedNodes.forEach((node) => {
@@ -65,14 +93,22 @@ export function ScrollReveal() {
         });
       });
     });
-    mutations.observe(document.body, { childList: true, subtree: true });
+
+    const syncMotion = () => {
+      if (motion.matches) clearPending();
+      else scan(main);
+    };
+
+    scan(main);
+    mutations.observe(main, { childList: true, subtree: true });
+    main.addEventListener("focusin", focusCard);
+    motion.addEventListener("change", syncMotion);
 
     return () => {
       mutations.disconnect();
-      observer.disconnect();
-      document
-        .querySelectorAll(`[${REVEAL_ATTRIBUTE}="pending"]`)
-        .forEach((element) => element.removeAttribute(REVEAL_ATTRIBUTE));
+      clearPending();
+      main.removeEventListener("focusin", focusCard);
+      motion.removeEventListener("change", syncMotion);
     };
   }, []);
 

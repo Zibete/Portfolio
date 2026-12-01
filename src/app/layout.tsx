@@ -11,11 +11,13 @@ import { cn } from "@/lib/utils";
 
 const manrope = Manrope({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-sans",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-display",
 });
 

@@ -43,7 +43,7 @@ export function AutomationProjects({ entries }: { entries: ContentEntry<ProjectF
                 {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} /> : <SolutionFlow slug={slug} />}
                 <div className="flex flex-wrap gap-2">{entry.frontmatter.stack?.slice(0, 4).map((item) => <TagChip key={item} label={item} />)}</div>
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="outline" asChild className="min-h-10"><Link href={`/projects/${slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>Ver caso completo <ArrowRight /></Link></Button>
+                  <Button variant="outline" asChild className="min-h-10"><Link prefetch={false} href={`/projects/${slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>Ver caso completo <ArrowRight /></Link></Button>
                   {slug === "mail-merge-zb" && entry.frontmatter.githubUrl ? <Button variant="ghost" asChild className="min-h-10"><a href={entry.frontmatter.githubUrl} aria-label={`Código público: ${entry.frontmatter.title}`} target="_blank" rel="noreferrer">Código público <ArrowUpRight /></a></Button> : null}
                 </div>
               </article>

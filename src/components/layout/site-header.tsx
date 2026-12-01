@@ -16,6 +16,7 @@ export function SiteHeader() {
     <header className="top-0 z-50 border-b border-transparent py-3 md:sticky">
       <Container className="flex flex-col gap-3 rounded-2xl border border-border/55 bg-background/76 px-4 py-3 shadow-[0_22px_70px_-56px_rgb(15_23_42_/_0.5)] backdrop-blur-xl dark:bg-background/44 dark:shadow-[0_22px_72px_-58px_rgb(0_0_0_/_0.82)] md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-3xl md:px-5">
         <Link
+          prefetch={false}
           href="/"
           className="group flex w-fit flex-col motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
         >
@@ -60,6 +61,7 @@ export function SiteHeader() {
                 </Button>
               ) : (
                 <Link
+                  prefetch={false}
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}

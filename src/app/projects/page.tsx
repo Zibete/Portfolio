@@ -88,7 +88,7 @@ export default async function ProjectsPage() {
                     </div>
                   </div>
 
-                  {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} /> : null}
+                  {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1152px) 480px, (min-width: 1024px) calc(50vw - 82px), (min-width: 640px) calc(100vw - 106px), calc(100vw - 90px)" /> : null}
                   {showCover && entry.frontmatter.coverImage ? (
                     <div className="w-full overflow-hidden rounded-[1.5rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
                       <div className="relative aspect-[16/9] w-full">

@@ -1,3 +1,7 @@
 # Verification
 
 Ejecutar `node --test tests/*.test.mjs`, `npm run lint`, `npx tsc --noEmit` y `npm run build`. Verificar las siete portadas a 320, 768 y 1440 px, sin recorte ni overflow; probar ampliación por teclado, foco visible, enlaces y temas. Confirmar anonimización y fidelidad de los ejemplos. Comprobar que las tarjetas de automatización y evidencia conservan su altura natural, sin estiramiento por la grilla. Verificar la aparición progresiva al entrar en viewport en todas las páginas, navegación interna, fallback sin JavaScript y respeto de `prefers-reduced-motion`. No publicar imágenes con identificadores reales ni presentar resultados sintéticos como evidencia funcional.
+
+## Rendimiento — línea base no controlada
+
+Lighthouse 13.5.0, Home preview: performance 43, LCP 7.8 s (párrafo del hero), FCP 1.7 s, TBT 6364 ms, CLS 0. Una extensión registra 6040 ms de CPU; los hallazgos de JS/CSS sin uso corresponden principalmente a extensiones. Las portadas y retrato presentan ahorro potencial de 95 KiB según Lighthouse. No atribuir la mejora posterior a los cambios sin repetir la prueba en condiciones equivalentes. Revisar LCP ≤2.5 s, TBT ≤200 ms, CLS ≤0.1 como metas de laboratorio, no como resultados obtenidos. Conservar noindex del preview.

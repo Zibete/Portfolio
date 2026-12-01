@@ -8,12 +8,17 @@ test("El reveal se monta una sola vez desde el shell común del sitio", async ()
   const shell = await source("src/components/layout/site-shell.tsx");
   const component = await source("src/components/shared/scroll-reveal.tsx");
   assert.match(shell, /<ScrollReveal\s*\/>/);
-  assert.match(component, /useLayoutEffect/);
+  assert.match(component, /useEffect/);
   assert.match(component, /IntersectionObserver/);
   assert.match(component, /observer\.unobserve/);
   assert.match(component, /MutationObserver/);
   assert.match(component, /record\.addedNodes/);
   assert.match(component, /record\.removedNodes/);
+  assert.doesNotMatch(component, /useLayoutEffect/);
+  assert.match(component, /entry\.boundingClientRect\.top/);
+  assert.match(component, /mutations\.observe\(main,/);
+  assert.match(component, /focusin/);
+  assert.match(component, /motion\.addEventListener\("change"/);
 });
 
 test("El reveal respeta movimiento reducido y mantiene el contenido visible ante fallbacks", async () => {
