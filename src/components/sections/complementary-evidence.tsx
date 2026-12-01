@@ -88,8 +88,7 @@ export function ComplementaryEvidence({
                         {source.label}
                       </a>
                     </li>
-                  );
-          })}
+                  ))}
                 </ul>
                 <p className="mt-5 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
                 <Link
@@ -102,7 +101,8 @@ export function ComplementaryEvidence({
                 </Link>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </Container>
     </section>
