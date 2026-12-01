@@ -35,3 +35,14 @@ test("Las animaciones fuera de pantalla no reservan capas de composición perman
   assert.doesNotMatch(pending, /will-change/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+test("Los componentes globales de cliente reciben solo los datos de configuración necesarios", async () => {
+  const header = await source("src/components/layout/site-header.tsx");
+  const shell = await source("src/components/layout/site-shell.tsx");
+  const provider = await source("src/components/shared/theme-provider.tsx");
+  const layout = await source("src/app/layout.tsx");
+  assert.doesNotMatch(header, /content\/site\/site-config/);
+  assert.doesNotMatch(provider, /content\/site\/site-config/);
+  assert.match(shell, /<SiteHeader name=\{siteConfig.name\} navItems=\{siteConfig.navItems\}/);
+  assert.match(layout, /<ThemeProvider defaultTheme=\{siteConfig.defaultTheme\}/);
+});

@@ -7,9 +7,9 @@ import { Container } from "@/components/shared/container";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/content/site/site-config";
+import type { SiteNavItem } from "@/types/site";
 
-export function SiteHeader() {
+export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNavItem[] }) {
   const pathname = usePathname();
 
   return (
@@ -24,13 +24,13 @@ export function SiteHeader() {
             Portfolio
           </span>
           <span className="text-sm font-semibold text-foreground transition-colors duration-200 group-hover:text-primary">
-            {siteConfig.name}
+            {name}
           </span>
         </Link>
 
         <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
           <nav aria-label="Navegación principal" className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-border/50 bg-card/58 p-1.5 backdrop-blur dark:bg-card/24 md:rounded-3xl">
-            {siteConfig.navItems.map((item) => {
+            {navItems.map((item) => {
               const isActive = item.download
                 ? false
                 : item.href === "/"

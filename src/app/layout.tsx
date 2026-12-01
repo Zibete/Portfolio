@@ -84,7 +84,7 @@ export default function RootLayout({
       className={cn(manrope.variable, spaceGrotesk.variable)}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
-        <ThemeProvider>
+        <ThemeProvider defaultTheme={siteConfig.defaultTheme}>
           <SiteShell>{children}</SiteShell>
           <Analytics />
         </ThemeProvider>

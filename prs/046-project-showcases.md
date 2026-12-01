@@ -23,3 +23,4 @@ Rama: feat/project-showcases
 - Tamaños de portadas ajustados al contenedor; originales intactos.
 - Prefetch secundario desactivado y reveal fuera de la fase de layout.
 - Pruebas de contrato y protocolo de medición Lighthouse sin extensiones.
+- Configuración editorial fuera del grafo cliente global y actualización del contrato de altura natural de las tarjetas.

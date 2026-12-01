@@ -5,3 +5,5 @@ Ejecutar `node --test tests/*.test.mjs`, `npm run lint`, `npx tsc --noEmit` y `n
 ## Rendimiento — línea base no controlada
 
 Lighthouse 13.5.0, Home preview: performance 43, LCP 7.8 s (párrafo del hero), FCP 1.7 s, TBT 6364 ms, CLS 0. Una extensión registra 6040 ms de CPU; los hallazgos de JS/CSS sin uso corresponden principalmente a extensiones. Las portadas y retrato presentan ahorro potencial de 95 KiB según Lighthouse. No atribuir la mejora posterior a los cambios sin repetir la prueba en condiciones equivalentes. Revisar LCP ≤2.5 s, TBT ≤200 ms, CLS ≤0.1 como metas de laboratorio, no como resultados obtenidos. Conservar noindex del preview.
+
+Los componentes cliente globales reciben solo navegación, nombre y tema desde el servidor; no importan el objeto editorial completo. El retrato conserva carga eager para escritorio sin preload forzado. El reporte de CSS (15 KiB transferidos) y fuentes (dos WOFF2, 47 KiB) no justifica eliminar estilos o tipografías; se explicita swap. Mantener Next.js y su bundle base sin cambios de compatibilidad.
