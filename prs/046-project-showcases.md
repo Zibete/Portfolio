@@ -12,10 +12,14 @@ Rama: feat/project-showcases
 ## Commits incluidos
 
 - feat: prepare project showcases and value-led narratives
+- perf: prioritize initial content and reduce portfolio loading work
+- perf: preserve desktop portrait loading and remove redundant motion delays
+- perf: keep editorial config out of global client bundle
+- fix: restore deliberate viewport card reveal
 
 ## Validación
 
-- Pendiente de incorporar los siete WebP revisados y verificar CI y QA visual.
+- Siete portadas WebP incorporadas; validación visual final por el usuario y suite local completa pendientes.
 
 ## Rendimiento
 
@@ -24,3 +28,8 @@ Rama: feat/project-showcases
 - Prefetch secundario desactivado y reveal fuera de la fase de layout.
 - Pruebas de contrato y protocolo de medición Lighthouse sin extensiones.
 - Configuración editorial fuera del grafo cliente global y actualización del contrato de altura natural de las tarjetas.
+
+## Ajuste visual final
+
+- Reveal al entrar 56 px en viewport, 740 ms de transición y 90 ms de espera. Hero inmediato; foco y movimiento reducido sin espera.
+- Segunda medición aportada antes del ajuste: 55 performance, LCP 4.0 s, CLS 0; persiste advertencia de extensiones.

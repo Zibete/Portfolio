@@ -44,3 +44,19 @@ test("Las tarjetas interactivas y las superficies editoriales usan el mismo reve
     assert.match(await source(path), /scroll-reveal/);
   }
 });
+
+test("El reveal espera a que la tarjeta entre en pantalla sin retrasar el contenido inicial", async () => {
+  const component = await source("src/components/shared/scroll-reveal.tsx");
+  const styles = await source("src/app/globals.css");
+  assert.match(component, /rootMargin: "0px 0px -56px 0px"/);
+  assert.match(component, /!pending && entry\.boundingClientRect\.top < window\.innerHeight/);
+  assert.match(component, /pending && \(entry\.isIntersecting \|\| entry\.boundingClientRect\.top <= 0\)/);
+  assert.match(component, /if \(!motion\.matches\) scan\(main\)/);
+  const visible = styles.match(/\[data-scroll-reveal="visible"\]\s*\{([^}]+)\}/)?.[1];
+  assert.ok(visible);
+  assert.match(visible, /opacity 740ms[^;]*90ms/);
+  assert.match(visible, /translate 740ms[^;]*90ms/);
+  const focus = styles.match(/\[data-scroll-reveal="visible"\]:focus-within\s*\{([^}]+)\}/)?.[1];
+  assert.ok(focus);
+  assert.doesNotMatch(focus, /opacity \d+ms|translate \d+ms/);
+});

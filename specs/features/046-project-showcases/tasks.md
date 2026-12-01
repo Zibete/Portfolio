@@ -13,3 +13,4 @@
 - [x] Hacer reveal no bloqueante y sin capas persistentes.
 - [x] Agregar pruebas de contrato de rendimiento.
 - [ ] Repetir Lighthouse móvil sin extensiones (tres ejecuciones) y validar efectos en ambos temas.
+- [x] Recuperar el reveal perceptible al scrollear, sin ocultar el contenido inicial.

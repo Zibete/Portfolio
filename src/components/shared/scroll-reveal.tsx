@@ -9,7 +9,6 @@ export function ScrollReveal() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (
-      motion.matches ||
       !("IntersectionObserver" in window) ||
       !("MutationObserver" in window)
     ) {
@@ -30,20 +29,21 @@ export function ScrollReveal() {
       (entries) => {
         for (const entry of entries) {
           if (!observed.has(entry.target)) continue;
-          // Never hide content already in (or above) the viewport, including
-          // when restoring scroll position or navigating to an anchor.
+          const pending = entry.target.getAttribute(REVEAL_ATTRIBUTE) === "pending";
+          // First observation: never hide content already in or above the
+          // viewport. Subsequent observations use the inset reveal boundary.
           if (
-            entry.isIntersecting ||
-            entry.boundingClientRect.top <= (entry.rootBounds?.bottom ?? window.innerHeight) ||
-            entry.target.contains(document.activeElement)
+            entry.target.contains(document.activeElement) ||
+            (!pending && entry.boundingClientRect.top < window.innerHeight) ||
+            (pending && (entry.isIntersecting || entry.boundingClientRect.top <= 0))
           ) {
             reveal(entry.target);
-          } else if (!entry.target.hasAttribute(REVEAL_ATTRIBUTE)) {
+          } else if (!pending) {
             entry.target.setAttribute(REVEAL_ATTRIBUTE, "pending");
           }
         }
       },
-      { rootMargin: "0px 0px 32px 0px", threshold: 0 },
+      { rootMargin: "0px 0px -56px 0px", threshold: 0 },
     );
 
     const observeCard = (element: Element) => {
@@ -99,7 +99,7 @@ export function ScrollReveal() {
       else scan(main);
     };
 
-    scan(main);
+    if (!motion.matches) scan(main);
     mutations.observe(main, { childList: true, subtree: true });
     main.addEventListener("focusin", focusCard);
     motion.addEventListener("change", syncMotion);
