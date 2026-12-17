@@ -6,18 +6,6 @@ import { profileContent } from "@/content/site/profile-content";
 import { createPageMetadata } from "@/lib/site";
 import { getExperienceEntries } from "@/lib/mdx";
 
-const experienceCardMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-] as const;
-
-const signalMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-] as const;
-
 export const metadata = createPageMetadata({
   title: profileContent.experience.eyebrow,
   description: profileContent.experience.description,
@@ -31,8 +19,8 @@ export default async function ExperiencePage() {
   );
 
   return (
-    <section className="pt-10 pb-12 sm:pt-12 sm:pb-16">
-      <Container className="space-y-8">
+    <section className="pt-8 pb-10 sm:pt-10 sm:pb-14">
+      <Container className="space-y-6">
         <PageIntro
           eyebrow={experience.eyebrow}
           title={experience.title}
@@ -43,20 +31,20 @@ export default async function ExperiencePage() {
           eyebrow={experience.rolesSection.eyebrow}
           title={experience.rolesSection.title}
           description={experience.rolesSection.description}
-          contentClassName="ml-2 space-y-4 border-l border-border/75 pl-6 sm:ml-3 sm:pl-8"
+          contentClassName="ml-2 space-y-4 border-l-2 border-signal/40 pl-6 sm:ml-3 sm:pl-8"
         >
-          {entries.map((entry, index) => (
+          {entries.map((entry) => (
             <div
               key={entry.slug}
-              className={"motion-enter relative " + (experienceCardMotionDelays[index] ?? "motion-delay-4")}
+              className="relative"
             >
               <span
                 aria-hidden="true"
                 className="absolute -left-[31px] top-6 size-3 rounded-full border-2 border-signal bg-card sm:-left-[39px]"
               />
-              <article className="scroll-reveal rounded-2xl border border-border/70 bg-background/72 p-5 dark:bg-background/10 sm:p-6">
+              <article className="scroll-reveal surface-inset p-5 sm:p-6">
                 {entry.frontmatter.company ? (
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                     {entry.frontmatter.company}
                   </p>
                 ) : null}
@@ -65,7 +53,7 @@ export default async function ExperiencePage() {
                     {entry.frontmatter.period}
                   </p>
                 ) : null}
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)]">
+                <h3 className="mt-3 text-xl font-semibold leading-tight tracking-tight sm:text-2xl text-foreground [font-family:var(--font-display)]">
                   {entry.frontmatter.title}
                 </h3>
                 <p className="mt-2 max-w-3xl text-sm leading-7 text-muted-foreground">
@@ -92,12 +80,12 @@ export default async function ExperiencePage() {
           {experience.metrics.map((item) => (
             <div
               key={item.label}
-              className="scroll-reveal rounded-2xl border border-border/70 bg-background/72 p-5 dark:bg-background/10"
+              className="scroll-reveal surface-inset p-5"
             >
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 {item.label}
               </p>
-              <p className="mt-3 text-base font-semibold leading-7 text-foreground">
+              <p className="mt-3 text-lg font-semibold leading-7 text-foreground [font-family:var(--font-display)]">
                 {item.value}
               </p>
             </div>
@@ -110,12 +98,11 @@ export default async function ExperiencePage() {
           description={experience.repeatableSignalsSection.description}
           contentClassName="grid gap-4 md:grid-cols-3"
         >
-          {experience.repeatableSignals.map((item, index) => (
+          {experience.repeatableSignals.map((item) => (
             <div
               key={item.title}
-              className={`motion-enter ${signalMotionDelays[index] ?? "motion-delay-4"}`}
             >
-              <div className="interactive-card rounded-[1.5rem] border border-border/70 bg-background/72 p-4 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] backdrop-blur dark:bg-background/10">
+              <div className="surface-inset scroll-reveal p-4">
                 <p className="text-sm font-semibold text-foreground">
                   {item.title}
                 </p>

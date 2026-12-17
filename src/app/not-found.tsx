@@ -15,11 +15,10 @@ export default function NotFound() {
   return (
     <section className="py-20 sm:py-28">
       <Container className="max-w-3xl">
-        <div className="interactive-card relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/78 p-8 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.35)] backdrop-blur-xl sm:p-10">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,_rgb(84_139_255_/_0.12),_transparent)] dark:bg-[linear-gradient(180deg,_rgb(84_139_255_/_0.14),_transparent)]" />
+        <div className="surface-panel p-6 sm:p-10">
           <div className="relative space-y-6">
             <div className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-[0.32em] text-primary">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-signal">
                 Error 404
               </p>
               <h1 className="text-3xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl">

@@ -19,7 +19,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h2: ({ className, ...props }: ComponentPropsWithoutRef<"h2">) => (
       <h2
         className={[
-          "text-2xl font-semibold tracking-tight text-foreground",
+          "text-2xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)]",
           className,
         ]
           .filter(Boolean)
@@ -29,7 +29,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     p: ({ className, ...props }: ComponentPropsWithoutRef<"p">) => (
       <p
-        className={["leading-7 text-muted-foreground", className]
+        className={["max-w-[75ch] text-base leading-7 text-muted-foreground", className]
           .filter(Boolean)
           .join(" ")}
         {...props}
@@ -37,7 +37,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     ul: ({ className, ...props }: ComponentPropsWithoutRef<"ul">) => (
       <ul
-        className={["list-disc space-y-2 pl-5 text-muted-foreground", className]
+        className={["max-w-[75ch] list-disc space-y-2 pl-5 leading-7 text-muted-foreground", className]
           .filter(Boolean)
           .join(" ")}
         {...props}
@@ -46,7 +46,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ol: ({ className, ...props }: ComponentPropsWithoutRef<"ol">) => (
       <ol
         className={[
-          "list-decimal space-y-2 pl-5 text-muted-foreground",
+          "max-w-[75ch] list-decimal space-y-2 pl-5 leading-7 text-muted-foreground",
           className,
         ]
           .filter(Boolean)
@@ -60,7 +60,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     }: ComponentPropsWithoutRef<"blockquote">) => (
       <blockquote
         className={[
-          "border-l-2 border-primary/40 pl-4 italic text-muted-foreground",
+          "border-l-2 border-signal/50 pl-4 italic text-muted-foreground",
           className,
         ]
           .filter(Boolean)

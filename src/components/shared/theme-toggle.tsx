@@ -21,6 +21,7 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="sm"
+      className="min-h-9 min-w-9"
       aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >

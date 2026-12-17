@@ -35,7 +35,7 @@ export function ProjectShowcase({ showcase, title, sizes = "(min-width: 1152px) 
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Ampliar imagen de ${title} (abre en otra pestaña)`}
-        className="group block overflow-hidden rounded-xl border border-border/70 bg-[#080f1b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+        className="group block overflow-hidden rounded-xl border border-border bg-[#080f1b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       >
         <Image
           src={showcase.src}
@@ -49,7 +49,7 @@ export function ProjectShowcase({ showcase, title, sizes = "(min-width: 1152px) 
       </a>
       <figcaption className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs leading-5 text-muted-foreground">
         <span>Vista ilustrativa · Datos de demostración</span>
-        <span className="inline-flex items-center gap-1"><Maximize2 aria-hidden="true" className="size-3.5" /> Ampliar imagen</span>
+        <span className="inline-flex items-center gap-1 text-primary"><Maximize2 aria-hidden="true" className="size-3.5" /> Ampliar imagen</span>
       </figcaption>
     </figure>
   );

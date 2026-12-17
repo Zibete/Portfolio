@@ -9,18 +9,6 @@ import { createPageMetadata } from "@/lib/site";
 import { getExperienceEntries } from "@/lib/mdx";
 import { siteConfig } from "@/content/site/site-config";
 
-const highlightMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-] as const;
-
-const principleMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-] as const;
-
 export const metadata = createPageMetadata({
   title: profileContent.about.eyebrow,
   description: profileContent.about.description,
@@ -32,20 +20,33 @@ export default async function AboutPage() {
   const milestones = await getExperienceEntries();
 
   return (
-    <section className="pt-10 pb-12 sm:pt-12 sm:pb-16">
-      <Container>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
-          <div className="space-y-8">
-            <PageIntro
-              eyebrow={about.eyebrow}
-              title={about.title}
-              description={about.description}
-            />
+    <section className="pt-8 pb-10 sm:pt-10 sm:pb-14">
+      <Container className="space-y-6">
+        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <PageIntro
+            eyebrow={about.eyebrow}
+            title={about.title}
+            description={about.description}
+          />
+          <div className="surface-panel mx-auto w-full max-w-[16rem] p-2">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted">
+              <Image
+                src={siteConfig.assets.profileImagePath}
+                alt={siteConfig.assets.profileImageAlt}
+                fill
+                sizes="256px"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
 
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          <div className="min-w-0 space-y-4">
             <PageSection
               title={about.journeySection.title}
               description={about.journeySection.description}
-              contentClassName="border-l border-border/75 pl-6"
+              contentClassName="border-l-2 border-signal/40 pl-6"
             >
               <ol className="space-y-5">
                 {milestones.map((entry) => (
@@ -82,9 +83,9 @@ export default async function AboutPage() {
               {about.highlights.map((item, index) => (
                 <div
                   key={item.title}
-                  className={`motion-enter ${highlightMotionDelays[index] ?? "motion-delay-4"} ${index === 0 ? "sm:col-span-2" : ""}`}
+                  className={index === 0 ? "sm:col-span-2" : undefined}
                 >
-                  <div className="interactive-card rounded-[1.5rem] border border-border/70 bg-background/72 p-4 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] backdrop-blur dark:bg-background/10">
+                  <div className="surface-inset scroll-reveal p-4">
                     <p className="text-sm font-semibold text-foreground">
                       {item.title}
                     </p>
@@ -105,9 +106,9 @@ export default async function AboutPage() {
               {about.principles.map((item, index) => (
                 <div
                   key={item}
-                  className={`motion-enter ${principleMotionDelays[index] ?? "motion-delay-4"} ${index === 0 ? "sm:col-span-2" : ""}`}
+                  className={index === 0 ? "sm:col-span-2" : undefined}
                 >
-                  <div className="interactive-card rounded-[1.5rem] border border-border/70 bg-background/72 p-4 text-sm leading-6 text-muted-foreground shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] backdrop-blur dark:bg-background/10">
+                  <div className="surface-inset scroll-reveal p-4 text-sm leading-6 text-muted-foreground">
                     {item}
                   </div>
                 </div>
@@ -116,22 +117,6 @@ export default async function AboutPage() {
           </div>
 
           <div className="grid gap-4">
-            <div className="motion-enter motion-delay-3">
-              <div className="interactive-card rounded-[1.75rem] border border-border/70 bg-background/78 p-3 shadow-[0_22px_64px_-54px_rgb(15_23_42_/_0.3)] backdrop-blur dark:bg-card/76">
-                <div className="overflow-hidden rounded-[1.35rem] border border-border/60 bg-background/70 dark:bg-background/10">
-                  <div className="relative aspect-[4/5] w-full">
-                    <Image
-                      src={siteConfig.assets.profileImagePath}
-                      alt={siteConfig.assets.profileImageAlt}
-                      fill
-                      sizes="(min-width: 1024px) 20rem, 100vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <PageAside
               eyebrow={about.aside.eyebrow}
               title={about.aside.title}
@@ -141,7 +126,7 @@ export default async function AboutPage() {
                 {about.aside.items.map((item) => (
                   <div
                     key={item.title}
-                    className="interactive-card rounded-[1.25rem] border border-border/70 bg-background/72 px-4 py-3 dark:bg-background/10"
+                    className="surface-inset px-4 py-3"
                   >
                     <p className="text-sm font-semibold text-foreground">{item.title}</p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">

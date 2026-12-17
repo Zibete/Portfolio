@@ -6,13 +6,6 @@ import { TagChip } from "@/components/shared/tag-chip";
 import { profileContent } from "@/content/site/profile-content";
 import { createPageMetadata } from "@/lib/site";
 
-const skillGroupMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-  "motion-delay-5",
-] as const;
-
 export const metadata = createPageMetadata({
   title: profileContent.skills.eyebrow,
   description: profileContent.skills.description,
@@ -23,15 +16,15 @@ export default function SkillsPage() {
   const { skills } = profileContent;
 
   return (
-    <section className="pt-10 pb-12 sm:pt-12 sm:pb-16">
-      <Container className="space-y-8">
+    <section className="pt-8 pb-10 sm:pt-10 sm:pb-14">
+      <Container className="space-y-6">
         <PageIntro
           eyebrow={skills.eyebrow}
           title={skills.title}
           description={skills.description}
         />
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <PageSection
             eyebrow={skills.groupsSection.eyebrow}
             title={skills.groupsSection.title}
@@ -41,10 +34,10 @@ export default function SkillsPage() {
             {skills.groups.map((group, index) => (
               <div
                 key={group.title}
-                className={`motion-enter ${skillGroupMotionDelays[index] ?? "motion-delay-5"}`}
+                className={index === 0 ? "md:col-span-2" : undefined}
               >
-                <div className="interactive-card rounded-[1.5rem] border border-border/70 bg-background/72 p-5 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] backdrop-blur dark:bg-background/10">
-                  <p className="text-base font-semibold text-foreground">
+                <div className="surface-inset scroll-reveal p-5">
+                  <p className="text-lg font-semibold leading-tight text-foreground [font-family:var(--font-display)]">
                     {group.title}
                   </p>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">
@@ -70,7 +63,7 @@ export default function SkillsPage() {
               {skills.aside.items.map((item) => (
                 <div
                   key={item.title}
-                  className="interactive-card rounded-[1.25rem] border border-border/70 bg-background/72 px-4 py-3 dark:bg-background/10"
+                  className="surface-inset px-4 py-3"
                 >
                   <p className="text-sm font-semibold text-foreground">{item.title}</p>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">

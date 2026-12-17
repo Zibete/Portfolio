@@ -101,8 +101,8 @@ export default async function ProjectDetailPage({
   const hasGitHubBlock = Boolean(githubUrl || entry.frontmatter.demoUrl);
 
   return (
-    <section className="py-12 sm:py-20">
-      <Container className="space-y-8">
+    <section className="py-8 sm:py-12">
+      <Container className="space-y-6">
         <div className="space-y-6">
           <Button variant="ghost" asChild className="w-fit">
             <Link href="/projects">
@@ -129,10 +129,10 @@ export default async function ProjectDetailPage({
           </PageIntro>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
-          <PageSection contentClassName="space-y-6">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+          <PageSection contentClassName="space-y-7">
             {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), calc(100vw - 48px)" /> : entry.frontmatter.coverImage ? (
-              <div className="interactive-card-subtle overflow-hidden rounded-[1.75rem] border border-border/70 bg-background/72 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] dark:bg-background/10">
+              <div className="surface-inset overflow-hidden">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
                     src={entry.frontmatter.coverImage}
