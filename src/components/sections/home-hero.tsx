@@ -9,12 +9,12 @@ export function HomeHero() {
   const { primaryCta, secondaryCta } = siteConfig.hero;
 
   return (
-    <section className="pb-8 pt-8 sm:pb-10 sm:pt-13">
-      <Container className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:items-center lg:gap-x-12 lg:gap-y-6">
-        <div className="min-w-0 space-y-6">
+    <section className="pb-3 pt-6 sm:pb-4 sm:pt-8">
+      <Container className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
+        <div className="surface-panel flex min-w-0 flex-col justify-center gap-5 p-5 sm:p-8">
           <div className="space-y-4">
             <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">
                 {siteConfig.hero.eyebrow}
               </p>
               <p className="text-sm text-muted-foreground">
@@ -22,15 +22,15 @@ export function HomeHero() {
               </p>
             </div>
 
-            <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight text-foreground [font-family:var(--font-display)] sm:text-6xl">
+            <h1 className="text-[clamp(2.5rem,5.3vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground [font-family:var(--font-display)] sm:text-6xl">
               {siteConfig.name}
             </h1>
 
             <div className="max-w-2xl space-y-4">
-              <p className="text-2xl font-medium leading-snug text-foreground sm:text-3xl">
+              <p className="text-xl font-medium leading-snug text-foreground sm:text-[1.7rem]">
                 {siteConfig.hero.title}
               </p>
-              <p className="text-base leading-7 text-muted-foreground sm:text-lg">
+              <p className="text-base leading-7 text-muted-foreground">
                 {siteConfig.hero.description}
               </p>
             </div>
@@ -75,14 +75,13 @@ export function HomeHero() {
             </Button>
           </div>
 
+          <p className="border-l-2 border-signal/70 pl-3 text-sm leading-6 text-muted-foreground">
+            {siteConfig.hero.impactStatement}
+          </p>
         </div>
 
-        <p className="w-full border-l-2 border-signal/70 pl-4 text-sm leading-6 text-muted-foreground lg:col-span-2 lg:row-start-2">
-          {siteConfig.hero.impactStatement}
-        </p>
-
-        <div className="mx-auto w-full max-w-[16rem] sm:max-w-[19rem] lg:col-start-2 lg:row-start-1 lg:max-w-[20rem]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] border border-border/70 bg-muted shadow-[0_20px_60px_-42px_rgb(15_23_42_/_0.4)]">
+        <div className="mx-auto w-full max-w-[16rem] self-center sm:max-w-[19rem] lg:col-start-2 lg:row-start-1 lg:max-w-[20rem]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted">
             <Image
               src={siteConfig.assets.profileImagePath}
               alt={siteConfig.assets.profileImageAlt}
