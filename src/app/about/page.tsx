@@ -22,7 +22,7 @@ export default async function AboutPage() {
   return (
     <section className="pt-8 pb-10 sm:pt-10 sm:pb-14">
       <Container className="space-y-6">
-        <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <PageIntro
             eyebrow={about.eyebrow}
             title={about.title}

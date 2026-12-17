@@ -10,13 +10,15 @@ const complementaryPage = await readFile(new URL("../src/components/sections/com
 test("El listado compacta sus separaciones y conserva las cards de estudio", () => {
   assert.match(listPage, /className="pt-8 pb-10 sm:pt-10 sm:pb-13"/);
   assert.match(listPage, /className="space-y-6"/);
-  assert.match(listPage, /className="grid gap-4"/);
+  assert.match(listPage, /grid items-start gap-4 lg:grid-cols-2/);
+  assert.match(listPage, /const wide = entry.frontmatter.featured \|\| entry.slug === "finance-toolkit" \|\| entry.slug === "mail-merge-zb"/);
+  assert.match(listPage, /wide \? "lg:col-span-2" : ""/);
   assert.match(listPage, /Caso de automatización/);
 });
 
 test("El detalle compacta el espacio exterior y respeta la preferencia de imagen", () => {
-  assert.match(detailPage, /className="py-12 sm:py-20"/);
-  assert.match(detailPage, /<Container className="space-y-8">/);
+  assert.match(detailPage, /className="py-8 sm:py-12"/);
+  assert.match(detailPage, /<Container className="space-y-6">/);
   assert.match(detailPage, /coverImageFit === "contain"/);
   assert.match(listPage, /coverImageFit === "contain"/);
 });
@@ -36,7 +38,9 @@ test("El listado prioriza las portadas y mantiene el diagrama como respaldo", ()
 
 
 test("Las tarjetas de portada conservan su altura natural y no usan subgrillas que las estiren", () => {
-  assert.match(automationPage, /className="grid items-start gap-4 lg:grid-cols-2"/);
+  assert.match(automationPage, /grid items-start gap-4 lg:grid-cols-2/);
+  assert.match(automationPage, /const wide = slug === "finance-toolkit" \|\| slug === "mail-merge-zb"/);
+  assert.match(automationPage, /wide \? "lg:col-span-2" : ""/);
   assert.doesNotMatch(automationPage, /lg:row-span-4|lg:grid-rows-subgrid/);
   assert.doesNotMatch(automationPage, /className="mt-auto flex flex-wrap gap-2/);
   assert.match(complementaryPage, /grid items-start gap-5/);

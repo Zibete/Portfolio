@@ -40,14 +40,14 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               const className = cn(
-                "nav-pill shrink-0 whitespace-nowrap text-[0.8rem] font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                "nav-pill shrink-0 whitespace-nowrap text-xs sm:text-[0.8rem] font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
               );
 
               return item.download || item.external ? (
                 <Button
                   key={item.href}
                   asChild
-                  className="shrink-0 whitespace-nowrap min-h-9"
+                  className="shrink-0 whitespace-nowrap min-h-9 px-2 sm:px-3.5"
                 >
                   <a
                     href={item.href}
@@ -56,8 +56,9 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
                     rel={item.external ? "noreferrer" : undefined}
                     aria-current={isActive ? "page" : undefined}
                     data-active={isActive ? "true" : "false"}
+                    aria-label={item.label}
                   >
-                    {item.label}
+                    {item.download ? <><span className="sm:hidden">CV</span><span className="hidden sm:inline">{item.label}</span></> : item.label}
                     <Download />
                   </a>
                 </Button>

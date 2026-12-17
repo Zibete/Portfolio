@@ -11,6 +11,7 @@ test("El reveal se monta una sola vez desde el shell común del sitio", async ()
   assert.match(component, /useEffect/);
   assert.match(component, /IntersectionObserver/);
   assert.match(component, /observer\.unobserve/);
+  assert.match(component, /element\.parentElement\?\.closest\(CARD_SELECTOR\)/);
   assert.match(component, /MutationObserver/);
   assert.match(component, /record\.addedNodes/);
   assert.match(component, /record\.removedNodes/);
@@ -56,6 +57,9 @@ test("El reveal espera a que la tarjeta entre en pantalla sin retrasar el conten
   assert.ok(visible);
   assert.match(visible, /opacity 740ms[^;]*90ms/);
   assert.match(visible, /translate 740ms[^;]*90ms/);
+  assert.match(visible, /var\(--reveal-delay, 90ms\)/);
+  assert.match(styles, /\.reveal-group > :nth-child\(3n \+ 2\)\s*\{\s*--reveal-delay: 180ms/);
+  assert.match(styles, /\.reveal-group > :nth-child\(3n\)\s*\{\s*--reveal-delay: 270ms/);
   const focus = styles.match(/\[data-scroll-reveal="visible"\]:focus-within\s*\{([^}]+)\}/)?.[1];
   assert.ok(focus);
   assert.doesNotMatch(focus, /opacity \d+ms|translate \d+ms/);

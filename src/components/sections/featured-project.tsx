@@ -91,7 +91,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:h-full lg:grid-cols-1 lg:grid-rows-2">
           <div className="h-full">
-            <div className="surface-panel scroll-reveal flex h-full flex-col justify-center p-5 sm:p-6">
+            <div className="surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                 {migrarSapImpact.observed.label}
               </p>
@@ -113,12 +113,12 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
               <p className="mt-3 text-sm leading-6 text-foreground">
                 <span className="font-semibold tabular-nums">{migrarSapImpact.observed.invoices} / {migrarSapImpact.observed.totalInvoices}</span> documentos · <span className="font-semibold tabular-nums">{migrarSapImpact.observed.suppliers}</span> proveedores
               </p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">{migrarSapImpact.observed.boundary}</p>
+              <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">{migrarSapImpact.observed.boundary}</p>
             </div>
           </div>
 
           <div className="h-full">
-            <div className="surface-panel scroll-reveal flex h-full flex-col justify-center p-5 sm:p-6">
+            <div className="surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                 {migrarSapImpact.estimated.label}
               </p>
@@ -131,7 +131,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                 {migrarSapImpact.estimated.before} <span aria-hidden="true" className="text-signal">→</span><span className="sr-only"> a </span> {migrarSapImpact.estimated.after}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{migrarSapImpact.estimated.unit}</p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">{migrarSapImpact.estimated.boundary}</p>
+              <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">{migrarSapImpact.estimated.boundary}</p>
             </div>
           </div>
         </div>

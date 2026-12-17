@@ -23,15 +23,15 @@ function ArtifactPanel({
   const { artifact } = stage;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border/75 bg-background/95 shadow-[0_24px_85px_-57px_rgb(0_0_0_/_0.5)]">
-      <div className="flex items-center justify-between gap-3 border-b border-border/70 bg-muted/65 px-4 py-3">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-border/75 bg-background shadow-[0_24px_85px_-57px_rgb(0_0_0_/_0.5)]">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/65 px-4 py-3 sm:flex-nowrap">
         <div className="flex min-w-0 items-center gap-2">
           <FileCode2 aria-hidden="true" className="size-4 shrink-0 text-primary" />
           <span className="truncate font-mono text-xs text-foreground">
             {artifact.file}
           </span>
         </div>
-        <span className="shrink-0 rounded-full border border-border/70 px-2 py-1 text-[0.65rem] text-muted-foreground">
+        <span className="max-w-full rounded-md border border-border/70 px-2 py-1 text-[0.65rem] text-muted-foreground [overflow-wrap:anywhere]">
           {artifact.origin} · fuente pública
         </span>
       </div>
@@ -42,7 +42,7 @@ function ArtifactPanel({
             <span className="w-5 shrink-0 font-mono text-xs tabular-nums text-muted-foreground/70">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <p className="min-w-0 font-mono text-xs leading-6 text-foreground/85 sm:text-sm">
+            <p className="min-w-0 font-mono text-xs leading-6 text-foreground/85 [overflow-wrap:anywhere] sm:text-sm">
               {line}
             </p>
           </div>
@@ -76,7 +76,7 @@ function TraceScene({
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">
           {stage.label}
         </p>
-        <h3 className="text-2xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">
+        <h3 className="break-words text-2xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">
           {stage.title}
         </h3>
         <p className="max-w-xl text-sm leading-6 text-muted-foreground">
@@ -206,6 +206,9 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
       className="relative scroll-mt-24 border-y border-border/50 py-8 sm:py-9"
       aria-labelledby="engineering-trace-title"
     >
+      <noscript>
+        <style>{".trace-scroller{display:none!important}.trace-static{display:grid!important}"}</style>
+      </noscript>
       <Container>
         <div className="w-full space-y-4">
           <div className="flex items-center gap-2.5">
@@ -225,10 +228,10 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
           </p>
         </div>
 
-        <div className="trace-static mt-6 grid gap-5">
+        <div className="trace-static mt-6 grid grid-cols-1 gap-5">
           {content.stages.map((stage, index) => (
             <article
-              className="scroll-reveal surface-panel p-5 sm:p-7"
+              className="scroll-reveal surface-panel min-w-0 p-5 sm:p-7"
               key={stage.id}
             >
               <p className="mb-5 font-mono text-xs text-primary">

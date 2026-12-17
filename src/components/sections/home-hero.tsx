@@ -36,8 +36,8 @@ export function HomeHero() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg">
+          <div className="flex flex-wrap gap-2">
+            <Button asChild size="lg" className="px-3 sm:px-4">
               {primaryCta.download || primaryCta.external ? (
                 <a
                   href={primaryCta.href}
@@ -55,7 +55,7 @@ export function HomeHero() {
                 </Link>
               )}
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="px-3 sm:px-4">
               {secondaryCta.download || secondaryCta.external ? (
                 <a
                   href={secondaryCta.href}
