@@ -84,12 +84,6 @@ export async function generateMetadata({
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
-  const asideMotionDelays = [
-    "motion-delay-2",
-    "motion-delay-3",
-    "motion-delay-4",
-    "motion-delay-5",
-  ] as const;
   const { slug } = await params;
   const [entry, projectModule] = await Promise.all([
     getProjectEntryBySlug(slug),
@@ -165,13 +159,11 @@ export default async function ProjectDetailPage({
             <PageAside
               eyebrow="Rol"
               description={entry.frontmatter.role ?? "Pendiente de definir"}
-              delayClassName={`motion-enter ${asideMotionDelays[0]}`}
             />
 
             <PageAside
               eyebrow="Período"
               description={entry.frontmatter.year ?? "Pendiente de definir"}
-              delayClassName={`motion-enter ${asideMotionDelays[1]}`}
             />
 
             <PageAside
@@ -180,13 +172,11 @@ export default async function ProjectDetailPage({
                 entry.frontmatter.stack?.slice(0, 4).join(" / ") ??
                 "Pendiente de definir"
               }
-              delayClassName={`motion-enter ${asideMotionDelays[2]}`}
             />
 
             {hasGitHubBlock ? (
               <PageAside
                 eyebrow="GitHub"
-                delayClassName={`motion-enter ${asideMotionDelays[3]}`}
               >
                 <div className="space-y-4 text-sm leading-6 text-muted-foreground">
                   <div className="flex flex-col gap-2">

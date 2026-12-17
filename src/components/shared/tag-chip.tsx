@@ -34,10 +34,10 @@ export function TagChip({
   return (
     <span
       className={cn(
-        "interactive-chip inline-flex items-center gap-2 rounded-full border border-border/70 font-medium",
+        "inline-flex max-w-full items-center gap-1.5 rounded-md border border-border/70 font-medium",
         variant === "marquee"
-          ? "marquee-chip bg-background/82 text-foreground shadow-sm dark:bg-background/18"
-          : "bg-background/72 text-muted-foreground dark:bg-background/14",
+          ? "marquee-chip bg-background text-foreground"
+          : "bg-background text-muted-foreground",
         sizeClassNames.chip,
         className,
       )}
@@ -45,7 +45,7 @@ export function TagChip({
     >
       <span
         className={cn(
-          "inline-flex items-center justify-center rounded-full",
+          "inline-flex shrink-0 items-center justify-center rounded-md",
           variant === "marquee" && "marquee-icon",
           sizeClassNames.icon,
           accentClassName,

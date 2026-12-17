@@ -6,7 +6,6 @@ interface PageSectionProps extends HTMLAttributes<HTMLElement> {
   title?: string;
   description?: string;
   contentClassName?: string;
-  delayClassName?: string;
 }
 
 export function PageSection({
@@ -16,21 +15,20 @@ export function PageSection({
   className,
   children,
   contentClassName,
-  delayClassName = "motion-delay-2",
   ...props
 }: PageSectionProps) {
   return (
-    <section className={cn("motion-reveal", delayClassName, className)} {...props}>
-      <div className="interactive-card rounded-[2rem] border border-border/70 bg-card/78 p-6 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.34)] backdrop-blur-xl sm:p-8">
+    <section className={cn("min-w-0", className)} {...props}>
+      <div className="surface-panel min-w-0 p-5 sm:p-7">
         {eyebrow || title || description ? (
           <div className="space-y-3">
             {eyebrow ? (
-              <p className="text-xs font-medium uppercase tracking-[0.28em] text-primary">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-signal">
                 {eyebrow}
               </p>
             ) : null}
             {title ? (
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">
+              <h2 className="text-2xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">
                 {title}
               </h2>
             ) : null}
@@ -45,7 +43,7 @@ export function PageSection({
         {children ? (
           <div
             className={cn(
-              eyebrow || title || description ? "mt-6" : undefined,
+              eyebrow || title || description ? "mt-5" : undefined,
               contentClassName,
             )}
           >
