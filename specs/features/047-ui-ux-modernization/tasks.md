@@ -8,5 +8,7 @@
 - [x] Alinear README con el orden real del Home.
 - [x] Segunda pasada: spotlight de cards y CTA, microinteracciones, header y Bento de Habilidades.
 - [x] Publicar CV en ruta estable y compatibilidad histórica.
-- [ ] Auditoría de tests de contrato, incluida la falla fiscal preexistente: diferida a un PR posterior por decisión del responsable.
-- [ ] Validación editorial del preview y aprobación del responsable.
+- [x] Validación visual y aprobación del diseño por el responsable (18/12/2026).
+- [x] Priorizar el retrato de Sobre mí y verificar Lighthouse local sin extensiones y build.
+
+Fuera del alcance de cierre: auditoría de tests de contrato (incluida la falla fiscal preexistente), rendimiento integral y accesibilidad de todas las rutas; pasan al siguiente PR.

@@ -34,7 +34,9 @@ export default async function AboutPage() {
                 src={siteConfig.assets.profileImagePath}
                 alt={siteConfig.assets.profileImageAlt}
                 fill
-                sizes="256px"
+                loading="eager"
+                fetchPriority="high"
+                sizes="238px"
                 className="object-cover object-top"
               />
             </div>

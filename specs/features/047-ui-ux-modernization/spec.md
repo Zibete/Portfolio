@@ -9,6 +9,7 @@ Modernizar la presentación integral del portfolio con composición modular de p
 - Botones y navegación: elevación de 2 px, pulsación de 1 px, animación direccional del icono en acciones y luz localizada solo en CTA primarios. Sin movimiento ni seguimiento del puntero al solicitar movimiento reducido o usar entrada táctil.
 - Publicar el PDF original suministrado por el autor en una única URL estable; redirigir las dos URLs anteriores al recurso vigente.
 - Las cards mantienen altura natural, el DOM conserva el orden de lectura y las portadas no se recortan.
+- El retrato de Sobre mí se carga inmediatamente con prioridad alta y `sizes="238px"`, sin modificar geometría ni configuración global de imágenes.
 - Animar únicamente tarjetas fuera del viewport con un único observador y espera acotada; contenido inicial y alternativa de movimiento reducido siempre visibles.
 - No introducir dependencias, modificar datos/afirmaciones, publicar nuevos recursos empresariales ni cambiar el motor del Engineering Trace.
 

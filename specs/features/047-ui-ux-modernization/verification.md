@@ -15,9 +15,9 @@ Master `f60b6f2`: lint y build correctos (en este entorno, la variable temporal 
 - Comparación visual de Home y páginas principales antes/después, modo oscuro; también revisión visual de las vistas móvil y modo claro. Se corrigió overflow del inspector estático y del título de Sobre mí, y se compactó navegación móvil sin ocultar rutas.
 - Sin cambios al contenido editorial, portadas, CV, metadata, dependencias ni repos externos. El motor del Trace se conserva; se añadió fallback sin JavaScript y wrapping de los artefactos.
 
-## Pendientes
+## Cierre y alcance diferido
 
-Validación editorial en preview de Vercel por el responsable. La auditoría de tests (incluida la aserción fiscal) se difiere a un PR posterior por decisión del autor. La accesibilidad automatizada no equivale a certificación WCAG y las mediciones locales no representan producción.
+Diseño visual del preview aprobado por el responsable el 18/12/2026. La auditoría integral de tests (incluida la aserción fiscal), rendimiento y accesibilidad se difiere a un PR posterior por decisión del autor. La accesibilidad automatizada no equivale a certificación WCAG y las mediciones locales no representan producción.
 
 ## Rendimiento local comparativo
 
@@ -33,3 +33,23 @@ Tres navegaciones alternadas por versión y ancho, contextos nuevos en Chromium 
 - Ocho análisis automatizados axe-core WCAG 2/2.1 A/AA (Home, Proyectos, Habilidades y Sobre mí en ambos temas): sin violaciones detectadas. No constituyen certificación integral.
 - PDF nuevo descargable con nombre estable y SHA-256 idéntico al original del autor; las dos URLs previas responden 308 y, al seguirlas, entregan los mismos bytes. Eliminación de copias antiguas del árbol público, no del historial.
 - Sin reejecutar, modificar ni auditar la suite de tests del repo en esta pasada, por decisión explícita del autor; la falla fiscal conocida queda registrada. No se midió LCP de producción ni se añadió instrumentación o CI.
+
+
+## Cierre — retrato de Sobre mí
+
+Los reportes aportados por el autor (Lighthouse 13.6.0, ruta /about en preview de Vercel) indican contaminación por extensiones: el JS sin usar señalado pertenece a scripts de extensiones; las dos incidencias de accesibilidad provienen de elementos inyectados. El noindex del preview se considera esperado. No se utiliza ese resultado como línea base comparativa de rendimiento del sitio.
+
+Se ajustó únicamente el componente Image del retrato: carga eager, fetchPriority high y sizes de 238 px (ancho interior real). Sin cambios de contenido, geometría ni configuración global de imágenes. Lint, tipos y build de producción correctos.
+
+Lighthouse CLI 13.6.0 en Chromium headless local sin extensiones, build de producción, una navegación por modo y versión (anterior 355fc1f frente al ajuste final):
+
+| Métrica | Móvil antes | Móvil después | Escritorio antes | Escritorio después |
+| --- | ---: | ---: | ---: | ---: |
+| Rendimiento | 92 | 97 | 100 | 100 |
+| Accesibilidad | 100 | 100 | 100 | 100 |
+| FCP | 779 ms | 767 ms | 210 ms | 211 ms |
+| LCP | 2.749 ms | 2.673 ms | 210 ms | 211 ms |
+| TBT | 234 ms | 47 ms | 0 ms | 49 ms |
+| CLS | 0 | 0 | 0 | 0 |
+
+El diagnóstico de descubrimiento del LCP móvil pasa de fallar a aprobar sus tres criterios. El retrato conserva sus dimensiones visibles (238 × 298 px); el candidato descargado sigue siendo 640 px en móvil y 256 px en escritorio. No se atribuye ahorro en bytes al ajuste ni se afirma causalidad de cada variación de las métricas; son muestras individuales de laboratorio local, no mediciones de Vercel ni de usuarios reales. Siguiente PR: medición controlada multi-ruta, auditoría de tests, rendimiento y accesibilidad. No se modificó ni reejecutó la suite de tests en el cierre.
