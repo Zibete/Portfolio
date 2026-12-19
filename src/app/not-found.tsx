@@ -38,7 +38,7 @@ export default function NotFound() {
                 </Link>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/projects">
+                <Link href="/#projects">
                   Ver proyectos
                   <ArrowRight />
                 </Link>

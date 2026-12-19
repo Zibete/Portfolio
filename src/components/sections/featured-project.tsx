@@ -20,7 +20,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
   const evidence = siteConfig.projectEvidence.cases.find((item) => item.caseHref === `/projects/${project.slug}`);
 
   return (
-    <section id="featured-project" className="scroll-mt-28 py-4 sm:py-6">
+    <section id="featured-project" aria-labelledby="featured-project-title" className="py-4 sm:py-6">
       <Container className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-stretch">
         <div className="h-full">
           <div className="interactive-card project-card surface-panel relative h-full p-5 sm:p-7">
@@ -33,9 +33,9 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                   </p>
                 </div>
                 <div className="space-y-3">
-                  <h2 className="text-3xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl">
+                  <h3 id="featured-project-title" className="text-3xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl">
                     {project.frontmatter.title}
-                  </h2>
+                  </h3>
                   <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
                     {project.frontmatter.summary}
                   </p>
@@ -77,11 +77,6 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                   <Link prefetch={false} href={`/projects/${project.slug}`}>
                     {featuredProjectContent.primaryActionLabel}
                     <ArrowRight />
-                  </Link>
-                </Button>
-                <Button variant="outline" asChild>
-                  <Link prefetch={false} href={featuredProjectContent.secondaryAction.href}>
-                    {featuredProjectContent.secondaryAction.label}
                   </Link>
                 </Button>
               </div>

@@ -5,9 +5,9 @@ import matter from "gray-matter";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Home presenta soluciones antes del inspector y conserva evidencia Android", async () => {
+test("Home agrupa todos los proyectos antes de la trayectoria y del inspector", async () => {
   const home = await source("src/app/page.tsx");
-  const order = ["<HomeHero", "<FeaturedProject", "<AutomationProjects", "<EngineeringTrace", "<ComplementaryEvidence"];
+  const order = ["<HomeHero", "<FeaturedProject", "<AutomationProjects", "<ComplementaryEvidence", "<ProfileExperience", "<SkillsSection", "<EngineeringTrace", "<ContactSection"];
   const positions = order.map((part) => home.indexOf(part));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
@@ -93,7 +93,7 @@ test("El color de selección supera 4,5:1 en ambos temas", async () => {
     return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
   };
   const pairs = [...css.matchAll(/--signal: (#[0-9a-f]{6});\s*--signal-foreground: (#[0-9a-f]{6});/gi)];
-  assert.equal(pairs.length, 2);
+  assert.equal(pairs.length, 3);
   for (const [, bg, fg] of pairs) {
     const [dark, light] = [luminance(bg), luminance(fg)].sort((a, b) => a - b);
     assert.ok((light + 0.05) / (dark + 0.05) >= 4.5);

@@ -71,7 +71,6 @@ export interface SiteProjectEvidenceContent {
 export interface SiteHomeFeaturedProjectContent {
   eyebrow: string;
   primaryActionLabel: string;
-  secondaryAction: SiteNavItem;
 }
 
 export interface SiteHomeCompositionContent {

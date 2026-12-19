@@ -17,7 +17,7 @@ export function ComplementaryEvidence({
   const singleCase = cases.length === 1;
 
   return (
-    <section className="py-4 sm:py-6" aria-labelledby="complementary-evidence-title">
+    <section id="applications" className="py-4 sm:py-6" aria-labelledby="complementary-evidence-title">
       <Container>
         <div className="mb-6 max-w-2xl space-y-3">
           <div className="flex items-center gap-2.5">
@@ -34,12 +34,12 @@ export function ComplementaryEvidence({
               {content.eyebrow}
             </p>
           </div>
-          <h2
+          <h3
             id="complementary-evidence-title"
             className="text-3xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl"
           >
             {content.title}
-          </h2>
+          </h3>
         </div>
         <div className={`reveal-group grid items-start gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
           {cases.map((item) => {
@@ -67,15 +67,15 @@ export function ComplementaryEvidence({
                       )}
                     </span>
                   ) : null}
-                  <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl [font-family:var(--font-display)]">
+                  <h4 className="text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl [font-family:var(--font-display)]">
                     {item.title}
-                  </h3>
+                  </h4>
                 </div>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.summary}</p>
               </div>
               {showcase ? <div className="mt-4"><ProjectShowcase showcase={showcase} title={item.title} sizes="(min-width: 1152px) 476px, (min-width: 1024px) calc(50vw - 100px), (min-width: 640px) calc(100vw - 106px), calc(100vw - 98px)" /></div> : null}
               <div className="mt-auto">
-                <ul className={`mt-5 space-y-2 border-t border-border/70 pt-5 ${singleCase ? "lg:mt-0 lg:border-t-0 lg:pt-0" : ""}`}>
+                <ul className={`mt-5 space-y-2 border-t border-border/70 pt-4 ${singleCase ? "lg:mt-0 lg:border-t-0 lg:pt-0" : ""}`}>
                   {item.sources.map((source) => (
                     <li key={source.href}>
                       <a
@@ -90,7 +90,7 @@ export function ComplementaryEvidence({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
+                <p className="mt-4 border-l-2 border-border pl-3 text-xs leading-6 text-muted-foreground">{item.boundary}</p>
                 <Link
                   prefetch={false}
                   href={item.caseHref}

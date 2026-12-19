@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 interface EngineeringTraceProps {
   content: SiteEngineeringTraceContent;
+  introNote: string;
 }
 
 function ArtifactPanel({
@@ -92,7 +93,7 @@ function TraceScene({
   );
 }
 
-export function EngineeringTrace({ content }: EngineeringTraceProps) {
+export function EngineeringTrace({ content, introNote }: EngineeringTraceProps) {
   const railRef = useRef<HTMLDivElement>(null);
   const sceneRefs = useRef<(HTMLElement | null)[]>([]);
   const navRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -203,7 +204,8 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
   return (
     <section
       id="engineering-trace"
-      className="relative scroll-mt-24 border-y border-border/50 py-8 sm:py-9"
+      tabIndex={-1}
+      className="relative border-y border-border/50 py-8 sm:py-9"
       aria-labelledby="engineering-trace-title"
     >
       <noscript>
@@ -226,6 +228,10 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
           <p className="w-full text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
             {content.description}
           </p>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-8">
+            <p className="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">{introNote}</p>
+            <a href="#contact" className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-primary underline underline-offset-4">Saltar al contacto</a>
+          </div>
         </div>
 
         <div className="trace-static mt-6 grid grid-cols-1 gap-5">

@@ -15,7 +15,7 @@ test("Las siete portadas comparten componente accesible y dimensiones estables",
   assert.match(component, /focus-visible:outline/);
   assert.match(component, /abre en otra pestaña/);
   assert.match(component, /existsSync/);
-  for (const path of ["src/components/sections/automation-projects.tsx", "src/components/sections/featured-project.tsx", "src/components/sections/complementary-evidence.tsx", "src/app/projects/page.tsx", "src/app/projects/[slug]/page.tsx"]) {
+  for (const path of ["src/components/sections/automation-projects.tsx", "src/components/sections/featured-project.tsx", "src/components/sections/complementary-evidence.tsx", "src/app/projects/[slug]/page.tsx"]) {
     assert.match(await source(path), /<ProjectShowcase/);
   }
 });

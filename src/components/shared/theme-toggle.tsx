@@ -21,12 +21,12 @@ export function ThemeToggle() {
     <Button
       variant="outline"
       size="sm"
-      className="min-h-9 min-w-9"
+      className="min-h-11 min-w-11"
       aria-label={isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
     >
       {isDark ? <SunMedium /> : <MoonStar />}
-      <span className="hidden sm:inline">{isDark ? "Claro" : "Oscuro"}</span>
+      <span className="hidden xl:inline">{isDark ? "Claro" : "Oscuro"}</span>
     </Button>
   );
 }

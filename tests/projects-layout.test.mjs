@@ -2,40 +2,33 @@ import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const listPage = await readFile(new URL("../src/app/projects/page.tsx", import.meta.url), "utf8");
+const homePage = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
 const detailPage = await readFile(new URL("../src/app/projects/[slug]/page.tsx", import.meta.url), "utf8");
 const automationPage = await readFile(new URL("../src/components/sections/automation-projects.tsx", import.meta.url), "utf8");
 const complementaryPage = await readFile(new URL("../src/components/sections/complementary-evidence.tsx", import.meta.url), "utf8");
 
-test("El listado compacta sus separaciones y conserva las cards de estudio", () => {
-  assert.match(listPage, /className="pt-8 pb-10 sm:pt-10 sm:pb-13"/);
-  assert.match(listPage, /className="space-y-6"/);
-  assert.match(listPage, /grid items-start gap-4 lg:grid-cols-2/);
-  assert.match(listPage, /const wide = entry.frontmatter.featured \|\| entry.slug === "finance-toolkit" \|\| entry.slug === "mail-merge-zb"/);
-  assert.match(listPage, /wide \? "lg:col-span-2" : ""/);
-  assert.match(listPage, /Caso de automatización/);
+test("La sección Proyectos reúne el caso principal, las automatizaciones y las aplicaciones", () => {
+  assert.match(homePage, /id="projects"/);
+  assert.match(homePage, /<FeaturedProject[\s\S]*<AutomationProjects[\s\S]*<ComplementaryEvidence/);
+  assert.match(automationPage, /interactive-card project-card surface-panel/);
+  assert.match(complementaryPage, /interactive-card project-card/);
 });
 
 test("El detalle compacta el espacio exterior y respeta la preferencia de imagen", () => {
   assert.match(detailPage, /className="py-8 sm:py-12"/);
   assert.match(detailPage, /<Container className="space-y-6">/);
   assert.match(detailPage, /coverImageFit === "contain"/);
-  assert.match(listPage, /coverImageFit === "contain"/);
+  assert.match(detailPage, /href="\/#projects"/);
 });
 
-test("El listado prioriza las portadas y mantiene el diagrama como respaldo", () => {
-  assert.match(listPage, /const hasFlow = hasSolutionFlow\(entry\.slug\)/);
-  assert.match(listPage, /const showCover = !hasFlow/);
-  assert.match(listPage, /\{hasFlow && !showcase \? <SolutionFlow slug=\{entry\.slug\} \/> : null\}/);
-  assert.match(listPage, /<ProjectShowcase showcase=\{showcase\}/);
+test("Las tarjetas priorizan las portadas y mantienen el diagrama como respaldo", () => {
+  assert.match(automationPage, /<ProjectShowcase showcase=\{showcase\}/);
+  assert.match(automationPage, /: <SolutionFlow slug=\{slug\} \/>/);
   assert.match(detailPage, /<SolutionFlow slug=\{entry\.slug\}/);
-  assert.doesNotMatch(listPage, /<SolutionFlow[^>]*\bcompact\b/);
-  assert.doesNotMatch(listPage, /lg:w-64/);
-  assert.match(listPage, /<dl className="min-w-0/);
-  assert.match(listPage, /aria-labelledby=\{\x60project-title-/);
-  assert.match(listPage, /min-h-10 w-full sm:w-fit/);
+  assert.match(detailPage, /entry\.frontmatter\.role/);
+  assert.match(detailPage, /entry\.frontmatter\.year/);
+  assert.match(complementaryPage, /aria-label=\{`Leer caso completo:/);
 });
-
 
 test("Las tarjetas de portada conservan su altura natural y no usan subgrillas que las estiren", () => {
   assert.match(automationPage, /grid items-start gap-4 lg:grid-cols-2/);

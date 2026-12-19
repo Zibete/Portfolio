@@ -21,12 +21,12 @@ export const siteConfig: SiteConfig = {
   messageBalance: "Evidencia técnica conectada a problemas de negocio",
   defaultTheme: "dark",
   navItems: [
-    { href: "/", label: "Inicio" },
-    { href: "/about", label: "Sobre mí" },
-    { href: "/projects", label: "Proyectos" },
-    { href: "/experience", label: "Experiencia" },
-    { href: "/skills", label: "Habilidades" },
-    { href: "/contact", label: "Contacto" },
+    { href: "/#projects", label: "Proyectos" },
+    { href: "/#about", label: "Sobre mí" },
+    { href: "/#experience", label: "Experiencia" },
+    { href: "/#skills", label: "Habilidades" },
+    { href: "/#engineering-trace", label: "Cómo trabajo" },
+    { href: "/#contact", label: "Contacto" },
     { href: cvFilePath, label: "Descargar CV", download: true },
   ],
   hero: {
@@ -38,7 +38,7 @@ export const siteConfig: SiteConfig = {
     description:
       "Desarrollo soluciones de software, automatización e integración de sistemas para resolver problemas financieros y operativos. Utilizo herramientas de IA y agentes de código como parte de un proceso de ingeniería guiado por requisitos, decisiones técnicas y validación.",
     primaryCta: {
-      href: "/projects",
+      href: "/#projects",
       label: "Ver proyectos",
     },
     secondaryCta: {
@@ -225,10 +225,6 @@ export const siteConfig: SiteConfig = {
     featuredProject: {
       eyebrow: "Caso de automatización",
       primaryActionLabel: "Ver caso completo",
-      secondaryAction: {
-        href: "/projects",
-        label: "Ver proyectos",
-      },
     },
   },
 };

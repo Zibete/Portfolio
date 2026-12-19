@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({
       <Container className="space-y-6">
         <div className="space-y-6">
           <Button variant="ghost" asChild className="w-fit">
-            <Link href="/projects">
+            <Link href="/#projects">
               <ArrowLeft />
               Volver a proyectos
             </Link>
@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({
             <SolutionFlow slug={entry.slug} />
             <ProjectContent />
             <div className="flex flex-wrap gap-3 border-t border-border/70 pt-6">
-              <Button asChild className="min-h-10"><Link href="/contact">Contactar</Link></Button>
+              <Button asChild className="min-h-10"><Link href="/#contact">Contactar</Link></Button>
               <Button variant="outline" asChild className="min-h-10"><a href={siteConfig.assets.cvFilePath} download>Descargar CV</a></Button>
             </div>
           </PageSection>
