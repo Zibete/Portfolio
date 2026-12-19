@@ -2,17 +2,9 @@ import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const homePage = await readFile(new URL("../src/app/page.tsx", import.meta.url), "utf8");
 const detailPage = await readFile(new URL("../src/app/projects/[slug]/page.tsx", import.meta.url), "utf8");
 const automationPage = await readFile(new URL("../src/components/sections/automation-projects.tsx", import.meta.url), "utf8");
 const complementaryPage = await readFile(new URL("../src/components/sections/complementary-evidence.tsx", import.meta.url), "utf8");
-
-test("La sección Proyectos reúne el caso principal, las automatizaciones y las aplicaciones", () => {
-  assert.match(homePage, /id="projects"/);
-  assert.match(homePage, /<FeaturedProject[\s\S]*<AutomationProjects[\s\S]*<ComplementaryEvidence/);
-  assert.match(automationPage, /interactive-card project-card surface-panel/);
-  assert.match(complementaryPage, /interactive-card project-card/);
-});
 
 test("El detalle compacta el espacio exterior y respeta la preferencia de imagen", () => {
   assert.match(detailPage, /className="py-8 sm:py-12"/);

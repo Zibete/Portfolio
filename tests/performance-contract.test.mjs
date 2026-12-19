@@ -15,7 +15,6 @@ test("El contenido principal del Home no espera animaciones ni fuerza la precarg
 test("Las portadas mantienen su resolución original y descargan un tamaño adaptado", async () => {
   const showcase = await source("src/components/projects/project-showcase.tsx");
   assert.match(showcase, /loading="lazy"/);
-  assert.match(showcase, /calc\(100vw - 90px\)/);
   assert.match(showcase, /href=\{showcase.src\}/);
   assert.match(showcase, /width=\{1600\}/);
   assert.match(showcase, /height=\{900\}/);

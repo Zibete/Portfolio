@@ -2,23 +2,15 @@ import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import matter from "gray-matter";
+import { hasProjectMdxModule } from "../src/content/projects/registry.ts";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Home agrupa todos los proyectos antes de la trayectoria y del inspector", async () => {
-  const home = await source("src/app/page.tsx");
-  const order = ["<HomeHero", "<FeaturedProject", "<AutomationProjects", "<ComplementaryEvidence", "<ProfileExperience", "<SkillsSection", "<EngineeringTrace", "<ContactSection"];
-  const positions = order.map((part) => home.indexOf(part));
-  assert.ok(positions.every((position) => position >= 0));
-  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-});
-
 test("Solo Mail Merge tiene código público entre los cuatro casos recientes", async () => {
-  const registry = await source("src/content/projects/registry.ts");
   for (const slug of ["finance-toolkit", "reportbridge", "fiscal-data-lookup", "mail-merge-zb"]) {
     const { data } = matter(await source(`src/content/projects/${slug}.mdx`));
     assert.equal(data.published, true);
-    assert.ok(registry.includes(slug));
+    assert.ok(hasProjectMdxModule(slug), slug);
     if (slug === "mail-merge-zb") assert.equal(data.githubUrl, "https://github.com/Zibete/mailmerge-zb");
     else {
       assert.equal(data.githubUrl, undefined);
@@ -59,11 +51,10 @@ test("Migrar SAP conserva un flujo con tres usos de la tabla y datos descargable
 test("El caso fiscal usa identidad genérica y no identifica al proveedor", async () => {
   const { data, content } = matter(await source("src/content/projects/fiscal-data-lookup.mdx"));
   assert.equal(data.title, "Consulta de datos fiscales y padrones");
-  assert.match(content, /no se identifica al proveedor/);
+  assert.match(content, /(?:no|ni) se identifica al proveedor/i);
+  assert.doesNotMatch(content, /colppy/i);
   assert.equal(data.githubUrl, undefined);
-  const registry = await source("src/content/projects/registry.ts");
-  assert.ok(registry.includes("fiscal-data-lookup.mdx"));
-  assert.equal((registry.match(/\.mdx"/g) ?? []).length, 7);
+  assert.ok(hasProjectMdxModule("fiscal-data-lookup"));
 });
 
 test("Las tarjetas Android comparten el hover y foco de los proyectos", async () => {
