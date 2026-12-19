@@ -28,7 +28,7 @@ El sitio conserva la mayor parte del renderizado del lado del servidor. Las func
 
 ## Inicio
 
-El orden de Inicio es: perfil y CV → caso principal de cuentas a pagar con enlaces a código y pruebas → automatización e integraciones empresariales → Engineering Trace → evidencia de desarrollo Android (ZIBE y Viaje Rentable AR). Engineering Trace presenta cinco prácticas sobre fuentes públicas **de distintos proyectos**, sin simular que forman una única ejecución ni que un PR pruebe por sí mismo el uso de modelos de IA. El desplazamiento CSS 3D ocupa un tramo acotado en pantallas desktop con altura suficiente; en mobile, pantallas bajas y movimiento reducido se usan tarjetas estáticas. Los resultados históricos se distinguen de las pruebas reproducibles.
+Inicio presenta un recorrido vertical: perfil y CV → caso principal de cuentas a pagar → automatización e integraciones empresariales → desarrollo Android (ZIBE y Viaje Rentable AR) → Sobre mí y Experiencia → Habilidades → Engineering Trace → Contacto. Las cinco rutas editoriales y de listado anteriores redirigen permanentemente a sus anclas; cada caso de estudio conserva su URL individual. Engineering Trace presenta cinco prácticas sobre fuentes públicas **de distintos proyectos**, sin simular que forman una única ejecución ni que un PR pruebe por sí mismo el uso de modelos de IA. El desplazamiento CSS 3D ocupa un tramo acotado en pantallas desktop con altura suficiente; en mobile, pantallas bajas y movimiento reducido se usan tarjetas estáticas. Los resultados históricos se distinguen de las pruebas reproducibles.
 
 ## Proyectos
 
