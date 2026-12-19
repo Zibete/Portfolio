@@ -30,54 +30,52 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
               </span>
             </Link>
           </div>
-          <div className="flex w-full min-w-0 items-center gap-2 lg:w-auto lg:flex-1 lg:justify-end">
-            <nav aria-label="Navegación principal" className="flex min-w-0 flex-1 flex-wrap items-center gap-1 lg:flex-initial lg:justify-end lg:rounded-2xl lg:bg-background/65 lg:p-1">
-              {navItems.map((item) => {
-                const isActive = item.download
-                  ? false
-                  : item.href === "/"
-                    ? pathname === "/"
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          <nav aria-label="Navegación principal" className="flex w-full min-w-0 flex-wrap items-center gap-1 lg:w-auto lg:justify-end lg:rounded-2xl lg:bg-background/65 lg:p-1">
+            {navItems.map((item) => {
+              const isActive = item.download
+                ? false
+                : item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
-                const className = cn(
-                  "nav-pill shrink-0 whitespace-nowrap text-xs sm:text-[0.8rem] font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-                );
+              const className = cn(
+                "nav-pill shrink-0 whitespace-nowrap text-xs sm:text-[0.8rem] font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+              );
 
-                return item.download || item.external ? (
-                  <Button
-                    key={item.href}
-                    asChild
-                    className="shrink-0 whitespace-nowrap min-h-9 rounded-full px-2 sm:px-3.5"
-                  >
-                    <a
-                      href={item.href}
-                      download={item.download || undefined}
-                      target={item.external ? "_blank" : undefined}
-                      rel={item.external ? "noreferrer" : undefined}
-                      aria-current={isActive ? "page" : undefined}
-                      data-active={isActive ? "true" : "false"}
-                      aria-label={item.label}
-                    >
-                      {item.download ? <><span className="sm:hidden">CV</span><span className="hidden sm:inline">{item.label}</span></> : item.label}
-                      <Download />
-                    </a>
-                  </Button>
-                ) : (
-                  <Link
-                    prefetch={false}
-                    key={item.href}
+              return item.download || item.external ? (
+                <Button
+                  key={item.href}
+                  asChild
+                  className="shrink-0 whitespace-nowrap min-h-9 rounded-full px-2 sm:px-3.5"
+                >
+                  <a
                     href={item.href}
+                    download={item.download || undefined}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
                     aria-current={isActive ? "page" : undefined}
                     data-active={isActive ? "true" : "false"}
-                    className={className}
+                    aria-label={item.label}
                   >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
+                    {item.download ? <><span className="sm:hidden">CV</span><span className="hidden sm:inline">{item.label}</span></> : item.label}
+                    <Download />
+                  </a>
+                </Button>
+              ) : (
+                <Link
+                  prefetch={false}
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  data-active={isActive ? "true" : "false"}
+                  className={className}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <ThemeToggle />
-          </div>
+          </nav>
         </div>
       </Container>
     </header>
