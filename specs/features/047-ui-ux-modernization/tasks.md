@@ -6,5 +6,7 @@
 - [x] Consolidar movimiento y validar estados interactivos.
 - [x] Revisar contraste automatizado, responsive y alternativa estática.
 - [x] Alinear README con el orden real del Home.
-- [ ] Resolver con el responsable el test fiscal preexistente (no pertenece al alcance UI).
+- [x] Segunda pasada: spotlight de cards y CTA, microinteracciones, header y Bento de Habilidades.
+- [x] Publicar CV en ruta estable y compatibilidad histórica.
+- [ ] Auditoría de tests de contrato, incluida la falla fiscal preexistente: diferida a un PR posterior por decisión del responsable.
 - [ ] Validación editorial del preview y aprobación del responsable.

@@ -4,3 +4,5 @@
 2. Ajustar composición de Home y listado de proyectos, sin perder orden semántico ni evidencia.
 3. Refinar páginas editoriales, detalle de proyecto, navegación y pie de página.
 4. Unificar animación con ScrollReveal, validar responsive y accesibilidad con ambos temas, revisar diff y documentar resultado.
+
+5. Revisión del autor: recuperar iluminación con CSS y un único listener delegado, ampliar el header, equilibrar Habilidades y refinar CTAs; publicar CV original con redirecciones. Revalidar navegador y build sin ampliar el alcance a tests.
