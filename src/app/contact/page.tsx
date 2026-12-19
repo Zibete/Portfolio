@@ -56,7 +56,7 @@ export default function ContactPage() {
             <div
               key={item.title}
             >
-              <div className="surface-inset scroll-reveal p-4">
+              <div className="spotlight-card surface-inset scroll-reveal p-4">
                 <p className="text-sm font-semibold text-foreground">
                   {item.title}
                 </p>

@@ -186,39 +186,109 @@
     box-shadow: 0 12px 32px -24px rgb(0 0 0 / 0.52);
   }
 
+  /* Spotlight is painted on the surface, never on top of text or images.
+     Editorial cards get a quieter treatment than the project cards. */
   .interactive-card,
-  .interactive-card-subtle {
+  .interactive-card-subtle,
+  .spotlight-card {
+    --spotlight-strength: 7%;
     position: relative;
     transition: border-color 200ms ease, box-shadow 240ms ease;
   }
 
-  /* No scaling or blur on cards; keyboard focus receives the same signal. */
-  @media (hover: hover) {
-    .interactive-card:hover,
-    .interactive-card-subtle:hover {
-      border-color: color-mix(in srgb, var(--signal) 60%, var(--border));
+  .dark :is(.interactive-card, .interactive-card-subtle, .spotlight-card) {
+    --spotlight-strength: 11%;
+  }
+
+  .project-card.interactive-card {
+    --spotlight-strength: 11%;
+  }
+
+  .dark .project-card.interactive-card {
+    --spotlight-strength: 17%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.interactive-card, .interactive-card-subtle, .spotlight-card):hover:not(:has(:is(.interactive-card, .interactive-card-subtle, .spotlight-card):hover)) {
+      background-image: radial-gradient(
+        circle 22rem at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        color-mix(in srgb, var(--signal) var(--spotlight-strength), transparent),
+        transparent
+      );
+      border-color: color-mix(in srgb, var(--signal) 56%, var(--border));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 9%, transparent),
+        0 12px 38px -24px color-mix(in srgb, var(--signal) 33%, transparent);
+    }
+
+    .project-card.interactive-card:hover {
+      border-color: color-mix(in srgb, var(--signal) 72%, var(--border));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 15%, transparent),
+        0 18px 54px -28px color-mix(in srgb, var(--signal) 32%, transparent);
+    }
+
+    .dark .project-card.interactive-card:hover {
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 15%, transparent),
+        0 18px 54px -28px color-mix(in srgb, var(--signal) 46%, transparent);
     }
   }
 
   .interactive-card:focus-within,
-  .interactive-card-subtle:focus-within {
-    border-color: color-mix(in srgb, var(--signal) 60%, var(--border));
-  }
-
+  .interactive-card-subtle:focus-within,
+  .spotlight-card:focus-within:not(:has(:is(.interactive-card, .interactive-card-subtle, .spotlight-card):focus-within)),
   .project-card.interactive-card:focus-within {
-    border-color: color-mix(in srgb, var(--signal) 64%, transparent);
+    border-color: color-mix(in srgb, var(--signal) 64%, var(--border));
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 12%, transparent),
-      0 16px 44px -28px color-mix(in srgb, var(--signal) 22%, transparent);
+      0 14px 40px -26px color-mix(in srgb, var(--signal) 30%, transparent);
   }
 
-  @media (hover: hover) {
-    .project-card.interactive-card:hover {
-      border-color: color-mix(in srgb, var(--signal) 64%, transparent);
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--signal) 12%, transparent),
-        0 16px 44px -28px color-mix(in srgb, var(--signal) 22%, transparent);
+  /* The same motion contract applies to shared buttons and local controls.
+     Primary CTA light is a background gradient, not a moving click target. */
+  :is([data-slot="button"], .nav-pill, .control-motion) {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+      box-shadow 180ms ease, translate 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  :is([data-slot="button"], .control-motion) svg {
+    transition: translate 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-slot="button"][data-variant="default"]:hover:not(:disabled, [aria-disabled="true"]) {
+      background-image: radial-gradient(
+        circle 7rem at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        rgb(255 255 255 / 0.10),
+        transparent
+      );
+      box-shadow: 0 5px 18px -7px color-mix(in srgb, var(--signal) 56%, transparent);
     }
-    .dark .project-card.interactive-card:hover {
-      border-color: color-mix(in srgb, var(--signal) 64%, transparent);
+
+    .dark [data-slot="button"][data-variant="default"]:hover:not(:disabled, [aria-disabled="true"]) {
+      background-image: radial-gradient(
+        circle 7rem at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+        rgb(255 255 255 / 0.34),
+        transparent
+      );
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is([data-slot="button"], .nav-pill, .control-motion):hover:not(:disabled, [aria-disabled="true"]) {
+      translate: 0 -2px;
+    }
+    :is([data-slot="button"], .nav-pill, .control-motion):active:not(:disabled, [aria-disabled="true"]) {
+      translate: 0 1px;
+    }
+    :is([data-slot="button"], .control-motion):hover:not(:disabled, [aria-disabled="true"]) .lucide-arrow-right {
+      translate: 2px 0;
+    }
+    :is([data-slot="button"], .control-motion):hover:not(:disabled, [aria-disabled="true"]) .lucide-arrow-left {
+      translate: -2px 0;
+    }
+    [data-slot="button"]:hover:not(:disabled, [aria-disabled="true"]) .lucide-arrow-up-right {
+      translate: 1px -1px;
+    }
+    [data-slot="button"]:hover:not(:disabled, [aria-disabled="true"]) .lucide-download {
+      translate: 0 2px;
     }
   }
 
@@ -231,7 +301,6 @@
     border-radius: 0.625rem;
     border: 1px solid transparent;
     color: var(--muted-foreground);
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
   }
 
   @media (min-width: 640px) {
@@ -250,9 +319,17 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    :is(.interactive-card, .interactive-card-subtle, .spotlight-card, [data-slot="button"]) {
+      --spotlight-x: 50% !important;
+      --spotlight-y: 50% !important;
+    }
     .interactive-card,
     .interactive-card-subtle,
-    .nav-pill {
+    .spotlight-card,
+    .nav-pill,
+    .control-motion,
+    [data-slot="button"],
+    :is([data-slot="button"], .control-motion) svg {
       transition: none;
     }
   }

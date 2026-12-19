@@ -28,7 +28,7 @@ export default async function AboutPage() {
             title={about.title}
             description={about.description}
           />
-          <div className="surface-panel mx-auto w-full max-w-[16rem] p-2">
+          <div className="spotlight-card surface-panel mx-auto w-full max-w-[16rem] p-2">
             <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted">
               <Image
                 src={siteConfig.assets.profileImagePath}
@@ -85,7 +85,7 @@ export default async function AboutPage() {
                   key={item.title}
                   className={index === 0 ? "sm:col-span-2" : undefined}
                 >
-                  <div className="surface-inset scroll-reveal p-4">
+                  <div className="spotlight-card surface-inset scroll-reveal p-4">
                     <p className="text-sm font-semibold text-foreground">
                       {item.title}
                     </p>
@@ -108,7 +108,7 @@ export default async function AboutPage() {
                   key={item}
                   className={index === 0 ? "sm:col-span-2" : undefined}
                 >
-                  <div className="surface-inset scroll-reveal p-4 text-sm leading-6 text-muted-foreground">
+                  <div className="spotlight-card surface-inset scroll-reveal p-4 text-sm leading-6 text-muted-foreground">
                     {item}
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default async function AboutPage() {
                 {about.aside.items.map((item) => (
                   <div
                     key={item.title}
-                    className="surface-inset px-4 py-3"
+                    className="spotlight-card surface-inset px-4 py-3"
                   >
                     <p className="text-sm font-semibold text-foreground">{item.title}</p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">

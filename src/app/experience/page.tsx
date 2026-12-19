@@ -42,7 +42,7 @@ export default async function ExperiencePage() {
                 aria-hidden="true"
                 className="absolute -left-[31px] top-6 size-3 rounded-full border-2 border-signal bg-card sm:-left-[39px]"
               />
-              <article className="scroll-reveal surface-inset p-5 sm:p-6">
+              <article className="spotlight-card scroll-reveal surface-inset p-5 sm:p-6">
                 {entry.frontmatter.company ? (
                   <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                     {entry.frontmatter.company}
@@ -80,7 +80,7 @@ export default async function ExperiencePage() {
           {experience.metrics.map((item) => (
             <div
               key={item.label}
-              className="scroll-reveal surface-inset p-5"
+              className="spotlight-card scroll-reveal surface-inset p-5"
             >
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 {item.label}
@@ -102,7 +102,7 @@ export default async function ExperiencePage() {
             <div
               key={item.title}
             >
-              <div className="surface-inset scroll-reveal p-4">
+              <div className="spotlight-card surface-inset scroll-reveal p-4">
                 <p className="text-sm font-semibold text-foreground">
                   {item.title}
                 </p>

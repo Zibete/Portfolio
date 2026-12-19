@@ -11,7 +11,7 @@ export function HomeHero() {
   return (
     <section className="pb-3 pt-6 sm:pb-4 sm:pt-8">
       <Container className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
-        <div className="surface-panel flex min-w-0 flex-col justify-center gap-5 p-5 sm:p-8">
+        <div className="spotlight-card surface-panel flex min-w-0 flex-col justify-center gap-5 p-5 sm:p-8">
           <div className="space-y-4">
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">

@@ -17,7 +17,7 @@ export function PageAside({
 }: PageAsideProps) {
   return (
     <aside className={cn("min-w-0", className)} {...props}>
-      <div className="surface-panel p-5">
+      <div className="spotlight-card surface-panel p-5">
         <div className="space-y-3">
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
             {eyebrow}

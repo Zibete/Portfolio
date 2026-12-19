@@ -132,7 +132,7 @@ export default async function ProjectDetailPage({
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
           <PageSection contentClassName="space-y-7">
             {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), calc(100vw - 48px)" /> : entry.frontmatter.coverImage ? (
-              <div className="surface-inset overflow-hidden">
+              <div className="interactive-card-subtle surface-inset overflow-hidden">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
                     src={entry.frontmatter.coverImage}

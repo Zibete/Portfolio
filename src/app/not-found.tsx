@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <section className="py-20 sm:py-28">
       <Container className="max-w-3xl">
-        <div className="surface-panel p-6 sm:p-10">
+        <div className="spotlight-card surface-panel p-6 sm:p-10">
           <div className="relative space-y-6">
             <div className="space-y-3">
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-signal">

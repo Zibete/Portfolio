@@ -231,7 +231,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
         <div className="trace-static mt-6 grid grid-cols-1 gap-5">
           {content.stages.map((stage, index) => (
             <article
-              className="scroll-reveal surface-panel min-w-0 p-5 sm:p-7"
+              className="spotlight-card scroll-reveal surface-panel min-w-0 p-5 sm:p-7"
               key={stage.id}
             >
               <p className="mb-5 font-mono text-xs text-primary">
@@ -258,7 +258,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
                   onClick={() => navigateTo(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Etapa anterior"
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground transition-colors hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
+                  className="control-motion inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <ArrowLeft aria-hidden="true" className="size-4" />
                 </button>
@@ -267,7 +267,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
                   onClick={() => navigateTo(activeIndex + 1)}
                   disabled={activeIndex === lastIndex}
                   aria-label="Etapa siguiente"
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground transition-colors hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
+                  className="control-motion inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </button>
@@ -287,7 +287,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
                     onClick={() => navigateTo(index)}
                     aria-current={activeIndex === index ? "step" : undefined}
                     className={cn(
-                      "group flex min-h-14 items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                      "control-motion group flex min-h-14 items-center gap-3 rounded-xl border px-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                       activeIndex === index
                         ? "border-signal/55 bg-signal/10 text-foreground"
                         : "border-transparent text-muted-foreground hover:border-border/70 hover:bg-muted/60 hover:text-foreground",

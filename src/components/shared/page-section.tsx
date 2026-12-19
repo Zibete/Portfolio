@@ -19,7 +19,7 @@ export function PageSection({
 }: PageSectionProps) {
   return (
     <section className={cn("min-w-0", className)} {...props}>
-      <div className="surface-panel min-w-0 p-5 sm:p-7">
+      <div className="spotlight-card surface-panel min-w-0 p-5 sm:p-7">
         {eyebrow || title || description ? (
           <div className="space-y-3">
             {eyebrow ? (

@@ -91,7 +91,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:h-full lg:grid-cols-1 lg:grid-rows-2">
           <div className="h-full">
-            <div className="surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
+            <div className="spotlight-card surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                 {migrarSapImpact.observed.label}
               </p>
@@ -118,7 +118,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
           </div>
 
           <div className="h-full">
-            <div className="surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
+            <div className="spotlight-card surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                 {migrarSapImpact.estimated.label}
               </p>
