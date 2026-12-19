@@ -50,7 +50,7 @@ export function AutomationProjects({ entries }: { entries: ContentEntry<ProjectF
                     <div className="flex flex-wrap gap-2">{entry.frontmatter.stack?.slice(0, 4).map((item) => <TagChip key={item} label={item} />)}</div>
                   </div>
                   <div className={wide && showcase ? "min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1" : "min-w-0"}>
-                    {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes={wide ? "(min-width: 1152px) 610px, (min-width: 1024px) 55vw, calc(100vw - 90px)" : undefined} /> : <SolutionFlow slug={slug} />}
+                    {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes={wide ? "(min-width: 1152px) 612px, (min-width: 1024px) calc(60vw - 82px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 92px)" : undefined} /> : <SolutionFlow slug={slug} />}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button variant="outline" asChild className="min-h-10"><Link prefetch={false} href={`/projects/${slug}`} aria-label={`Ver caso completo: ${entry.frontmatter.title}`}>Ver caso completo <ArrowRight /></Link></Button>

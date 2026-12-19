@@ -48,7 +48,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                 ))}
               </div>
 
-              {showcase ? <ProjectShowcase showcase={showcase} title={project.frontmatter.title} sizes="(min-width: 1152px) 682px, (min-width: 1024px) calc(100vw - 470px), (min-width: 640px) calc(100vw - 114px), calc(100vw - 98px)" /> : <SolutionFlow slug={project.slug} />}
+              {showcase ? <ProjectShowcase showcase={showcase} title={project.frontmatter.title} sizes="(min-width: 1152px) 694px, (min-width: 1024px) calc(100vw - 460px), (min-width: 640px) calc(100vw - 108px), calc(100vw - 92px)" /> : <SolutionFlow slug={project.slug} />}
 
               {evidence ? (
                 <div className="space-y-2 border-t border-border/70 pt-5">

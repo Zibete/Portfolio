@@ -9,6 +9,8 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
+  // Match portfolio card widths between the default 384px and 640px candidates.
+  images: { imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 512, 576] },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   async redirects() {
     return [

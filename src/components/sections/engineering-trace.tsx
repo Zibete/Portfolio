@@ -155,8 +155,11 @@ export function EngineeringTrace({ content, introNote }: EngineeringTraceProps) 
       });
     };
 
+    // Avoid requesting a frame (and reading layout) on unrelated page scrolls.
+    // The geometry check in update remains the fallback if observation is unavailable.
+    let inViewport = !("IntersectionObserver" in window);
     const schedule = () => {
-      if (!motionQuery.matches || frameRef.current !== null) return;
+      if (!inViewport || !motionQuery.matches || frameRef.current !== null) return;
       frameRef.current = window.requestAnimationFrame(update);
     };
 
@@ -169,12 +172,26 @@ export function EngineeringTrace({ content, introNote }: EngineeringTraceProps) 
       }
     };
 
+    const visibilityObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(([entry]) => {
+          inViewport = entry.isIntersecting;
+          if (inViewport) {
+            schedule();
+          } else if (frameRef.current !== null) {
+            window.cancelAnimationFrame(frameRef.current);
+            frameRef.current = null;
+          }
+        })
+      : null;
+    visibilityObserver?.observe(rail);
+
     syncMotionMode();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motionQuery.addEventListener("change", syncMotionMode);
 
     return () => {
+      visibilityObserver?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       motionQuery.removeEventListener("change", syncMotionMode);
