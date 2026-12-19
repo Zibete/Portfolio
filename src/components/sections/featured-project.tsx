@@ -20,21 +20,20 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
   const evidence = siteConfig.projectEvidence.cases.find((item) => item.caseHref === `/projects/${project.slug}`);
 
   return (
-    <section id="featured-project" className="scroll-mt-28 py-6 sm:py-8">
-      <Container className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-stretch">
+    <section id="featured-project" className="scroll-mt-28 py-4 sm:py-6">
+      <Container className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-stretch">
         <div className="h-full">
-          <div className="interactive-card project-card relative h-full overflow-hidden rounded-[2rem] border border-border/70 bg-card/78 p-6 shadow-[0_28px_90px_-60px_rgb(15_23_42_/_0.35)] backdrop-blur-xl sm:p-8">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,_rgb(84_139_255_/_0.12),_transparent)] dark:bg-[linear-gradient(180deg,_rgb(84_139_255_/_0.14),_transparent)]" />
+          <div className="interactive-card project-card surface-panel relative h-full p-5 sm:p-7">
             <div className="relative space-y-5">
               <div className="space-y-4">
                 <div className="flex items-center gap-2.5">
                   <MonitorCog aria-hidden="true" className="size-6 shrink-0 text-signal" />
-                  <p className="text-xs font-medium uppercase tracking-[0.32em] text-primary">
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-signal">
                     {featuredProjectContent.eyebrow}
                   </p>
                 </div>
                 <div className="space-y-3">
-                  <h2 className="text-3xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl">
+                  <h2 className="text-3xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl">
                     {project.frontmatter.title}
                   </h2>
                   <p className="max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
@@ -90,14 +89,14 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:h-full lg:grid-cols-1 lg:grid-rows-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:h-full lg:grid-cols-1 lg:grid-rows-2">
           <div className="h-full">
-            <div className="interactive-card flex h-full flex-col rounded-[1.75rem] border border-border/70 bg-background/72 p-5 shadow-[0_22px_64px_-54px_rgb(15_23_42_/_0.3)] backdrop-blur dark:bg-card/76">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
+            <div className="spotlight-card surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                 {migrarSapImpact.observed.label}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">{migrarSapImpact.observed.period}</p>
-              <p className="mt-3 font-mono text-4xl font-semibold tabular-nums tracking-tight text-foreground">
+              <p className="mt-3 font-mono text-4xl font-semibold tabular-nums tracking-tight text-signal sm:text-5xl">
                 {migrarSapImpact.observed.share}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{migrarSapImpact.observed.shareDescription}</p>
@@ -114,17 +113,17 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
               <p className="mt-3 text-sm leading-6 text-foreground">
                 <span className="font-semibold tabular-nums">{migrarSapImpact.observed.invoices} / {migrarSapImpact.observed.totalInvoices}</span> documentos · <span className="font-semibold tabular-nums">{migrarSapImpact.observed.suppliers}</span> proveedores
               </p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">{migrarSapImpact.observed.boundary}</p>
+              <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">{migrarSapImpact.observed.boundary}</p>
             </div>
           </div>
 
           <div className="h-full">
-            <div className="interactive-card flex h-full flex-col rounded-[1.75rem] border border-border/70 bg-background/72 p-5 shadow-[0_22px_64px_-54px_rgb(15_23_42_/_0.3)] backdrop-blur dark:bg-card/76">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
+            <div className="spotlight-card surface-panel scroll-reveal flex h-full flex-col p-5 sm:p-6">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
                 {migrarSapImpact.estimated.label}
               </p>
               <p className="mt-1 text-xs text-muted-foreground">PAE / AXION · casos comparables</p>
-              <p className="mt-3 font-mono text-4xl font-semibold tabular-nums tracking-tight text-foreground">
+              <p className="mt-3 font-mono text-4xl font-semibold tabular-nums tracking-tight text-signal sm:text-5xl">
                 {migrarSapImpact.estimated.reduction}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">menos tiempo estimado</p>
@@ -132,7 +131,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                 {migrarSapImpact.estimated.before} <span aria-hidden="true" className="text-signal">→</span><span className="sr-only"> a </span> {migrarSapImpact.estimated.after}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">{migrarSapImpact.estimated.unit}</p>
-              <p className="mt-2 text-xs leading-5 text-muted-foreground">{migrarSapImpact.estimated.boundary}</p>
+              <p className="mt-auto pt-4 text-xs leading-5 text-muted-foreground">{migrarSapImpact.estimated.boundary}</p>
             </div>
           </div>
         </div>

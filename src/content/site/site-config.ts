@@ -1,7 +1,7 @@
 import type { SiteConfig } from "@/types/site";
 import { migrarSapImpact } from "./migrar-sap-impact.ts";
 
-const cvFilePath = "/files/CV_PERALTA_MATIAS_2026.pdf";
+import { cvFilePath } from "./cv.ts";
 
 export const siteConfig: SiteConfig = {
   name: "Matías Peralta",

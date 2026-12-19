@@ -54,7 +54,7 @@ export function SolutionFlow({ slug, compact = false }: { slug: string; compact?
   const flow = flows[slug];
 
   return (
-    <figure className="solution-flow scroll-reveal not-prose flex min-w-0 flex-col rounded-xl border border-border/70 bg-background/65 p-3 sm:p-4">
+    <figure className="solution-flow scroll-reveal not-prose flex min-w-0 flex-col surface-inset p-3 sm:p-4">
       <div className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
         <Layers aria-hidden="true" className="size-4 shrink-0 text-signal" /> Flujo de la solución
       </div>
@@ -64,14 +64,14 @@ export function SolutionFlow({ slug, compact = false }: { slug: string; compact?
           const isLast = index === flow.lanes.length - 1;
           return (
             <li key={lane.title} className={compact ? "flex min-w-0 flex-col items-stretch gap-1.5" : "solution-flow-lane relative flex min-w-0 flex-col items-stretch gap-2"}>
-              <div className={`min-w-0 flex-1 rounded-lg border p-3 ${index === 1 ? "border-signal/30 bg-signal/5" : "border-border/70 bg-card/70"}`}>
+              <div className={`min-w-0 flex-1 rounded-lg border p-3 ${index === 1 ? "border-signal/30 bg-signal/5" : "border-border/70 bg-card"}`}>
                 <div className="solution-flow-heading mb-2 flex min-w-0 items-start gap-2 text-xs font-semibold leading-5 text-foreground">
                   <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-signal" />
                   <span className="min-w-0 [overflow-wrap:anywhere]">{lane.title}</span>
                 </div>
                 <ul className="space-y-1.5">
                   {lane.items.map((item) => (
-                    <li key={item} className="rounded-md bg-background/70 px-2 py-1.5 text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{item}</li>
+                    <li key={item} className="rounded-md bg-background px-2 py-1.5 text-xs leading-5 text-muted-foreground [overflow-wrap:anywhere]">{item}</li>
                   ))}
                 </ul>
               </div>

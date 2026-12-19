@@ -17,7 +17,7 @@ export function ComplementaryEvidence({
   const singleCase = cases.length === 1;
 
   return (
-    <section className="py-6 sm:py-8" aria-labelledby="complementary-evidence-title">
+    <section className="py-4 sm:py-6" aria-labelledby="complementary-evidence-title">
       <Container>
         <div className="mb-6 max-w-2xl space-y-3">
           <div className="flex items-center gap-2.5">
@@ -30,24 +30,24 @@ export function ComplementaryEvidence({
             >
               <path d="M40-240q10-105 64-191t139-140l-77-129q-9-14-4.5-30t18.5-24q14-9 30-5t24 18l80 133q38-16 79.5-24t86.5-8q45 0 86.5 8t79.5 24l80-133q8-14 24-18t30 5q14 8 18 24t-4 30l-77 129q85 54 139 140t64 191H40Zm680.5-151.5Q722-409 711-426t-27-22q-16-5-29 4t-15 26q-2 17 9 34t27.5 22.5Q693-356 706-365t14.5-26.5ZM284-362q16-5 27-22t9.5-34.5Q319-436 306-445t-29.5-3.5Q260-443 249-426t-9 34q2 17 15 26t29 4Z" />
             </svg>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">
               {content.eyebrow}
             </p>
           </div>
           <h2
             id="complementary-evidence-title"
-            className="text-2xl font-semibold tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl"
+            className="text-3xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-4xl"
           >
             {content.title}
           </h2>
         </div>
-        <div className={`grid items-start gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
+        <div className={`reveal-group grid items-start gap-5 ${singleCase ? "" : "lg:grid-cols-2"}`}>
           {cases.map((item) => {
             const showcase = getProjectShowcase(item.id);
             return (
             <article
               key={item.id}
-              className={`interactive-card project-card flex min-w-0 flex-col rounded-2xl border border-border/70 bg-card/75 p-6 sm:p-7 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
+              className={`interactive-card project-card flex min-w-0 flex-col surface-panel p-5 sm:p-6 ${singleCase ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-10" : ""}`}
             >
               <div>
                 <p className="font-mono text-xs text-primary">{item.label}</p>
@@ -67,7 +67,7 @@ export function ComplementaryEvidence({
                       )}
                     </span>
                   ) : null}
-                  <h3 className="text-xl font-semibold text-foreground [font-family:var(--font-display)]">
+                  <h3 className="text-xl font-semibold leading-tight tracking-tight text-foreground sm:text-2xl [font-family:var(--font-display)]">
                     {item.title}
                   </h3>
                 </div>

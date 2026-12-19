@@ -48,6 +48,9 @@ export function ScrollReveal() {
 
     const observeCard = (element: Element) => {
       if (element.hasAttribute(REVEAL_ATTRIBUTE) || observed.has(element)) return;
+      // A project card already reveals its own evidence. Avoid composing
+      // two enter transitions for nested surfaces.
+      if (element.parentElement?.closest(CARD_SELECTOR)) return;
       observed.add(element);
       observer.observe(element);
     };

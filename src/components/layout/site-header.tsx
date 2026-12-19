@@ -13,23 +13,24 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
   const pathname = usePathname();
 
   return (
-    <header className="top-0 z-50 border-b border-transparent py-3 md:sticky">
-      <Container className="flex flex-col gap-3 rounded-2xl border border-border/55 bg-background/76 px-4 py-3 shadow-[0_22px_70px_-56px_rgb(15_23_42_/_0.5)] backdrop-blur-xl dark:bg-background/44 dark:shadow-[0_22px_72px_-58px_rgb(0_0_0_/_0.82)] md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-3xl md:px-5">
-        <Link
-          prefetch={false}
-          href="/"
-          className="group flex w-fit flex-col motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
-        >
-          <span className="text-xs font-medium uppercase tracking-[0.32em] text-primary">
-            Portfolio
-          </span>
-          <span className="text-sm font-semibold text-foreground transition-colors duration-200 group-hover:text-primary">
-            {name}
-          </span>
-        </Link>
-
-        <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-center">
-          <nav aria-label="Navegación principal" className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-border/50 bg-card/58 p-1.5 backdrop-blur dark:bg-card/24 md:rounded-3xl">
+    <header className="top-0 z-50 py-3 lg:sticky">
+      <Container className="max-w-[78rem] px-4 sm:px-6 lg:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-lg backdrop-blur-md lg:flex-nowrap lg:gap-x-5 lg:rounded-3xl lg:px-7">
+          <div className="flex w-full items-center lg:w-auto">
+            <Link
+              prefetch={false}
+              href="/"
+              className="group flex w-fit shrink-0 flex-col"
+            >
+              <span className="text-xs font-medium uppercase tracking-[0.24em] text-signal">
+                Portfolio
+              </span>
+              <span className="text-sm font-semibold text-foreground transition-colors duration-200 group-hover:text-signal">
+                {name}
+              </span>
+            </Link>
+          </div>
+          <nav aria-label="Navegación principal" className="flex w-full min-w-0 flex-wrap items-center gap-1 lg:w-auto lg:justify-end lg:rounded-2xl lg:bg-background/65 lg:p-1">
             {navItems.map((item) => {
               const isActive = item.download
                 ? false
@@ -38,14 +39,14 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               const className = cn(
-                "nav-pill shrink-0 whitespace-nowrap text-[0.8rem] font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                "nav-pill shrink-0 whitespace-nowrap text-xs sm:text-[0.8rem] font-medium focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
               );
 
               return item.download || item.external ? (
                 <Button
                   key={item.href}
                   asChild
-                  className="shrink-0 whitespace-nowrap rounded-full shadow-[0_16px_42px_-26px_rgb(34_188_255_/_0.58)] transition-transform duration-200 hover:-translate-y-0.5"
+                  className="shrink-0 whitespace-nowrap min-h-9 rounded-full px-2 sm:px-3.5"
                 >
                   <a
                     href={item.href}
@@ -54,8 +55,9 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
                     rel={item.external ? "noreferrer" : undefined}
                     aria-current={isActive ? "page" : undefined}
                     data-active={isActive ? "true" : "false"}
+                    aria-label={item.label}
                   >
-                    {item.label}
+                    {item.download ? <><span className="sm:hidden">CV</span><span className="hidden sm:inline">{item.label}</span></> : item.label}
                     <Download />
                   </a>
                 </Button>
@@ -72,8 +74,8 @@ export function SiteHeader({ name, navItems }: { name: string; navItems: SiteNav
                 </Link>
               );
             })}
+            <ThemeToggle />
           </nav>
-          <ThemeToggle />
         </div>
       </Container>
     </header>

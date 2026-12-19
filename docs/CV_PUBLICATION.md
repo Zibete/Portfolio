@@ -1,4 +1,14 @@
-# Publicación del CV de octubre de 2026
+# Publicación del CV
+
+## Versión vigente — diciembre de 2026
+
+El autor aportó el PDF original en el commit `766718c` de la rama `feat/ui-ux-modernization`. Se conserva sin editar en `public/files/PERALTA_MATIAS_CV.pdf` (2 páginas A4, 227.830 bytes; SHA-256 `b6de627993c7468b540a8f1af88eaa69a4744c4cc686b1bd9cc1fe2c3922ce4f`).
+
+La ruta estable y las dos rutas históricas se definen en `src/content/site/cv.ts`. Los enlaces públicos consumen la ruta estable desde `siteConfig`; `next.config.ts` redirige las dos URLs históricas al PDF vigente (308). Los documentos anteriores se retiran del árbol público, sin reescribir el historial Git.
+
+## Registro histórico — octubre de 2026
+
+Los siguientes datos documentan la publicación anterior, no la versión vigente.
 
 ## Fuente elegida por el autor
 
@@ -19,7 +29,7 @@ El autor indicó explícitamente **usar su documento**, sin sustituirlo por el b
 5. [ ] Confirmar descarga de PDF sin 404 en la preview de Vercel tras el último commit.
 6. [ ] Verificar Vercel verde en último SHA y revisar/autorizar el merge.
 
-No borrar `public/files/CV_MATIAS_PERALTA_ANALISTA.pdf`, porque URLs anteriores pueden seguir utilizándolo.
+La versión anterior conservaba `public/files/CV_MATIAS_PERALTA_ANALISTA.pdf` por compatibilidad. En diciembre de 2026 ese requisito se resuelve mediante redirección permanente.
 
 ## Datos del CV que guiaron la revisión del sitio
 

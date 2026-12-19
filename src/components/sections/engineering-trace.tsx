@@ -23,15 +23,15 @@ function ArtifactPanel({
   const { artifact } = stage;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border/75 bg-background/95 shadow-[0_24px_85px_-57px_rgb(0_0_0_/_0.5)]">
-      <div className="flex items-center justify-between gap-3 border-b border-border/70 bg-muted/65 px-4 py-3">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-border/75 bg-background shadow-[0_24px_85px_-57px_rgb(0_0_0_/_0.5)]">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/65 px-4 py-3 sm:flex-nowrap">
         <div className="flex min-w-0 items-center gap-2">
           <FileCode2 aria-hidden="true" className="size-4 shrink-0 text-primary" />
           <span className="truncate font-mono text-xs text-foreground">
             {artifact.file}
           </span>
         </div>
-        <span className="shrink-0 rounded-full border border-border/70 px-2 py-1 text-[0.65rem] text-muted-foreground">
+        <span className="max-w-full rounded-md border border-border/70 px-2 py-1 text-[0.65rem] text-muted-foreground [overflow-wrap:anywhere]">
           {artifact.origin} · fuente pública
         </span>
       </div>
@@ -42,7 +42,7 @@ function ArtifactPanel({
             <span className="w-5 shrink-0 font-mono text-xs tabular-nums text-muted-foreground/70">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <p className="min-w-0 font-mono text-xs leading-6 text-foreground/85 sm:text-sm">
+            <p className="min-w-0 font-mono text-xs leading-6 text-foreground/85 [overflow-wrap:anywhere] sm:text-sm">
               {line}
             </p>
           </div>
@@ -76,7 +76,7 @@ function TraceScene({
         <p className="font-mono text-xs uppercase tracking-[0.16em] text-primary">
           {stage.label}
         </p>
-        <h3 className="text-2xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">
+        <h3 className="break-words text-2xl font-semibold leading-tight tracking-tight text-foreground [font-family:var(--font-display)] sm:text-3xl">
           {stage.title}
         </h3>
         <p className="max-w-xl text-sm leading-6 text-muted-foreground">
@@ -203,14 +203,17 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
   return (
     <section
       id="engineering-trace"
-      className="relative scroll-mt-24 border-y border-border/50 bg-card/20 py-8 sm:py-9"
+      className="relative scroll-mt-24 border-y border-border/50 py-8 sm:py-9"
       aria-labelledby="engineering-trace-title"
     >
+      <noscript>
+        <style>{".trace-scroller{display:none!important}.trace-static{display:grid!important}"}</style>
+      </noscript>
       <Container>
         <div className="w-full space-y-4">
           <div className="flex items-center gap-2.5">
             <Workflow aria-hidden="true" className="size-6 shrink-0 text-signal" />
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">
               {content.eyebrow}
             </p>
           </div>
@@ -225,10 +228,10 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
           </p>
         </div>
 
-        <div className="trace-static mt-6 grid gap-5">
+        <div className="trace-static mt-6 grid grid-cols-1 gap-5">
           {content.stages.map((stage, index) => (
             <article
-              className="scroll-reveal rounded-2xl border border-border/70 bg-card/65 p-5 sm:p-7"
+              className="spotlight-card scroll-reveal surface-panel min-w-0 p-5 sm:p-7"
               key={stage.id}
             >
               <p className="mb-5 font-mono text-xs text-primary">
@@ -240,7 +243,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
         </div>
 
         <div className="trace-scroller relative mt-6 h-[300svh]" ref={railRef}>
-          <div className="scroll-reveal sticky top-28 flex h-[calc(100svh-9rem)] min-h-[27rem] flex-col overflow-hidden rounded-3xl border border-border/70 bg-card/70 shadow-[0_24px_90px_-70px_rgb(15_23_42_/_0.65)] [@media(min-height:800px)]:h-[calc(100svh-11rem)]">
+          <div className="scroll-reveal sticky top-28 flex h-[calc(100svh-9rem)] min-h-[27rem] flex-col overflow-hidden surface-panel [@media(min-height:800px)]:h-[calc(100svh-11rem)]">
             <div className="flex items-center justify-between gap-3 border-b border-border/70 px-6 py-4">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 Evidence inspector / 0{activeIndex + 1} — 0{content.stages.length}
@@ -255,7 +258,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
                   onClick={() => navigateTo(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Etapa anterior"
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground transition-colors hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
+                  className="control-motion inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <ArrowLeft aria-hidden="true" className="size-4" />
                 </button>
@@ -264,7 +267,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
                   onClick={() => navigateTo(activeIndex + 1)}
                   disabled={activeIndex === lastIndex}
                   aria-label="Etapa siguiente"
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground transition-colors hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
+                  className="control-motion inline-flex size-9 items-center justify-center rounded-lg border border-border/70 text-foreground hover:border-primary/50 hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <ArrowRight aria-hidden="true" className="size-4" />
                 </button>
@@ -284,7 +287,7 @@ export function EngineeringTrace({ content }: EngineeringTraceProps) {
                     onClick={() => navigateTo(index)}
                     aria-current={activeIndex === index ? "step" : undefined}
                     className={cn(
-                      "group flex min-h-14 items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                      "control-motion group flex min-h-14 items-center gap-3 rounded-xl border px-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                       activeIndex === index
                         ? "border-signal/55 bg-signal/10 text-foreground"
                         : "border-transparent text-muted-foreground hover:border-border/70 hover:bg-muted/60 hover:text-foreground",

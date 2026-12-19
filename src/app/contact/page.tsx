@@ -9,18 +9,6 @@ import { profileContent } from "@/content/site/profile-content";
 import { createPageMetadata } from "@/lib/site";
 import { siteConfig } from "@/content/site/site-config";
 
-const contactMethodMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-] as const;
-
-const summaryMotionDelays = [
-  "motion-delay-2",
-  "motion-delay-3",
-  "motion-delay-4",
-] as const;
-
 const contactIcons = {
   email: Mail,
   linkedin: Linkedin,
@@ -43,8 +31,8 @@ export default function ContactPage() {
   const { contact } = profileContent;
 
   return (
-    <section className="pt-10 pb-12 sm:pt-12 sm:pb-16">
-      <Container className="space-y-8">
+    <section className="pt-8 pb-10 sm:pt-10 sm:pb-14">
+      <Container className="space-y-6">
         <PageIntro
           eyebrow={contact.eyebrow}
           title={contact.title}
@@ -64,12 +52,11 @@ export default function ContactPage() {
           description={contact.summarySection.description}
           contentClassName="grid gap-4 md:grid-cols-3"
         >
-          {contact.summary.map((item, index) => (
+          {contact.summary.map((item) => (
             <div
               key={item.title}
-              className={`motion-enter ${summaryMotionDelays[index] ?? "motion-delay-4"}`}
             >
-              <div className="interactive-card rounded-[1.5rem] border border-border/70 bg-background/72 p-4 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] backdrop-blur dark:bg-background/10">
+              <div className="spotlight-card surface-inset scroll-reveal p-4">
                 <p className="text-sm font-semibold text-foreground">
                   {item.title}
                 </p>
@@ -81,28 +68,27 @@ export default function ContactPage() {
           ))}
         </PageSection>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <PageSection
             eyebrow={contact.methodsSection.eyebrow}
             title={contact.methodsSection.title}
             description={contact.methodsSection.description}
             contentClassName="grid gap-4"
           >
-            {contact.methods.map((method, index) => {
+            {contact.methods.map((method) => {
               const Icon = contactIcons[method.id];
 
               return (
                 <div
                   key={method.label}
-                  className={`motion-enter ${contactMethodMotionDelays[index] ?? "motion-delay-4"}`}
                 >
-                  <div className="interactive-card flex flex-col gap-4 rounded-[1.5rem] border border-border/70 bg-background/72 p-5 shadow-[0_18px_48px_-42px_rgb(15_23_42_/_0.28)] backdrop-blur dark:bg-background/10 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-2">
+                  <div className="interactive-card surface-inset flex min-w-0 flex-col gap-4 p-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                    <div className="min-w-0 flex-1 space-y-2">
                       <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                        <Icon className="size-4 text-primary" />
+                        <Icon className="size-5 shrink-0 text-signal" />
                         {method.label}
                       </div>
-                      <p className="text-base font-medium text-foreground">
+                      <p className="[overflow-wrap:anywhere] text-base font-medium text-foreground">
                         {method.value}
                       </p>
                       <p className="text-sm leading-6 text-muted-foreground">
