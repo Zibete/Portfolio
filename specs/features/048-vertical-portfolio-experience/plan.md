@@ -4,3 +4,7 @@
 2. Alinear header, anclas, menú responsive, contacto y rutas históricas; preservar detalle de proyectos, CV y Trace.
 3. Actualizar los contratos de tests afectados por la consolidación y documentación. Validar build, navegación y apariencia en ambos temas.
 4. Abrir PR draft con preview para revisión del autor, sin merge.
+
+5. Revisar informe Lighthouse y aislar incidencias ajenas al sitio; reproducir oportunidades propias con Chromium limpio.
+6. Ajustar variantes de imágenes y trabajo del Trace fuera de pantalla.
+7. Corregir los contratos obsoletos y agregar pruebas E2E sobre el build. Verificar y mantener el PR en borrador.

@@ -7,7 +7,6 @@ Portfolio técnico desarrollado con Next.js, React y TypeScript. Presenta experi
 - Next.js 16 (App Router), React 19 y TypeScript.
 - Tailwind CSS 4, shadcn/ui, Lucide y next-themes.
 - MDX y contenido versionado en el repositorio.
-- Consulta opcional de metadatos públicos de GitHub cuando la vista los muestra.
 - Despliegue en Vercel.
 
 ## Arquitectura
@@ -19,7 +18,7 @@ Portfolio técnico desarrollado con Next.js, React y TypeScript. Presenta experi
 | src/content/site/ | Configuración y textos compartidos del sitio. |
 | src/content/projects/ | Casos de estudio publicados en MDX. |
 | src/content/experience/ | Historial profesional estructurado en MDX. |
-| src/lib/ | Lectura de contenido e integración de metadatos de GitHub. |
+| src/lib/ | Lectura de contenido y utilidades del sitio. |
 | src/types/ | Contratos TypeScript para contenido y configuración. |
 | public/ | Imágenes, archivo CV y recursos estáticos. |
 | specs/features/ | Especificaciones técnicas por cambio funcional. |
@@ -44,8 +43,18 @@ Las afirmaciones de resultados se distinguen de pruebas reproducibles; no se eje
 npm ci
 npm run dev
 npm run lint
+npm test
 npm run build
 ```
+
+Los contratos de contenido y configuración usan Node (22.18+). Para ejecutar además los flujos reales sobre un build de producción:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+Playwright inicia y cierra su propio servidor local. La suite comprueba navegación, rutas, CV, tema, teclado, Trace, portadas responsivas, alternativa sin JavaScript y reglas WCAG A/AA automatizables con axe-core. El build conserva los requerimientos actuales de fuentes; las pruebas no dependen de repositorios o servicios empresariales.
 
 ## Convenciones
 
