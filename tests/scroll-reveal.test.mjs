@@ -37,7 +37,7 @@ test("Las tarjetas interactivas y las superficies editoriales usan el mismo reve
   const component = await source("src/components/shared/scroll-reveal.tsx");
   assert.match(component, /\.interactive-card, \.interactive-card-subtle, \.scroll-reveal/);
   for (const path of [
-    "src/app/experience/page.tsx",
+    "src/components/sections/skills-section.tsx",
     "src/components/projects/solution-flow.tsx",
     "src/components/projects/migrar-sap-results.tsx",
     "src/components/sections/engineering-trace.tsx",

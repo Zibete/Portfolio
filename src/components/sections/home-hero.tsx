@@ -9,9 +9,9 @@ export function HomeHero() {
   const { primaryCta, secondaryCta } = siteConfig.hero;
 
   return (
-    <section className="pb-3 pt-6 sm:pb-4 sm:pt-8">
-      <Container className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
-        <div className="spotlight-card surface-panel flex min-w-0 flex-col justify-center gap-5 p-5 sm:p-8">
+    <section id="inicio" tabIndex={-1} aria-labelledby="hero-title" className="landing-band landing-hero">
+      <Container className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)] lg:gap-16">
+        <div className="flex min-w-0 flex-col justify-center gap-6">
           <div className="space-y-4">
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">
@@ -22,7 +22,7 @@ export function HomeHero() {
               </p>
             </div>
 
-            <h1 className="text-[clamp(2.5rem,5.3vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground [font-family:var(--font-display)] sm:text-6xl">
+            <h1 id="hero-title" className="text-[clamp(2.5rem,5.3vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground [font-family:var(--font-display)] sm:text-[clamp(3rem,5.5vw,4.5rem)]">
               {siteConfig.name}
             </h1>
 
@@ -30,7 +30,7 @@ export function HomeHero() {
               <p className="text-xl font-medium leading-snug text-foreground sm:text-[1.7rem]">
                 {siteConfig.hero.title}
               </p>
-              <p className="text-base leading-7 text-muted-foreground">
+              <p className="text-base leading-7 text-muted-foreground sm:text-lg">
                 {siteConfig.hero.description}
               </p>
             </div>
@@ -87,8 +87,9 @@ export function HomeHero() {
               alt={siteConfig.assets.profileImageAlt}
               fill
               loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 320px, (min-width: 640px) 304px, 256px"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
         </div>

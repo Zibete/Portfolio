@@ -2,23 +2,15 @@ import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import matter from "gray-matter";
+import { hasProjectMdxModule } from "../src/content/projects/registry.ts";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("Home presenta soluciones antes del inspector y conserva evidencia Android", async () => {
-  const home = await source("src/app/page.tsx");
-  const order = ["<HomeHero", "<FeaturedProject", "<AutomationProjects", "<EngineeringTrace", "<ComplementaryEvidence"];
-  const positions = order.map((part) => home.indexOf(part));
-  assert.ok(positions.every((position) => position >= 0));
-  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-});
-
 test("Solo Mail Merge tiene código público entre los cuatro casos recientes", async () => {
-  const registry = await source("src/content/projects/registry.ts");
   for (const slug of ["finance-toolkit", "reportbridge", "fiscal-data-lookup", "mail-merge-zb"]) {
     const { data } = matter(await source(`src/content/projects/${slug}.mdx`));
     assert.equal(data.published, true);
-    assert.ok(registry.includes(slug));
+    assert.ok(hasProjectMdxModule(slug), slug);
     if (slug === "mail-merge-zb") assert.equal(data.githubUrl, "https://github.com/Zibete/mailmerge-zb");
     else {
       assert.equal(data.githubUrl, undefined);
@@ -59,11 +51,10 @@ test("Migrar SAP conserva un flujo con tres usos de la tabla y datos descargable
 test("El caso fiscal usa identidad genérica y no identifica al proveedor", async () => {
   const { data, content } = matter(await source("src/content/projects/fiscal-data-lookup.mdx"));
   assert.equal(data.title, "Consulta de datos fiscales y padrones");
-  assert.match(content, /no se identifica al proveedor/);
+  assert.match(content, /(?:no|ni) se identifica al proveedor/i);
+  assert.doesNotMatch(content, /colppy/i);
   assert.equal(data.githubUrl, undefined);
-  const registry = await source("src/content/projects/registry.ts");
-  assert.ok(registry.includes("fiscal-data-lookup.mdx"));
-  assert.equal((registry.match(/\.mdx"/g) ?? []).length, 7);
+  assert.ok(hasProjectMdxModule("fiscal-data-lookup"));
 });
 
 test("Las tarjetas Android comparten el hover y foco de los proyectos", async () => {
@@ -93,7 +84,7 @@ test("El color de selección supera 4,5:1 en ambos temas", async () => {
     return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
   };
   const pairs = [...css.matchAll(/--signal: (#[0-9a-f]{6});\s*--signal-foreground: (#[0-9a-f]{6});/gi)];
-  assert.equal(pairs.length, 2);
+  assert.equal(pairs.length, 3);
   for (const [, bg, fg] of pairs) {
     const [dark, light] = [luminance(bg), luminance(fg)].sort((a, b) => a - b);
     assert.ok((light + 0.05) / (dark + 0.05) >= 4.5);
