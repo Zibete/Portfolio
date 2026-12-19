@@ -67,6 +67,7 @@ type ExperienceContent = ContentSection & {
 };
 
 type SkillGroup = ContentCard & {
+  fullWidth?: boolean;
   items: string[];
 };
 
@@ -184,6 +185,7 @@ export const profileContent = {
     groups: [
       {
         title: "Automatización y desarrollo aplicado",
+        fullWidth: true,
         description:
           "Construyo flujos que transforman datos, aplican reglas de negocio y reducen tareas manuales. Excel/VBA funciona como interfaz operativa cuando resulta conveniente; Python concentra procesamiento e integraciones.",
         items: [
@@ -223,6 +225,7 @@ export const profileContent = {
       },
       {
         title: "IA asistiendo ingeniería",
+        fullWidth: true,
         description:
           "Uso ChatGPT, Claude y Gemini para explorar requisitos, comparar enfoques, desarrollar y revisar código. Verifico salidas, decisiones y comportamiento: esto no equivale a haber desplegado un producto con LLMs.",
         items: [

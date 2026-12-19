@@ -31,12 +31,12 @@ export default function SkillsPage() {
             description={skills.groupsSection.description}
             contentClassName="grid gap-4 md:grid-cols-2"
           >
-            {skills.groups.map((group, index) => (
+            {skills.groups.map((group) => (
               <div
                 key={group.title}
-                className={index === 0 ? "md:col-span-2" : undefined}
+                className={group.fullWidth ? "md:col-span-2" : undefined}
               >
-                <div className="surface-inset scroll-reveal p-5">
+                <div className="spotlight-card surface-inset scroll-reveal p-5">
                   <p className="text-lg font-semibold leading-tight text-foreground [font-family:var(--font-display)]">
                     {group.title}
                   </p>
@@ -63,7 +63,7 @@ export default function SkillsPage() {
               {skills.aside.items.map((item) => (
                 <div
                   key={item.title}
-                  className="surface-inset px-4 py-3"
+                  className="spotlight-card surface-inset px-4 py-3"
                 >
                   <p className="text-sm font-semibold text-foreground">{item.title}</p>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
