@@ -17,7 +17,7 @@ const projectRegistry = {
 export function hasProjectMdxModule(
   slug: string,
 ): slug is keyof typeof projectRegistry {
-  return slug in projectRegistry;
+  return Object.hasOwn(projectRegistry, slug);
 }
 
 export async function getProjectMdxModule(

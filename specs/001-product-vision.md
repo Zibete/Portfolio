@@ -1,5 +1,7 @@
 # 001 Visión de producto
 
+> Registro fundacional. El posicionamiento, las audiencias y los principios editoriales vigentes se definen en [PROJECT_CONSTITUTION.md](../docs/PROJECT_CONSTITUTION.md).
+
 ## Objetivo
 
 Construir un portfolio que ayude a Matías Peralta a conseguir entrevistas mientras aprende desarrollo web moderno a través de un producto real.

@@ -301,6 +301,7 @@
     border-radius: 0.625rem;
     border: 1px solid transparent;
     color: var(--muted-foreground);
+    text-decoration: none;
   }
 
   @media (min-width: 640px) {
@@ -318,6 +319,19 @@
     border-color: color-mix(in srgb, var(--signal) 32%, var(--border));
   }
 
+  /* Technology labels remain non-interactive; only their color responds to mouse hover. */
+  .tag-chip {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tag-chip:hover {
+      color: var(--foreground);
+      border-color: color-mix(in srgb, var(--signal) 35%, var(--border));
+      background-color: color-mix(in srgb, var(--signal) 4%, var(--background));
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :is(.interactive-card, .interactive-card-subtle, .spotlight-card, [data-slot="button"]) {
       --spotlight-x: 50% !important;
@@ -327,6 +341,7 @@
     .interactive-card-subtle,
     .spotlight-card,
     .nav-pill,
+    .tag-chip,
     .control-motion,
     [data-slot="button"],
     :is([data-slot="button"], .control-motion) svg {
@@ -398,15 +413,13 @@
   outline-offset: 3px;
 }
 
-@media (min-width: 768px) {
-  html {
-    scroll-padding-top: 8rem;
-  }
-}
-
 @media (forced-colors: active) {
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline-color: Highlight;
+  }
+
+  .nav-pill[data-active="true"] {
+    border-color: Highlight;
   }
 
   ::selection {
@@ -506,4 +519,115 @@
     translate: none !important;
     transition: none !important;
   }
+}
+
+/* The landing owns its full-width editorial surfaces, not the shared page shell. */
+.landing {
+  --band-base: #f8fbfc;
+  --band-alternate: #eef3f6;
+  --foreground: #243447;
+  --muted-foreground: #4c5d6c;
+  --card: #ffffff;
+  --card-foreground: #243447;
+}
+
+.dark .landing {
+  --band-base: #08111f;
+  --band-alternate: #101d2c;
+  --foreground: #f2f5f8;
+  --muted-foreground: #b8c5d1;
+  --card: #162435;
+  --card-foreground: #f2f5f8;
+}
+
+.landing-band {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  background-color: var(--band-base);
+}
+
+.landing-band-alternate {
+  background-color: var(--band-alternate);
+}
+
+.landing-hero {
+  background-image: radial-gradient(ellipse at 83% 12%, color-mix(in srgb, var(--signal) 5%, transparent), transparent 55%);
+}
+
+.landing-band-trace {
+  background-color: var(--band-alternate);
+  padding-bottom: 2rem;
+}
+
+.section-kicker {
+  color: var(--signal);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  max-width: 54rem;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  overflow-wrap: anywhere;
+}
+
+.section-lead {
+  max-width: 49rem;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* The closing band keeps dark semantic tokens even in the light theme. */
+.closing-surface {
+  --background: #030711;
+  --foreground: #f2f5f8;
+  --card: #101d2c;
+  --card-foreground: #f2f5f8;
+  --muted: #162435;
+  --muted-foreground: #b8c5d1;
+  --signal: #c9f36b;
+  --signal-foreground: #08101c;
+  --primary: #90d6f5;
+  --border: #3b4b5e;
+  --input: #3b4b5e;
+  --ring: #c9f36b;
+  background-color: #030711;
+  color: var(--foreground);
+}
+
+/* A single offset prevents sticky navigation from covering focused targets. */
+@media (min-width: 1024px) and (min-height: 560px) {
+  .site-header {
+    position: sticky;
+  }
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
+.landing #engineering-trace {
+  scroll-margin-top: 0;
+}
+
+.site-header .nav-pill {
+  min-height: 2.75rem;
+}
+
+.site-header details .nav-pill {
+  justify-content: flex-start;
 }

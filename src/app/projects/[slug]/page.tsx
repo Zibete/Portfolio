@@ -105,7 +105,7 @@ export default async function ProjectDetailPage({
       <Container className="space-y-6">
         <div className="space-y-6">
           <Button variant="ghost" asChild className="w-fit">
-            <Link href="/projects">
+            <Link href="/#projects">
               <ArrowLeft />
               Volver a proyectos
             </Link>
@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
           <PageSection contentClassName="space-y-7">
-            {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), calc(100vw - 48px)" /> : entry.frontmatter.coverImage ? (
+            {showcase ? <ProjectShowcase showcase={showcase} title={entry.frontmatter.title} sizes="(min-width: 1152px) 726px, (min-width: 1024px) calc(100vw - 428px), (min-width: 640px) calc(100vw - 108px), calc(100vw - 92px)" /> : entry.frontmatter.coverImage ? (
               <div className="interactive-card-subtle surface-inset overflow-hidden">
                 <div className="relative aspect-[16/9] w-full">
                   <Image
@@ -150,7 +150,7 @@ export default async function ProjectDetailPage({
             <SolutionFlow slug={entry.slug} />
             <ProjectContent />
             <div className="flex flex-wrap gap-3 border-t border-border/70 pt-6">
-              <Button asChild className="min-h-10"><Link href="/contact">Contactar</Link></Button>
+              <Button asChild className="min-h-10"><Link href="/#contact">Contactar</Link></Button>
               <Button variant="outline" asChild className="min-h-10"><a href={siteConfig.assets.cvFilePath} download>Descargar CV</a></Button>
             </div>
           </PageSection>

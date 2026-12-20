@@ -53,7 +53,7 @@ test("ZIBE se identifica como desarrollo de aplicaciones Android", () => {
 
 test("Se retira la CTA duplicada sin quitar navegación a Contacto y CV", () => {
   assert.equal(Object.hasOwn(siteConfig.homeComposition, "closingCta"), false);
-  assert.ok(siteConfig.navItems.some(({ href }) => href === "/contact"));
+  assert.ok(siteConfig.navItems.some(({ href }) => href === "/#contact"));
   assert.ok(siteConfig.navItems.some(({ label, download }) => label === "Descargar CV" && download));
   assert.equal(siteConfig.hero.secondaryCta.download, true);
 });
@@ -104,10 +104,10 @@ test("El Trace reduce aire solo con altura suficiente y preserva scroll y clippi
 test("El footer muestra el nombre y enlaces funcionales sin repetir el eslogan", () => {
   assert.match(siteFooter, /\{siteConfig\.name\}/);
   assert.match(siteFooter, /<nav\b[^>]*aria-label="Enlaces del pie de página"/);
-  assert.match(siteFooter, /GitHub/);
-  assert.match(siteFooter, /LinkedIn/);
-  assert.match(siteFooter, /Contacto/);
-  assert.match(siteFooter, /focus-visible:outline-2/);
+  assert.match(siteFooter, /Volver al inicio/);
+  assert.match(siteFooter, /closing-surface/);
+  assert.match(siteFooter, /Descargar CV/);
+  assert.match(siteFooter, /href=\{siteConfig\.assets\.cvFilePath\} download/);
   assert.doesNotMatch(siteFooter, /getFullYear|copyrightSuffix|footer\.description/);
   assert.equal(Object.hasOwn(siteConfig, "footer"), false);
   const social = profileContent.contact.methods.filter(({ id }) => id === "github" || id === "linkedin");

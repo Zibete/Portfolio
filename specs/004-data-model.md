@@ -40,14 +40,9 @@ Campos sugeridos de frontmatter:
 - focus
 - published
 
-## Placeholder de backend para contacto
+## Contacto
 
-Supabase queda reservado solo para contacto futuro.
-
-Modelo público actual de variables de entorno:
-
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+Los canales de contacto se definen en `src/content/site/profile-content.ts` como enlaces directos de correo, LinkedIn y GitHub. No hay formulario, persistencia de contactos, backend propio ni variables de entorno de Supabase requeridas.
 
 ## No objetivos
 

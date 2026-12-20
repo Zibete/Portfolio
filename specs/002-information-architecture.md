@@ -1,45 +1,33 @@
 # 002 Arquitectura de información
 
+Estado vigente tras la feature [048 — Vertical portfolio experience](features/048-vertical-portfolio-experience/spec.md).
+
 ## Rutas principales
 
-- `/`
-- `/about`
-- `/projects`
-- `/projects/[slug]`
-- `/experience`
-- `/skills`
-- `/contact`
-- `/cv`
+- `/`: presentación profesional en un recorrido vertical.
+- `/projects/[slug]`: detalle individual de cada caso de estudio publicado.
+- `/files/PERALTA_MATIAS_CV.pdf`: descarga del CV vigente, definida en `src/content/site/cv.ts`.
 
-## Propósito de cada ruta
+Las antiguas rutas `/projects`, `/about`, `/experience`, `/skills` y `/contact` redirigen permanentemente (308) a sus anclas en Inicio. Las URLs históricas del PDF redirigen al archivo vigente. El sitemap lista Inicio y los casos publicados, no redirecciones ni fragmentos.
 
-- Inicio: orientación rápida, posicionamiento y navegación principal
-- Sobre mí: resumen profesional y contexto narrativo
-- Proyectos: selección curada de trabajo relevante y casos de estudio
-- Detalle de proyecto: un proyecto o caso de estudio por slug
-- Experiencia: hitos de carrera presentados desde su impacto
-- Habilidades: capacidades agrupadas con contexto de negocio
-- Contacto: vía simple para contacto futuro
-- CV: página orientada a la futura descarga principal
+## Recorrido y navegación
 
-## Orden de navegación
+| Sección | Propósito |
+| --- | --- |
+| `#inicio` | Identidad, propuesta profesional y acceso al CV. |
+| `#projects` | Caso principal de automatización, proyectos empresariales y aplicaciones Android. |
+| `#about` | Resumen y contexto profesional. |
+| `#experience` | Trayectoria y alcance de las experiencias. |
+| `#skills` | Capacidades agrupadas por uso real. |
+| `#engineering-trace` | Cinco prácticas de ingeniería con evidencia de distintos proyectos. |
+| `#contact` | Correo electrónico, LinkedIn y GitHub con jerarquía equivalente. |
 
-- Inicio
-- Sobre mí
-- Proyectos
-- Experiencia
-- Habilidades
-- Contacto
-- CV
+El header enlaza las seis secciones posteriores al Hero y ofrece la descarga del CV. La marca y el footer permiten regresar al inicio; el footer también ofrece el CV como enlace secundario.
 
-## Supuestos de fuente de contenido
+## Fuentes de contenido
 
-- el copy de sitio vive en configuración local file-based
-- el contenido de detalle de proyectos y experiencia vive en archivos `.mdx` locales
-- los assets viven en `public/images/` y `public/og/`
+- Copy y configuración: `src/content/site/`.
+- Casos de estudio y trayectoria: archivos MDX locales.
+- Recursos públicos: `public/images/`, `public/og/` y `public/files/`.
 
-## Restricciones de IA
-
-- no hay secciones ocultas en v1
-- no hay áreas de producto anidadas ni rutas admin
-- no hay taxonomía de blog
+No hay cuentas de usuario, administración, formulario de contacto ni taxonomía de blog.

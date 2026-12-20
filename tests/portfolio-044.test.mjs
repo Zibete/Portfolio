@@ -35,7 +35,7 @@ test("Cada evidencia de Migrar SAP enlaza documentación representativa del tema
 });
 
 test("Las tarjetas de proyectos comparten borde neutro y verde signal en hover y foco", async () => {
-  const listing = await source("src/app/projects/page.tsx");
+  const listing = await source("src/components/sections/automation-projects.tsx");
   const styles = await source("src/app/globals.css");
   assert.match(listing, /interactive-card project-card/);
   assert.doesNotMatch(listing, /border-signal\/35/);
@@ -47,7 +47,7 @@ test("Las tarjetas de proyectos comparten borde neutro y verde signal en hover y
 });
 
 test("Proyectos y Home priorizan enlaces al repositorio y no consultan métricas sociales", async () => {
-  const listing = await source("src/app/projects/page.tsx");
+  const listing = await source("src/components/sections/automation-projects.tsx");
   const detail = await source("src/app/projects/[slug]/page.tsx");
   const home = await source("src/components/sections/featured-project.tsx");
   const combined = [listing, detail, home].join("\n");

@@ -30,6 +30,8 @@ Reclutadores técnicos, líderes de automatización, ingeniería, transformació
 
 ## Contrato editorial
 
+Inicio concentra las secciones de presentación, proyectos, trayectoria, habilidades, metodología y contacto. Las antiguas rutas editoriales y de listado redirigen a las anclas correspondientes; los casos de estudio conservan rutas propias. Las responsabilidades editoriales no se eliminan al consolidarlas.
+
 - **Home:** comunicar perfil actual y valor en pocos segundos; ofrecer pruebas y acceso al CV.
 - **About:** explicar recorrido profesional, formación, decisiones de ingeniería y evolución.
 - **Experience:** funciones, contexto, participación y resultados verificables; respetar empleadores y confidencialidad.

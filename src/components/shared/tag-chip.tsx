@@ -34,7 +34,7 @@ export function TagChip({
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-md border border-border/70 font-medium",
+        "tag-chip inline-flex max-w-full cursor-default items-center gap-1.5 rounded-md border border-border/70 font-medium",
         variant === "marquee"
           ? "marquee-chip bg-background text-foreground"
           : "bg-background text-muted-foreground",

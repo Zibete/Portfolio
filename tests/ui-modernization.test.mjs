@@ -16,7 +16,8 @@ test("Superficies estáticas separadas de tarjetas interactivas y sin desenfoque
     "src/components/shared/page-section.tsx",
     "src/components/shared/page-aside.tsx",
     "src/components/sections/featured-project.tsx",
-    "src/app/projects/page.tsx",
+    "src/components/sections/automation-projects.tsx",
+    "src/components/sections/complementary-evidence.tsx",
   ]) assert.doesNotMatch(await source(path), /backdrop-blur/);
 });
 
@@ -36,7 +37,7 @@ test("La alternativa estática del inspector reduce ancho intrínseco de artefac
 
 test("CTA móvil del CV conserva un nombre accesible y la descarga", async () => {
   const header = await source("src/components/layout/site-header.tsx");
-  assert.match(header, /download=\{item.download \|\| undefined\}/);
-  assert.match(header, /aria-label=\{item.label\}/);
-  assert.match(header, /className="sm:hidden">CV<\/span>/);
+  assert.match(header, /download=\{download.download \|\| undefined\}/);
+  assert.match(header, /aria-label=\{download.label\}/);
+  assert.match(header, /className="xl:hidden">CV<\/span>/);
 });
