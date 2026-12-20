@@ -1,5 +1,7 @@
 # 006 Alcance del MVP
 
+> Registro histórico de la iteración fundacional; no representa el alcance ni las dependencias actuales. Ver [README.md](../README.md) y [PROJECT_CONSTITUTION.md](../docs/PROJECT_CONSTITUTION.md).
+
 ## Dentro de alcance para la iteración fundacional actual
 
 - inicialización del proyecto Next.js

@@ -2,7 +2,7 @@
 
 Base: master `624b863` (PR #39).
 
-## Validaciones locales
+## Validaciones locales iniciales (18/12/2026)
 
 - `npm ci --offline`, `npm run lint`, `npx tsc --noEmit` y `npm run build`: correctos.
 - `node --test tests/*.test.mjs`: 53/54. En master: 50/51. Se conserva la única falla preexistente (aserción literal del contenido fiscal: «no se identifica al proveedor» frente al texto «ni se identifica al proveedor»); no se amplía la auditoría de tests fuera de alcance.
@@ -64,6 +64,14 @@ Esta comparación mide recursos y lecturas concretas, no TBT/LCP/INP de campo ni
 - Contraste medido de la etiqueta VBA en hover, texto contra fondo: 13,78:1 en oscuro y 5,54:1 en claro; ambos por encima de 4,5:1. No equivale a certificación WCAG.
 - Sin dependencias nuevas ni cambios del motor Trace, artefactos o contenido de casos.
 
+## Cierre aprobado (20/12/2026)
+
+- El autor aprueba el diseño y pide atenuar el hover de las etiquetas tecnológicas. Se mantiene su carácter no accionable, sin movimiento: borde al 35 % de signal, fondo al 4 % y texto foreground. No se modifica el hover de las cards de proyectos.
+- Revisión manual del hover en Chromium 158 sobre el build de producción: borde sutil en ambos temas, sin desplazamiento ni desenfoque; contraste de texto de VBA en hover **17,26:1 oscuro / 11,37:1 claro** (mínimo automatizado: 4,5:1).
+- Contratos de comportamiento: validan colores renderizados y restauración al salir del hover, contraste, navegación y enlaces reales de los tres canales de contacto. Sin nuevos tests redundantes, skips, dependencias ni binarios.
+- Validación de cierre: lint, build de producción (incluye TypeScript), 51/51 contratos y 10/10 escenarios E2E; axe-core sin infracciones detectadas en las cuatro combinaciones automatizadas.
+- La documentación vigente coincide con rutas, contacto, CV y ausencia de backend. Los documentos fundacionales históricos quedan identificados como tales, sin reescribir el historial de features.
+
 ## Pendiente
 
-Revisión del preview por el autor y repetición de Lighthouse sin extensiones. La auditoría WCAG manual completa y las métricas de campo siguen fuera de alcance.
+Repetición de Lighthouse sin extensiones antes del merge; no bloquea el paso a Ready porque el diseño está aprobado y las comprobaciones locales están completas. La auditoría WCAG manual completa y las métricas de campo siguen fuera de alcance.

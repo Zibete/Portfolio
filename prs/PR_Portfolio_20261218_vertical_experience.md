@@ -2,6 +2,10 @@
 
 **Base:** `master` · **Rama:** `feat/vertical-portfolio-experience`
 
+## Narrativa
+
+El portfolio pasa de páginas dispersas a una experiencia vertical centrada en evidencia: identidad y CV → caso principal de cuentas a pagar → automatización e integraciones empresariales → Android → trayectoria y habilidades → prácticas de ingeniería con fuentes → contacto directo. Se conserva el posicionamiento profesional, la identidad dark-first y los casos de estudio individuales.
+
 ## Qué se cambió
 
 - `src/app/page.tsx` y `src/components/sections/`: Inicio reúne identidad, proyectos, perfil, trayectoria, habilidades, Engineering Trace y contacto en una lectura continua. Hero editorial, jerarquía de proyectos conservada y franjas de fondo, con cierre más oscuro en ambos temas.
@@ -13,9 +17,9 @@
 - `engineering-trace.tsx`: evita programar frames y medir el rail mientras está fuera del viewport; mantiene interacción, animación y fallback.
 - `src/content/projects/registry.ts`: el registro comprueba propiedades propias y rechaza slugs heredados.
 - `tests/`, `playwright.config.ts`, `package.json`, `package-lock.json`, `.gitignore`: depuración de contratos duplicados o desactualizados, test fiscal corregido sin cambiar copy, E2E con Playwright y axe-core (solo dev), scripts reproducibles e informes ignorados.
-- `src/app/globals.css`, `button.tsx` y `tag-chip.tsx`: pulido final aprobado. Sin subrayados en botones/navegación, chips con iluminación signal no accionable, franja alternativa del Trace y foco conservado.
+- `src/app/globals.css`, `button.tsx` y `tag-chip.tsx`: pulido final aprobado. Sin subrayados en botones/navegación, chips con hover sutil (texto neutro, borde verde atenuado y fondo apenas teñido), no accionable, franja alternativa del Trace y foco conservado.
 - `contact-section.tsx`, `site-footer.tsx` y `profile-content.ts`: los tres canales comparten jerarquía; se retira la CTA duplicada y se traslada la descarga al footer como enlace secundario.
-- `README.md`, `docs/PROJECT_CONSTITUTION.md`, `specs/features/048-vertical-portfolio-experience/` y este PR: documentación alineada con la nueva estructura.
+- `README.md`, `docs/PROJECT_CONSTITUTION.md`, `specs/features/048-vertical-portfolio-experience/` y este PR: documentación alineada con la nueva estructura; specs fundacionales de rutas y datos reconciliadas y notas históricas identificadas.
 
 ## Validación local
 
@@ -26,8 +30,9 @@
 - [x] axe-core: 0 infracciones detectadas en la revisión inicial de seis escenarios y en los cuatro escenarios automatizados finales de Inicio.
 - [x] Comparación exploratoria inicial de LCP/CLS y peso de JS/CSS; revisión posterior de Lighthouse y mediciones locales de imágenes/Trace documentadas en `verification.md`.
 - [x] Aprobación visual inicial del autor y cuatro ajustes finales acordados.
-- [x] Pulido final probado a 320, 375 y 1440 px en ambos temas, sin desbordamiento; hover y foco, descarga del footer y contraste del texto de chips en hover: 13,78:1 oscuro / 5,54:1 claro.
-- [ ] Revisión de preview final y nuevo Lighthouse sin extensiones.
+- [x] Pulido final probado a 320, 375 y 1440 px en ambos temas, sin desbordamiento; hover y foco, descarga del footer y contraste del texto de chips en el hover definitivo: 17,26:1 oscuro / 11,37:1 claro (mínimo automatizado 4,5:1).
+- [x] Diseño aprobado por el autor; auditoría final de documentación y tests, incluidos destinos de contacto y restauración del hover.
+- [ ] Antes del merge: repetir Lighthouse sin extensiones (no bloquea Ready).
 
 ## Rendimiento
 
@@ -45,7 +50,7 @@ Node 22.18+. E2E construye e inicia el servidor local. No se añade un pipeline 
 
 ## Fuera de alcance
 
-- Cambios de identidad, contenido de repos externos, nuevas dependencias o rediseño del motor de Trace.
+- Cambios de identidad, contenido de repos externos, nuevas dependencias de runtime o rediseño del motor de Trace.
 - Reescritura de todos los contratos editoriales, certificación de accesibilidad y métricas de rendimiento de campo.
 
 ## Commits incluidos
@@ -56,3 +61,6 @@ Node 22.18+. E2E construye e inicia el servidor local. No se añade un pipeline 
 - `test: verify portfolio contracts in a real browser`
 - `docs: record performance and browser verification`
 - `style(ui): polish navigation chips and contact closing`
+- `style(ui): soften technology chip hover`
+- `test: align hover and closing checks with final design`
+- `docs: reconcile final portfolio verification`

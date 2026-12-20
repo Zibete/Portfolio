@@ -11,4 +11,6 @@
 - [x] Verificar lint, build, 51 contratos y 9 escenarios E2E.
 - [x] Aplicar los cuatro cambios de pulido visual (aprobados el 20/12).
 - [x] Verificar lint, 51 contratos, build y 10 escenarios E2E; revisión responsive y contraste del pulido.
-- [ ] Revisar el preview final con el autor y repetir Lighthouse limpio antes del merge.
+- [x] Aprobación del diseño final por el autor; último ajuste de intensidad del hover en etiquetas tecnológicas.
+- [x] Revisión acotada de documentación y tests; verificación del cierre.
+- [ ] Repetir Lighthouse limpio antes del merge (pendiente, no bloquea Ready).

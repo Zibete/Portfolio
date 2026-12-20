@@ -8,7 +8,7 @@ Consolidar la presentación profesional en Inicio, con navegación por anclas, j
 - Contacto y footer más oscuros en ambos temas, contacto directo y CV; sin formulario ni resumen profesional duplicado.
 - Header flotante en escritorio, menú móvil accesible por teclado y sin JavaScript, anclas nativas y sección activa con IntersectionObserver, sin manipular el historial durante scroll.
 - Redirecciones permanentes de las cinco rutas editoriales/listado a sus anclas; enlaces internos y sitemap coherentes. Detalles, CV y URLs históricos de CV conservados.
-- Mantener Manrope, Space Grotesk, signal verde, modo claro, nitidez, spotlight y reveal existentes. No introducir dependencias, contenido privado, nuevas afirmaciones ni modificar el motor del Trace.
+- Mantener Manrope, Space Grotesk, signal verde, modo claro, nitidez, spotlight y reveal existentes. No introducir dependencias de runtime, contenido privado, nuevas afirmaciones ni modificar el motor del Trace.
 
 ## Aceptación
 
@@ -23,7 +23,7 @@ Corregir contratos editoriales desactualizados y errores reproducibles del regis
 ## Pulido visual final (20/12/2026)
 
 - Botones y navegación sin subrayado; la sección activa conserva señal de color, fondo, borde, `aria-current` y foco visible. Los enlaces textuales convencionales mantienen su tratamiento.
-- Las etiquetas tecnológicas responden solo visualmente al hover de un puntero fino: borde y texto signal, fondo teñido y transición de 180 ms sin desplazamiento ni escalado. No son controles, no entran al orden de tabulación y respetan movimiento reducido.
+- Las etiquetas tecnológicas responden solo visualmente al hover de un puntero fino: texto foreground neutro, borde con 35 % de signal y fondo con 4 % de signal; transición de 180 ms sin desplazamiento ni escalado. No son controles, no entran al orden de tabulación y respetan movimiento reducido.
 - Engineering Trace usa la franja alternativa existente (`#101d2c` oscuro / `#eef3f6` claro); Contacto y footer conservan `#030711` y sus tokens locales oscuros en ambos temas.
 - Contacto presenta correo electrónico, LinkedIn y GitHub en tres filas equivalentes y enlazables, sin duplicar el correo ni el CV. La descarga sigue en el header y Hero y se ofrece como enlace secundario en el footer, reemplazando el enlace redundante a Contacto.
 

@@ -1,5 +1,7 @@
 # 003 Sistema de diseño
 
+> Registro fundacional. Los tokens, componentes y decisiones visuales vigentes se detallan en las features [047](features/047-ui-ux-modernization/spec.md) y [048](features/048-vertical-portfolio-experience/spec.md), y en `src/app/globals.css`.
+
 ## Dirección visual
 
 - dark-first

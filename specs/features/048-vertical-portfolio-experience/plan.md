@@ -9,3 +9,5 @@
 6. Ajustar variantes de imágenes y trabajo del Trace fuera de pantalla.
 7. Corregir los contratos obsoletos y agregar pruebas E2E sobre el build. Verificar y mantener el PR en borrador.
 8. Aplicar el pulido visual aprobado: navegación y botones, etiquetas, contraste entre franjas y cierre de contacto. Conservar rutas y probar los cambios en desktop y mobile.
+
+9. Suavizar el hover de etiquetas tecnológicas, revisar los contratos de UI/contacto y alinear las specs/documentación vigente; verificar y pasar el PR a Ready tras aprobación del diseño, sin merge.
