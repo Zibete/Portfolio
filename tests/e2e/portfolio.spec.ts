@@ -117,25 +117,54 @@ test("Navegación sin subrayado, chips no accionables y cierre diferenciado en a
   await expect(page.getByRole("link", { name: "Saltar al contacto" })).toHaveCSS("text-decoration-line", "underline");
 
   for (const theme of [
-    { name: "dark", signal: "rgb(201, 243, 107)", trace: "rgb(16, 29, 44)" },
-    { name: "light", signal: "rgb(73, 103, 20)", trace: "rgb(238, 243, 246)" },
+    { name: "dark", trace: "rgb(16, 29, 44)" },
+    { name: "light", trace: "rgb(238, 243, 246)" },
   ]) {
     if (theme.name === "light") {
       await page.getByRole("button", { name: "Cambiar a tema claro" }).click();
       await expect(page.locator("html")).toHaveClass(/light/);
     }
     const chip = page.locator("#skills .tag-chip").filter({ hasText: /^VBA$/ });
-    const before = await chip.evaluate((node) => getComputedStyle(node).backgroundColor);
+    // Compare rendered sRGB values rather than CSS color-space serialization.
+    const readColors = () => chip.evaluate((node) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext("2d")!;
+      const rgba = (color: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+        return Array.from(context.getImageData(0, 0, 1, 1).data);
+      };
+      const style = getComputedStyle(node);
+      return {
+        color: rgba(style.color),
+        background: rgba(style.backgroundColor),
+        border: rgba(style.borderTopColor),
+        foreground: rgba(style.getPropertyValue("--foreground").trim()),
+        signal: rgba(style.getPropertyValue("--signal").trim()),
+      };
+    });
+    const before = await readColors();
     await chip.hover();
-    await expect(chip).toHaveCSS("color", theme.signal);
-    await expect(chip).toHaveCSS("border-top-color", theme.signal);
-    await expect(chip).not.toHaveCSS("background-color", before);
+    await expect.poll(async () => (await readColors()).color).toEqual(before.foreground);
+    const hovered = await readColors();
+    expect(hovered.border).not.toEqual(before.border);
+    expect(hovered.border).not.toEqual(before.signal);
+    expect(hovered.background).not.toEqual(before.background);
+    // WCAG relative luminance: verify contrast in the actual hover state too.
+    const luminance = (rgba: number[]) => rgba.slice(0, 3)
+      .map((channel) => channel / 255)
+      .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+    const [darker, lighter] = [luminance(hovered.color), luminance(hovered.background)].sort((a, b) => a - b);
+    expect((lighter + 0.05) / (darker + 0.05)).toBeGreaterThanOrEqual(4.5);
     await expect(chip).toHaveCSS("cursor", "default");
     await expect(chip).toHaveCSS("translate", "none");
     await expect(chip).toHaveCSS("transform", "none");
     expect(await chip.evaluate((node: HTMLElement) => ({ tag: node.tagName, tabIndex: node.tabIndex }))).toEqual({ tag: "SPAN", tabIndex: -1 });
     await page.mouse.move(0, 0);
-    await expect(chip).toHaveCSS("background-color", before);
+    await expect.poll(readColors).toEqual(before);
 
     await expect(page.locator(".landing-band-trace")).toHaveCSS("background-color", theme.trace);
     await expect(page.locator("#contact")).toHaveCSS("background-color", "rgb(3, 7, 17)");
@@ -175,9 +204,12 @@ test.describe("Móvil", () => {
     await expect(contactLinks.nth(0)).toHaveText(/Correo electrónico.*matiasabelperalta@gmail.com/);
     await expect(contactLinks.nth(0)).toHaveAttribute("href", "mailto:matiasabelperalta@gmail.com");
     await expect(contactLinks.nth(1)).toHaveText(/LinkedIn/);
+    await expect(contactLinks.nth(1)).toHaveAttribute("href", "https://www.linkedin.com/in/matiasabelperalta/");
     await expect(contactLinks.nth(2)).toHaveText(/GitHub/);
+    await expect(contactLinks.nth(2)).toHaveAttribute("href", "https://github.com/Zibete");
     for (const link of [contactLinks.nth(1), contactLinks.nth(2)]) {
       await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
     }
     await expect(page.locator("#contact [download]")).toHaveCount(0);
     const footer = page.getByRole("contentinfo");
