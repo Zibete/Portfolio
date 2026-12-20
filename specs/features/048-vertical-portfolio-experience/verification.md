@@ -44,7 +44,7 @@ Chromium limpio 158, build servido localmente, contextos nuevos y mismo ancho/DP
 
 Durante ocho movimientos de scroll en los primeros 850 px (lejos del Trace), las lecturas de su geometría pasaron de 8 a 0 en ambos anchos de escritorio. Mobile ya tenía 0. La observación de visibilidad conserva el motor, duración, navegación y fallback si IntersectionObserver no está disponible; el flujo de etapas quedó cubierto en E2E.
 
-Esta comparación mide recursos y lecturas concretas, no TBT/LCP/INP de campo ni una nueva puntuación Lighthouse. Repetir Lighthouse en incógnito o un perfil sin extensiones, en la misma URL/modo y con varias repeticiones.
+Esta comparación mide recursos y lecturas concretas, no TBT/LCP/INP de campo ni una nueva puntuación Lighthouse. No se realizó una nueva medición Lighthouse comparable.
 
 ### Testing final
 
@@ -72,6 +72,9 @@ Esta comparación mide recursos y lecturas concretas, no TBT/LCP/INP de campo ni
 - Validación de cierre: lint, build de producción (incluye TypeScript), 51/51 contratos y 10/10 escenarios E2E; axe-core sin infracciones detectadas en las cuatro combinaciones automatizadas.
 - La documentación vigente coincide con rutas, contacto, CV y ausencia de backend. Los documentos fundacionales históricos quedan identificados como tales, sin reescribir el historial de features.
 
-## Pendiente
+## CV actualizado (20/12/2026)
 
-Repetición de Lighthouse sin extensiones antes del merge; no bloquea el paso a Ready porque el diseño está aprobado y las comprobaciones locales están completas. La auditoría WCAG manual completa y las métricas de campo siguen fuera de alcance.
+- PDF del commit `c1b1fdf`: dos páginas A4, renderizado correcto; el nombre y la ruta no cambian.
+- Build local: tres enlaces de descarga, ruta estable HTTP 200 con bytes idénticos al PDF versionado y ambas rutas históricas HTTP 308 hacia el PDF vigente.
+
+La auditoría WCAG manual completa y las métricas de campo quedan fuera de alcance.

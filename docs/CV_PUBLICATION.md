@@ -2,7 +2,7 @@
 
 ## Versión vigente — diciembre de 2026
 
-El autor aportó el PDF original en el commit `766718c` de la rama `feat/ui-ux-modernization`. Se conserva sin editar en `public/files/PERALTA_MATIAS_CV.pdf` (2 páginas A4, 227.830 bytes; SHA-256 `b6de627993c7468b540a8f1af88eaa69a4744c4cc686b1bd9cc1fe2c3922ce4f`).
+El PDF vigente fue actualizado por el autor en el commit `c1b1fdf`, sin cambiar su ruta: `public/files/PERALTA_MATIAS_CV.pdf` (2 páginas A4, 231.760 bytes; SHA-256 `b29176cab3473e97f71386121483bd658a03a4f1544b44f7b9d3bfa23ae2d0ae`). Reemplaza la versión de `766718c`. Se verificaron el renderizado de ambas páginas, la integridad del archivo y las tres descargas sobre el build local, incluidas las redirecciones históricas.
 
 La ruta estable y las dos rutas históricas se definen en `src/content/site/cv.ts`. Los enlaces públicos consumen la ruta estable desde `siteConfig`; `next.config.ts` redirige las dos URLs históricas al PDF vigente (308). Los documentos anteriores se retiran del árbol público, sin reescribir el historial Git. En la experiencia vertical (feature 048), la descarga se ofrece en header, Hero y footer; Contacto se reserva para sus tres canales directos.
 
