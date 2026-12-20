@@ -106,7 +106,8 @@ test("El footer muestra el nombre y enlaces funcionales sin repetir el eslogan",
   assert.match(siteFooter, /<nav\b[^>]*aria-label="Enlaces del pie de página"/);
   assert.match(siteFooter, /Volver al inicio/);
   assert.match(siteFooter, /closing-surface/);
-  assert.match(siteFooter, /Contacto/);
+  assert.match(siteFooter, /Descargar CV/);
+  assert.match(siteFooter, /href=\{siteConfig\.assets\.cvFilePath\} download/);
   assert.doesNotMatch(siteFooter, /getFullYear|copyrightSuffix|footer\.description/);
   assert.equal(Object.hasOwn(siteConfig, "footer"), false);
   const social = profileContent.contact.methods.filter(({ id }) => id === "github" || id === "linkedin");

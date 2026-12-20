@@ -106,6 +106,46 @@ test("Las portadas eligen una variante próxima al tamaño visible", async ({ pa
   await expect(cover).toHaveAttribute("height", "900");
 });
 
+test("Navegación sin subrayado, chips no accionables y cierre diferenciado en ambos temas", async ({ page }) => {
+  await page.goto("/#skills");
+  const navLink = page.getByRole("navigation", { name: "Navegación principal", exact: true }).getByRole("link", { name: "Habilidades" });
+  await expect(navLink).toHaveAttribute("aria-current", "location");
+  await expect(navLink).toHaveCSS("text-decoration-line", "none");
+  await navLink.focus();
+  await expect(navLink).toHaveCSS("outline-style", "solid");
+  await expect(page.locator("#inicio [data-slot='button']").first()).toHaveCSS("text-decoration-line", "none");
+  await expect(page.getByRole("link", { name: "Saltar al contacto" })).toHaveCSS("text-decoration-line", "underline");
+
+  for (const theme of [
+    { name: "dark", signal: "rgb(201, 243, 107)", trace: "rgb(16, 29, 44)" },
+    { name: "light", signal: "rgb(73, 103, 20)", trace: "rgb(238, 243, 246)" },
+  ]) {
+    if (theme.name === "light") {
+      await page.getByRole("button", { name: "Cambiar a tema claro" }).click();
+      await expect(page.locator("html")).toHaveClass(/light/);
+    }
+    const chip = page.locator("#skills .tag-chip").filter({ hasText: /^VBA$/ });
+    const before = await chip.evaluate((node) => getComputedStyle(node).backgroundColor);
+    await chip.hover();
+    await expect(chip).toHaveCSS("color", theme.signal);
+    await expect(chip).toHaveCSS("border-top-color", theme.signal);
+    await expect(chip).not.toHaveCSS("background-color", before);
+    await expect(chip).toHaveCSS("cursor", "default");
+    await expect(chip).toHaveCSS("translate", "none");
+    await expect(chip).toHaveCSS("transform", "none");
+    expect(await chip.evaluate((node: HTMLElement) => ({ tag: node.tagName, tabIndex: node.tabIndex }))).toEqual({ tag: "SPAN", tabIndex: -1 });
+    await page.mouse.move(0, 0);
+    await expect(chip).toHaveCSS("background-color", before);
+
+    await expect(page.locator(".landing-band-trace")).toHaveCSS("background-color", theme.trace);
+    await expect(page.locator("#contact")).toHaveCSS("background-color", "rgb(3, 7, 17)");
+    await expect(page.locator("footer")).toHaveCSS("background-color", "rgb(3, 7, 17)");
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("#skills .tag-chip").first()).toHaveCSS("transition-duration", "0s");
+});
+
 test.describe("Móvil", () => {
   test.use({ viewport: { width: 375, height: 812 }, reducedMotion: "reduce" });
 
@@ -130,9 +170,26 @@ test.describe("Móvil", () => {
     await expect(links).toBeHidden();
     const background = await page.locator("#contact").evaluate((element) => getComputedStyle(element).getPropertyValue("--background").trim());
     expect(background).toBe("#030711");
+    const contactLinks = page.locator("#contact a");
+    await expect(contactLinks).toHaveCount(3);
+    await expect(contactLinks.nth(0)).toHaveText(/Correo electrónico.*matiasabelperalta@gmail.com/);
+    await expect(contactLinks.nth(0)).toHaveAttribute("href", "mailto:matiasabelperalta@gmail.com");
+    await expect(contactLinks.nth(1)).toHaveText(/LinkedIn/);
+    await expect(contactLinks.nth(2)).toHaveText(/GitHub/);
+    for (const link of [contactLinks.nth(1), contactLinks.nth(2)]) {
+      await expect(link).toHaveAttribute("target", "_blank");
+    }
+    await expect(page.locator("#contact [download]")).toHaveCount(0);
+    const footer = page.getByRole("contentinfo");
+    const download = page.waitForEvent("download");
+    await footer.getByRole("link", { name: "Descargar CV" }).click();
+    expect((await download).suggestedFilename()).toBe(cvFilePath.split("/").at(-1));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     await page.getByRole("button", { name: "Cambiar a tema oscuro" }).click();
     await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.setViewportSize({ width: 320, height: 812 });
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   });
 
   test("Trace estático y teclado no dependen de animaciones", async ({ page }) => {

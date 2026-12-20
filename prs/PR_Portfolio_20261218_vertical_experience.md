@@ -13,17 +13,20 @@
 - `engineering-trace.tsx`: evita programar frames y medir el rail mientras está fuera del viewport; mantiene interacción, animación y fallback.
 - `src/content/projects/registry.ts`: el registro comprueba propiedades propias y rechaza slugs heredados.
 - `tests/`, `playwright.config.ts`, `package.json`, `package-lock.json`, `.gitignore`: depuración de contratos duplicados o desactualizados, test fiscal corregido sin cambiar copy, E2E con Playwright y axe-core (solo dev), scripts reproducibles e informes ignorados.
+- `src/app/globals.css`, `button.tsx` y `tag-chip.tsx`: pulido final aprobado. Sin subrayados en botones/navegación, chips con iluminación signal no accionable, franja alternativa del Trace y foco conservado.
+- `contact-section.tsx`, `site-footer.tsx` y `profile-content.ts`: los tres canales comparten jerarquía; se retira la CTA duplicada y se traslada la descarga al footer como enlace secundario.
 - `README.md`, `docs/PROJECT_CONSTITUTION.md`, `specs/features/048-vertical-portfolio-experience/` y este PR: documentación alineada con la nueva estructura.
 
 ## Validación local
 
 - [x] Lint, TypeScript y build de producción.
-- [x] Tests de contratos y contenido: 51/51; E2E: 9/9. Se corrige la falla fiscal preexistente y se sustituye parte de las aserciones de código fuente por comprobaciones de comportamiento.
+- [x] Tests de contratos y contenido: 51/51; E2E: 10/10. Se corrige la falla fiscal preexistente y se sustituye parte de las aserciones de código fuente por comprobaciones de comportamiento.
 - [x] Chromium: 320–1440 px, ambos temas; detalles de proyectos, anclas, redirecciones, sitemap y descarga de CV.
 - [x] Teclado, menú móvil, foco, movimiento reducido y alternativa estática del Trace.
 - [x] axe-core: 0 infracciones detectadas en la revisión inicial de seis escenarios y en los cuatro escenarios automatizados finales de Inicio.
 - [x] Comparación exploratoria inicial de LCP/CLS y peso de JS/CSS; revisión posterior de Lighthouse y mediciones locales de imágenes/Trace documentadas en `verification.md`.
-- [x] Aprobación visual inicial del autor.
+- [x] Aprobación visual inicial del autor y cuatro ajustes finales acordados.
+- [x] Pulido final probado a 320, 375 y 1440 px en ambos temas, sin desbordamiento; hover y foco, descarga del footer y contraste del texto de chips en hover: 13,78:1 oscuro / 5,54:1 claro.
 - [ ] Revisión de preview final y nuevo Lighthouse sin extensiones.
 
 ## Rendimiento
@@ -52,3 +55,4 @@ Node 22.18+. E2E construye e inicia el servidor local. No se añade un pipeline 
 - `perf(ui): right-size project images and suspend offscreen trace frames`
 - `test: verify portfolio contracts in a real browser`
 - `docs: record performance and browser verification`
+- `style(ui): polish navigation chips and contact closing`

@@ -55,6 +55,15 @@ Esta comparación mide recursos y lecturas concretas, no TBT/LCP/INP de campo ni
 - La suite E2E tiene dependencias solo de desarrollo y arranca el servidor de producción. No se añade pipeline de CI ni se versionan resultados, trazas o binarios.
 - El ejecutor requirió habilitar certificados TLS del sistema para descargar las fuentes de Next y usar un Chromium local 158 mediante `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` porque la descarga estándar del navegador Playwright estaba restringida. No se cambia configuración de producción.
 
+## Pulido visual final (20/12/2026)
+
+- `npm test`: 51/51; `npm run lint` y `npm run test:e2e` (incluye build y TypeScript): correctos; 10/10 escenarios E2E.
+- Validación del comportamiento: navegación activa y foco sin subrayado, enlaces textuales conservados, hover de etiquetas sin acción ni movimiento, transición desactivada con movimiento reducido, contraste de franjas en ambos temas, tres enlaces de contacto y descarga desde el footer.
+- axe-core: 0 infracciones de las reglas WCAG A/AA automatizables de Inicio en las cuatro combinaciones verificadas (375/1440 px y ambos temas).
+- Revisión manual Chromium local 158: cierre en 320, 375 y 1440 px, ambos temas, sin desbordamiento horizontal. Las tres filas tienen ~80 px de alto a 375/1440 px; el correo se adapta a una línea adicional a 320 px.
+- Contraste medido de la etiqueta VBA en hover, texto contra fondo: 13,78:1 en oscuro y 5,54:1 en claro; ambos por encima de 4,5:1. No equivale a certificación WCAG.
+- Sin dependencias nuevas ni cambios del motor Trace, artefactos o contenido de casos.
+
 ## Pendiente
 
-Verificar el preview final y repetir Lighthouse limpio. La auditoría WCAG manual completa y las métricas de campo siguen fuera de alcance.
+Revisión del preview por el autor y repetición de Lighthouse sin extensiones. La auditoría WCAG manual completa y las métricas de campo siguen fuera de alcance.

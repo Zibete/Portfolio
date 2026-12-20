@@ -19,3 +19,12 @@ Lint, tipos y build; contratos afectados, navegación profunda/redirecciones, te
 Tras aprobar la revisión visual, se incorpora una iteración acotada sobre el PR #40 a partir del informe Lighthouse desktop de la preview. Corregir tamaños responsivos de portadas (sin modificar originales ni reducir calidad), evitar frames del Trace cuando su rail está fuera del viewport y comprobar comportamiento real en Chromium. Mantener identidad visual, motor y controles del Trace, fallback estático, SEO y protección de previews.
 
 Corregir contratos editoriales desactualizados y errores reproducibles del registro MDX. Agregar Playwright y axe-core como dependencias exclusivas de desarrollo, sin modificar producción ni crear pipelines nuevos. Validar las rutas, anclas, CV, temas, teclado y tamaños de imagen con el build real. No atribuir las incidencias de extensiones de Chrome a la aplicación ni cambiar polyfills o noindex de preview para forzar un score.
+
+## Pulido visual final (20/12/2026)
+
+- Botones y navegación sin subrayado; la sección activa conserva señal de color, fondo, borde, `aria-current` y foco visible. Los enlaces textuales convencionales mantienen su tratamiento.
+- Las etiquetas tecnológicas responden solo visualmente al hover de un puntero fino: borde y texto signal, fondo teñido y transición de 180 ms sin desplazamiento ni escalado. No son controles, no entran al orden de tabulación y respetan movimiento reducido.
+- Engineering Trace usa la franja alternativa existente (`#101d2c` oscuro / `#eef3f6` claro); Contacto y footer conservan `#030711` y sus tokens locales oscuros en ambos temas.
+- Contacto presenta correo electrónico, LinkedIn y GitHub en tres filas equivalentes y enlazables, sin duplicar el correo ni el CV. La descarga sigue en el header y Hero y se ofrece como enlace secundario en el footer, reemplazando el enlace redundante a Contacto.
+
+Mantener el contenido profesional, la estructura vertical, el motor Trace y las dependencias; validar comportamiento, contraste, teclado y responsive antes de entregar el preview.

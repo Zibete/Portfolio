@@ -8,3 +8,4 @@
 5. Revisar informe Lighthouse y aislar incidencias ajenas al sitio; reproducir oportunidades propias con Chromium limpio.
 6. Ajustar variantes de imágenes y trabajo del Trace fuera de pantalla.
 7. Corregir los contratos obsoletos y agregar pruebas E2E sobre el build. Verificar y mantener el PR en borrador.
+8. Aplicar el pulido visual aprobado: navegación y botones, etiquetas, contraste entre franjas y cierre de contacto. Conservar rutas y probar los cambios en desktop y mobile.

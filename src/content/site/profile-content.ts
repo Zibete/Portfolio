@@ -42,7 +42,6 @@ type ProfileContent = {
     groups: SkillGroup[];
   };
   contact: ContentSection & {
-    downloadCtaLabel: string;
     methods: ContactMethod[];
   };
 };
@@ -207,11 +206,10 @@ export const profileContent = {
     eyebrow: "Contacto",
     title: "Conversemos.",
     description: "Automatización, software e integraciones empresariales.",
-    downloadCtaLabel: "Descargar CV",
     methods: [
       {
         id: "email",
-        label: "Email",
+        label: "Correo electrónico",
         value: emailAddress,
         href: emailHref,
       },
