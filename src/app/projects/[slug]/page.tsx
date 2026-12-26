@@ -51,7 +51,7 @@ export async function generateMetadata({
   }
 
   const showcase = getProjectShowcase(entry.slug);
-  const image = showcase?.src ?? entry.frontmatter.coverImage ?? "/og/preview.png";
+  const image = showcase?.src ?? entry.frontmatter.coverImage ?? siteConfig.assets.ogImagePath;
 
   return {
     title: entry.frontmatter.title,

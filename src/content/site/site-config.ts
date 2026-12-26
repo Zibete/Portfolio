@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
   assets: {
     profileImagePath: "/images/profile/matias-peralta-2026-profile.webp",
     profileImageAlt: "Retrato profesional de Matías Peralta",
-    ogImagePath: "/og/preview.png",
+    ogImagePath: "/og/preview.png?v=2",
     ogImageAlt: "Preview del portfolio de Matías Peralta",
     cvFilePath,
   },
